@@ -354,7 +354,7 @@ results in only one `unitAlias` declaration per alias.
 
 [^32]: https://ucum.org/ucum.html
 
-[^33]: https://vlab.noaa.gov/redmine/projects/wres/repository/revisions/master/entry/wres-datamodel/src/wres/datamodel/Units.java#L127
+[^33]: https://github.com/NOAA-OWP/wres/blob/master/wres-datamodel/src/wres/datamodel/units/Units.java#L127
 
 [^34]: https://ucum.org/ucum.html
 
