@@ -1566,7 +1566,7 @@ https://json-schema.org/
 
 The latest version of the schema is available in the code repository:
 
-https://vlab.noaa.gov/redmine/projects/wres/repository/revisions/master/entry/wres-config/nonsrc/schema.yml
+https://github.com/NOAA-OWP/wres/blob/master/wres-config/nonsrc/schema.yml
 
 However, the schema is relatively permissive. In other words, there are
 some evaluations that are permitted by the schema that are not permitted
