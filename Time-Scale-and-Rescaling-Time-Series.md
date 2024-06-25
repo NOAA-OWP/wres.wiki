@@ -1,7 +1,5 @@
 # Time Scale and Rescaling Time Series
 
-{{toc}}
-
 ## What is a time scale?
 
 The time scale of a measurement is the interval or “control volume” over
@@ -47,7 +45,7 @@ constant precipitation rate within each period).
 As of WRES version 5.17, only “simple upscaling” is supported.
 Downscaling and “complex” upscaling are not supported. Further details
 are provided in [What assumptions and limitations apply when
-rescaling?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series#What-assumptions-and-limitations-apply-when-rescaling)
+rescaling?](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series#what-assumptions-and-limitations-apply-when-rescaling)
 
 ## How does the WRES represent a time scale?
 
@@ -74,7 +72,7 @@ measurement begins at the instant immediately after
 
 For an example of how to declare a time scale, see: [How do I declare
 time scale
-information?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series#How-do-I-declare-time-scale-information)
+information?](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series#how-do-i-declare-time-scale-information)
 
 Optionally, a time scale may be described with a fixed time interval,
 such as 1 April through 31 July or 90 days after 1 April. This may
@@ -91,7 +89,7 @@ one of the above can be used together with the `period`.
 
 For an example of how to declare a fixed interval, see: [How do I
 declare a desired time scale that spans a fixed
-interval?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series#How-do-I-declare-a-desired-time-scale-that-spans-a-fixed-interval)
+interval?](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series#how-do-i-declare-an-evaluation-time-scale-that-spans-a-fixed-interval)
 
 When declaring an `minimum_month` and `minimum_day`, the day is assumed
 to begin (and include) 0Z. When declaring a `maximum_month` and
@@ -209,7 +207,7 @@ following circumstances:
 1.  The time scale is not provided by some of the time series data
     formats that are declared for ingest. For further information, see:
     [Which time-series data formats support time scale
-    information?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series#Which-time-series-data-formats-support-time-scale-information)
+    information?](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series#which-time-series-data-formats-support-time-scale-information)
     ; and
 2.  The declaration includes an explicit evaluation `time_scale`.
 
@@ -344,7 +342,7 @@ dimensions when the existing time scale is instantaneous or represents a
 `mean` over the existing scale `period` and when the desired `function`
 is a `total` or accumulation. For more details on limitations, see:
 [What assumptions and limitations apply when
-rescaling?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series#What-assumptions-and-limitations-apply-when-rescaling)
+rescaling?](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series#what-assumptions-and-limitations-apply-when-rescaling)
 
 ## Which time-series data formats support time scale information?
 
@@ -438,7 +436,7 @@ There are very many assumptions and limitations. In particular:
 You can expect an error message when one or more of these rules is
 broken. Example error messages are provided in [What does this error
 message actually
-mean?!](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series#What-does-this-error-message-actually-mean)
+mean?!](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series#what-does-this-error-message-actually-mean)
 
 ## Can I relax any of the assumptions imposed on rescaling (e.g., to allow for missing data)?
 
