@@ -328,18 +328,23 @@ results in only one `unitAlias` declaration per alias.
 
 <sup>21</sup>: https://ucum.org/ucum.html#para-34 (UCUM §34 international
     customary units)
+
 <sup>22</sup>: https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=13 (USGS
     conversions on page 13 imply international foot)
+
 <sup>23</sup>: https://ucum.org/ucum.html#para-35 (UCUM §35 U.S. survey lengths)
 
 <sup>24</sup>: https://ucum.org/ucum.html#para-28 (UCUM §28 base units)
 
 <sup>25</sup>: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
     1000, ISO 2955 and ANSI X3.50)
+
 <sup>26</sup>: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
     1000, ISO 2955 and ANSI X3.50)
+
 <sup>27</sup>: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
     1000, ISO 2955 and ANSI X3.50)
+
 <sup>28</sup>: https://ucum.org/ucum.html#para-7 (UCUM §7 algebraic unit terms)
 
 <sup>29</sup>: https://ucum.org/ucum.html#para-9 (UCUM §9 exponents)
