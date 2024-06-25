@@ -284,90 +284,87 @@ acceptable to have two aliases is when overriding an internal-to-WRES
 default convenience alias name using a declared unit alias. Still, this
 results in only one `unitAlias` declaration per alias.
 
-[<sup>1</sup>]: https://ucum.org/ucum.html
+***
 
-[<sup>2</sup>]: https://ucum.org/ucum.html
+<sup>1</sup>: https://ucum.org/ucum.html
 
-[<sup>3</sup>]: https://ucum.org/ucum.html#para-39 (UCUM §39 avoirdupois weights)
+<sup>2</sup>: https://ucum.org/ucum.html
 
-[<sup>4</sup>]: https://ucum.org/ucum.html
+<sup>3</sup>: https://ucum.org/ucum.html#para-39 (UCUM §39 avoirdupois weights)
 
-[<sup>5</sup>]: https://ucum.org/ucum.html#para-39 (UCUM §39 avoirdupois weights)
+<sup>4</sup>: https://ucum.org/ucum.html
 
-[<sup>6</sup>]: https://ucum.org/ucum.html
+<sup>5</sup>: https://ucum.org/ucum.html#para-39 (UCUM §39 avoirdupois weights)
 
-[<sup>7</sup>]: https://ucum.org/ucum.html
+<sup>6</sup>: https://ucum.org/ucum.html
 
-[<sup>8</sup>]: https://ucum.org/ucum.html
+<sup>7</sup>: https://ucum.org/ucum.html
 
-[<sup>9</sup>]: https://ucum.org/ucum.html
+<sup>8</sup>: https://ucum.org/ucum.html
 
-[<sup>10</sup>]: https://ucum.org/ucum.html
+<sup>9</sup>: https://ucum.org/ucum.html
 
-[<sup>11</sup>]: https://ucum.org/ucum.html
+<sup>10</sup>: https://ucum.org/ucum.html
 
-[<sup>12</sup>]: https://ucum.org/ucum.html
+<sup>11</sup>: https://ucum.org/ucum.html
 
-[<sup>13</sup>]: https://ucum.org/ucum.html
+<sup>12</sup>: https://ucum.org/ucum.html
 
-[<sup>14</sup>]: https://ucum.org/ucum.html
+<sup>13</sup>: https://ucum.org/ucum.html
 
-[<sup>15</sup>]: https://ucum.org/ucum.html
+<sup>14</sup>: https://ucum.org/ucum.html
 
-[<sup>16</sup>]: https://ucum.org/ucum.html
+<sup>15</sup>: https://ucum.org/ucum.html
 
-[<sup>17</sup>]: https://ucum.org/ucum.html
+<sup>16</sup>: https://ucum.org/ucum.html
 
-[<sup>18</sup>]: https://ucum.org/ucum.html
+<sup>17</sup>: https://ucum.org/ucum.html
 
-[<sup>19</sup>]: https://ucum.org/ucum.html#para-28 (UCUM §28 base units)
+<sup>18</sup>: https://ucum.org/ucum.html
 
-[<sup>20</sup>]: https://ucum.org/ucum.html#para-27 (UCUM §27 prefixes)
+<sup>19</sup>: https://ucum.org/ucum.html#para-28 (UCUM §28 base units)
 
-[<sup>21</sup>]: https://ucum.org/ucum.html#para-34 (UCUM §34 international
+<sup>20</sup>: https://ucum.org/ucum.html#para-27 (UCUM §27 prefixes)
+
+<sup>21</sup>: https://ucum.org/ucum.html#para-34 (UCUM §34 international
     customary units)
+<sup>22</sup>: https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=13 (USGS
+    conversions on page 13 imply international foot)
+<sup>23</sup>: https://ucum.org/ucum.html#para-35 (UCUM §35 U.S. survey lengths)
 
-[<sup>22</sup>]: https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=13 (USGS
+<sup>24</sup>: https://ucum.org/ucum.html#para-28 (UCUM §28 base units)
+
+<sup>25</sup>: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
+    1000, ISO 2955 and ANSI X3.50)
+<sup>26</sup>: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
+    1000, ISO 2955 and ANSI X3.50)
+<sup>27</sup>: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
+    1000, ISO 2955 and ANSI X3.50)
+<sup>28</sup>: https://ucum.org/ucum.html#para-7 (UCUM §7 algebraic unit terms)
+
+<sup>29</sup>: https://ucum.org/ucum.html#para-9 (UCUM §9 exponents)
+
+<sup>30</sup>: https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=13 (USGS
     conversions on page 13 imply international foot)
 
-[<sup>23</sup>]: https://ucum.org/ucum.html#para-35 (UCUM §35 U.S. survey lengths)
+<sup>31</sup>: https://ucum.org/ucum.html#para-7 (UCUM §7 algebraic unit terms)
 
-[<sup>24</sup>]: https://ucum.org/ucum.html#para-28 (UCUM §28 base units)
+<sup>32</sup>: https://ucum.org/ucum.html
 
-[<sup>25</sup>]: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
-    1000, ISO 2955 and ANSI X3.50)
+<sup>33</sup>: https://github.com/NOAA-OWP/wres/blob/master/wres-datamodel/src/wres/datamodel/units/Units.java#L191
 
-[<sup>26</sup>]: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
-    1000, ISO 2955 and ANSI X3.50)
+<sup>34</sup>: https://ucum.org/ucum.html
 
-[<sup>27</sup>]: https://ucum.org/ucum.html#para-31 (UCUM §31 other units from ISO
-    1000, ISO 2955 and ANSI X3.50)
+<sup>35</sup>: https://ucum.org/ucum.html#para-29 (UCUM §29 dimensionless units)
 
-[<sup>28</sup>]: https://ucum.org/ucum.html#para-7 (UCUM §7 algebraic unit terms)
-
-[<sup>29</sup>]: https://ucum.org/ucum.html#para-9 (UCUM §9 exponents)
-
-[<sup>30</sup>]: https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=13 (USGS
-    conversions on page 13 imply international foot)
-
-[<sup>31</sup>]: https://ucum.org/ucum.html#para-7 (UCUM §7 algebraic unit terms)
-
-[<sup>32</sup>]: https://ucum.org/ucum.html
-
-[<sup>33</sup>]: https://github.com/NOAA-OWP/wres/blob/master/wres-datamodel/src/wres/datamodel/units/Units.java#L191
-
-[<sup>34</sup>]: https://ucum.org/ucum.html
-
-[<sup>35</sup>]: https://ucum.org/ucum.html#para-29 (UCUM §29 dimensionless units)
-
-[<sup>36</sup>]: https://ucum.org/ucum.html#para-11 (UCUM §11 metric and
+<sup>36</sup>: https://ucum.org/ucum.html#para-11 (UCUM §11 metric and
     non-metric unit atoms)
 
-[<sup>37</sup>]: https://ucum.org/ucum.html#para-11 (UCUM §11 metric and
+<sup>37</sup>: https://ucum.org/ucum.html#para-11 (UCUM §11 metric and
     non-metric unit atoms)
 
-[<sup>38</sup>]: https://ucum.org/ucum.html
+<sup>38</sup>: https://ucum.org/ucum.html
 
-[<sup>39</sup>]: https://ucum.org/ucum.html
+<sup>39</sup>: https://ucum.org/ucum.html
 
-[<sup>40</sup>]: https://ucum.org/ucum.html
+<sup>40</sup>: https://ucum.org/ucum.html
