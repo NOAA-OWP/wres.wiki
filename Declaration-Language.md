@@ -243,7 +243,7 @@ Otherwise, all of the parameters that can be used to clarify an
 `observed` or `predicted` dataset can be used to clarify a covariate
 dataset (see [5.4. How do I clarify the datasets to evaluate, such as
 the variable to
-use?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language#54-How-do-I-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
+use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#54-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
 
 ## 5.3. How do I declare a dataset that composes multiple data sources or URIs?
 
@@ -317,9 +317,9 @@ to distinguish the data `sources` from the `variable`:
 
 The following table contains the options that may be used to clarify
 either an `observed` or `predicted` dataset as of v6.14, with examples
-in context. You can also examine the schema, [12. Does the declaration
+in context. You can also examine the schema, [Does the declaration
 language use a
-schema?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language#12-Does-the-declaration-language-use-a-schema),
+schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema),
 which defines the superset of all possible evaluations supported by
 WRES.
 
@@ -364,14 +364,14 @@ avoidance of doubt, these options extend the options available for an
 
 Geographic features may be declared explicitly by listing each feature
 to evaluate ([How do I declare a list of geographic features to
-evaluate?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language/#62-How-do-I-declare-a-list-of-geographic-features-to-evaluate)).
+evaluate?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#62-how-do-i-declare-a-list-of-geographic-features-to-evaluate)).
 Alternatively, they may be declared implicitly, either by declaring a
 named region to evaluate ([How do I declare a region to evaluate without
 listing all of the features within
-it?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language/#65-How-do-I-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it))
+it?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#65-how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it))
 or by declaring a geospatial mask ([How do I declare a spatial mask to
 evaluate only a subset of
-features?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language/#66-How-do-I-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)).
+features?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#66-how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)).
 
 There are three scenarios in which you should declare the geographic
 features to evaluate, namely:
@@ -793,7 +793,7 @@ formal UCUM unit `[in_i]`).
 
 Further details on units of measurement can be found in a separate wiki,
 [Units of
-measurement](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Units_of_Measurement).
+measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
 
 ## 8.2. What happens if WRES does not understand a unit supplied in a data source?
 
@@ -824,7 +824,7 @@ formal unit of `K`, on the other.
 
 Further information about units of measurement and aliases can be found
 in a separate wiki, [Units of
-measurement](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Units_of_Measurement).
+measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
 
 # 9. How do I filter the time-series data to consider only values within a range?
 
@@ -1023,10 +1023,10 @@ declaration:
     predicted: data/CKLN6_HEFS_STG_forecasts.tgz
     features:
       - observed: CKLN6
-    threshold_sources: https://[production WRDS]/api/location/v3.0/nws_threshold/
+    threshold_sources: https://[WRDS]/api/location/v3.0/nws_threshold/
     </code>
 
-Where `[production WRDS]` is the host name for the WRDS production
+Where `[WRDS]` is the host name for the WRDS production
 service (to be inserted). Note the use of `feature_authority`, which is
 important in this context. In particular, it allows WRES to pose a
 complete/accurate request to WRDS, namely “please provide the streamflow
@@ -1051,7 +1051,7 @@ Consider a more complicated declaration:
       - {observed: '07140900', predicted: '21215289'}
       - {observed: '07141900', predicted: '941030274'}
     threshold_sources:
-      uri: https://[production WRDS]/api/location/v3.0/nws_threshold/
+      uri: https://[WRDS]/api/location/v3.0/nws_threshold/
       parameter: stage
       provider: NWS-NRLDB
       rating_provider: NRLDB
@@ -1129,7 +1129,7 @@ hence 16 pools of data to evaluate.
 In general, an evaluation will require a regular sequence of pools along
 one or more of the timelines described in [What timelines are understood
 by WRES and how do I constrain
-them?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language#71-What-timelines-are-understood-by-WRES-and-how-do-I-constrain-them),
+them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#72-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them),
 namely:
 
 1.  Valid times;
@@ -1141,7 +1141,7 @@ along each of these timelines. In each case, the sequence begins at the
 `minimum` value and ends at the `maximum` value associated with the
 corresponding timeline described in [What timelines are understood by
 WRES and how do I constrain
-them?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language#71-What-timelines-are-understood-by-WRES-and-how-do-I-constrain-them).
+them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#72-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them).
 For the same reason, a sequence of pools requires both a constraint on
 the timeline and the pool sequence itself. For example:
 
@@ -1280,7 +1280,7 @@ datasets. However, the WRES currently only supports limited forms of
 support “downscaling” (reducing the timescale of existing datasets).
 More information about the timescale and rescaling can be found here:
 [Time Scale and Rescaling Time
-Series](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series).
+Series](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series).
 
 ## 12.1. How do I declare a fixed timescale?
 
@@ -1331,7 +1331,7 @@ declare the following:
 
 More information and examples can be found here: [Time Scale and
 Rescaling Time
-Series](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale_and_Rescaling_Time_Series).
+Series](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series).
 
 # 13. How do I declare the metrics to evaluate?
 
@@ -1339,7 +1339,7 @@ Series](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Time_Scale
 
 In principle, you don’t. Recall the simplest possible evaluation
 described in [What is the simplest possible evaluation I can
-declare?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language/#1-What-is-the-simplest-possible-evaluation-I-can-declare):
+declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#1-what-is-the-simplest-possible-evaluation-i-can-declare):
 
     <code class="yaml">
     observed: observations.csv
@@ -1506,7 +1506,7 @@ When no `output_formats` are declared, the software will write the
 `csv2` format, by default. For example, when considering the simplest
 possible evaluation described in [1. What is the simplest possible
 evaluation I can
-declare?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language/#1-What-is-the-simplest-possible-evaluation-I-can-declare),
+declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#1-what-is-the-simplest-possible-evaluation-i-can-declare),
 no `output_formats` are declared and `csv2` will be written.
 
 The supported statistics formats include:
@@ -1609,7 +1609,7 @@ invalid:
 2.  The declaration contains options that are not understood or allowed
     by WRES (specifically, they are not consistent with the declaration
     schema, as described in [Does the declaration language use a
-    schema?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language#16-Does-the-declaration-language-use-a-schema)).
+    schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema)).
     For example, if you include options that are misspelled or options
     that fall outside valid bounds, such as probabilities that fall
     outside \[0,1\], you can expect an error; or
