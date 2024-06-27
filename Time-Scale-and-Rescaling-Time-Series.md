@@ -296,7 +296,7 @@ For example, a volumetric flow in `m³/s` is composed of a volume in `m³`
 over a time span of one second or `s`. The WRES understands all units
 within the Unified Code for Units of Measure (UCUM), among others. For
 more information on measurement units in WRES, including the UCUM
-standard, see: \[\[Units_of_Measurement\]\].
+standard, see: [Units of Measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
 
 In some cases, the WRES allows for a change in measurement unit
 dimensions. As of v6.8, it is possible to convert from:
