@@ -5,10 +5,11 @@ The declaration language refers to the language employed by the WRES to declare 
 The simplest possible evaluation contains the paths to each of two
 datasets whose values will be compared or evaluated:
 
-    <code class="yaml">
+
+```yaml
     observed: observations.csv
     predicted: predictions.csv
-    </code>
+```
 
 In this example, the two datasets contain time-series values in CSV
 format and they are located in the user’s home directory, otherwise
