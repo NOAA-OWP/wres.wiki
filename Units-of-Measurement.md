@@ -47,32 +47,10 @@ Suppose the original dataset for the `observed` and `predicted` have the unit na
 conversion once it knows what `kilograms per millisecond` means in terms
 of UCUM[<sup>6</sup>]. Here is the declaration to help WRES along:
 
-```xml
-            <unitAlias>
-                <alias>kilograms per millisecond</alias>
-                <unit>kg/ms</unit>
-            </unitAlias>
-```
-
-The optional `unitAlias` declaration(s) (zero, one, or many) immediately
-follow the `unit` declaration. For example, the above example in
-context:
-
-```xml
-    <!-- Same as the above example showing the context of declaration for WRES Release 5.14 -->
-    <?xml version="1.0" encoding="UTF-8"?>
-    <project>
-    <!-- ... -->
-        <pair>
-            <unit><!-- whatever desired unit of the pairs ... --></unit>
-            <unitAlias>
-                <alias>kilograms per millisecond</alias>
-                <unit>kg/ms</unit>
-            </unitAlias>
-    <!-- ... -->
-        </pair>
-    <!-- ... -->
-    </project>
+```yml
+unit_aliases:
+  - alias: 'kilograms per millisecond'
+    unit: 'kg/ms'
 ```
 
 What the declaration says is, "Whenever you find the unit of measurement
@@ -204,11 +182,10 @@ Fahrenheit? The declared alias takes precedence over the default map,
 therefore if you want `C` to mean Coulomb instead of degrees Celsius, do
 this (yes, it is counter-intuitive):
 
-```xml
-        <unitAlias>
-            <alias>C</alias>
-            <unit>C</unit>
-        </unitAlias>
+```yml
+unit_aliases:
+  - alias: 'C'
+    unit: 'C'
 ```
 
 ## Limitations or Discrepancies Between UCUM, WRES, and the NIH Demo
@@ -247,35 +224,27 @@ uses the string "metres" to denote meters while other data in the
 evaluation uses the string "meters" to denote meters, and other data in
 the evaluation uses the string "feet" to denote feet:
 
-```xml
-    <!-- Example valid unit alias declaration set -->
-        <unitAlias>
-            <alias>metres</alias>
-            <unit>m</unit>
-        </unitAlias>
-        <unitAlias>
-            <alias>meters</alias>
-            <unit>m</unit>
-        </unitAlias>
-        <unitAlias>
-            <alias>feet</alias>
-            <unit>[ft_i]</unit>
-        </unitAlias>
+```yml
+# Example valid unit alias declaration set
+unit_aliases:
+  - alias: 'metres'
+    unit: 'm'
+  - alias: 'meters'
+    unit: 'm'
+  - alias: 'feet'
+    unit: '[ft_i]'
 ```
 
 Example invalid declaration supposing some data in the evaluation uses
 the string "cubic meters" to denote cubic meters:
 
-```xml
-    <!-- Example INVALID unit alias declaration set -->
-        <unitAlias>
-            <alias>cubic meters</alias>
-            <unit>m3</unit>
-        </unitAlias>
-        <unitAlias>
-            <alias>cubic meters</alias>
-            <unit>35315.ft3/1000</unit>
-        </unitAlias>
+```yml
+# Example INVALID unit alias declaration set
+unit_aliases:
+  - alias: 'cubic meters'
+    unit: 'm3'
+  - alias: 'cubic meters'
+    unit: '35315.ft3/1000'
 ```
 
 The reason the above is invalid is it defines the same alias twice. The
