@@ -117,26 +117,26 @@ By way of example, when the `observed` data sources represent a “total”
 with a period of “6 hours”, this may be declared as follows (with
 context):
 
-    <code class="yaml">
+```yml
     observed:
       sources: some_file.csv
       time_scale:
         function: total
         period: 6
         unit: hours
-    </code>
+```
 
 Similarly, when the evaluation time scale is a “total” within a period
 of “24 hours”, this may be declared as follows (with context):
 
-    <code class="yaml">
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     time_scale:
       function: total
       period: 24
       unit: hours
-    </code>
+```
 
 ### How do I declare an instantaneous time scale?
 
@@ -145,13 +145,13 @@ as “instantaneous”, regardless of the time scale `function`. If the
 `function` is declared, it will be ignored. Thus, the following may be
 used to declare an instantaneous time scale for the `observed` dataset:
 
-    <code class="yaml">
+```yml
     observed:
       sources: some_file.csv
       time_scale:
         period: 1
         unit: minute
-    </code>
+```
 
 ### How do I declare an evaluation time scale that spans a fixed interval?
 
@@ -159,7 +159,7 @@ The following declares an evaluation time scale that spans the interval
 from 0Z on 1 April through the end of the day on 31 July (i.e., one
 instant before 0Z on 1 August):
 
-    <code>
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     time_scale:
@@ -168,12 +168,12 @@ instant before 0Z on 1 August):
       minimum_day: 1
       maximum_month: 7
       maximum_day: 31
-    </code>
+```
 
 The following declares an evaluation time scale that spans a 90 day
 period that begins at 0Z on 1 April:
 
-    <code class="yaml">
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     time_scale:
@@ -182,13 +182,13 @@ period that begins at 0Z on 1 April:
       unit: days
       minimum_month: 4
       minimum_day: 1
-    </code>
+```
 
 The following declares an evaluation time scale that spans a 31 day
 period that ends just before 0Z on 1 February (in other words, the month
 of January):
 
-    <code class="yaml">
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     time_scale:
@@ -197,7 +197,7 @@ of January):
       unit: days
       maximum_month: 1
       maximum_day: 31
-    </code>
+```
 
 ## When do I need to declare a time scale for a dataset?
 
@@ -264,7 +264,7 @@ To provide further control over how the upscaling is performed, a
 `pair_frequency` may be declared, which describes the duration between
 each new upscaled measurement. For example:
 
-    <code class="yaml">
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     time_scale:
@@ -274,7 +274,7 @@ each new upscaled measurement. For example:
     pair_frequency:
       period: 6
       unit: hours
-    </code>
+```
 
 In this example, a 24-hour accumulation will be computed every 6 hours
 as follows:
@@ -316,7 +316,7 @@ For example, if the existing measurements are instantaneous flows in
 extended period (e.g., 1 April through 31 July), then the following
 declaration is admissible:
 
-    <code class="yaml">
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     unit: m3
@@ -326,7 +326,7 @@ declaration is admissible:
       minimum_day: 1
       maximum_month: 7
       maximum_day: 31
-    </code>
+```
 
 In other words, evaluate the `total` volume in `m³` from 1 April through
 31 July. In practice, the existing measurement units could be any
@@ -442,7 +442,7 @@ mean?!](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Seri
 
 Yes. You may declare the `rescale_lenience` as follows:
 
-    <code class="yaml">
+```yml
     observed: some_file.csv
     predicted: some_other_file.csv
     unit: m3
@@ -451,7 +451,7 @@ Yes. You may declare the `rescale_lenience` as follows:
       period: 24
       unit: hours
     rescale_lenience: all
-    </code>
+```
 
 This will allow rescaling to be performed for all sides of data
 (`observed`, `predicted` and `baseline`) when one or more values is
