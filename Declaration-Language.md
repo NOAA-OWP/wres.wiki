@@ -1411,8 +1411,8 @@ The list of currently supported parameter values are tabulated below.
 Summary statistics can be used to describe or summarize a broader
 collection of evaluation statistics, such as the statistics associated
 with all geographic features in an evaluation. Further information about
-summary statistics is available here: \[\[Evaluation summary
-statistics\]\].
+summary statistics is available here: [Evaluation summary
+statistics](https://github.com/NOAA-OWP/wres/wiki/Evaluation-summary-statistics).
 
 Summary statistics are declared as a list of `summary_statistics`. For
 example:
