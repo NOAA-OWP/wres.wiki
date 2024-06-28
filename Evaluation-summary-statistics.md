@@ -21,7 +21,7 @@ dimensions within an evaluation:
 
 As of WRES v6.19, the following summary statistics can be calculated for
 each supported dimension (see [2. What dimensions can be
-summarized?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Evaluation_summary_statistics#2-What-dimensions-can-be-summarized)):
+summarized?](https://github.com/NOAA-OWP/wres/wiki/Evaluation-summary-statistics#2-what-dimensions-can-be-summarized)):
 
 * Mean
 * Median
