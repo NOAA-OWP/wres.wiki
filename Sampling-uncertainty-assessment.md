@@ -118,7 +118,7 @@ Yes. As of v6.16, the WRES has a feature that will calculate the
 sampling uncertainties for evaluation statistics using a “resampling”
 technique, known as the “stationary bootstrap”, [How does the stationary
 bootstrap
-work?](FILL IT IN).
+work?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#8-how-does-the-stationary-bootstrap-work).
 The sampling uncertainties will be calculated on request. Here is an
 example of the declaration to use:
 
@@ -153,7 +153,7 @@ repeated 1000 times (not the portion concerned with gathering and
 reading data, but the metric calculations). In short, this number should
 be chosen carefully and guidance is provided in [Is sampling uncertainty
 expensive to
-calculate?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Sampling_uncertainty_assessment#5-Is-sampling-uncertainty-expensive-to-calculate).
+calculate?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#5-is-sampling-uncertainty-expensive-to-calculate).
 
 The `quantiles` is simply a list of values that are greater than zero
 and less than one. Each value corresponds to a position within the
@@ -165,7 +165,7 @@ quantiles and declaring graphics formats, these quantiles will be drawn
 as error bars in the graphics (when you declare more than two quantiles,
 the WRES will always draw the outermost quantiles). For example:
 
-![](DRRC2HSF_DRRC2HSF_HEFS_BIAS_FRACTION.png)
+**THIRD IMAGE**
 
 # 5. Is sampling uncertainty expensive to calculate?
 
@@ -202,7 +202,7 @@ when considering extreme events.
 # 6. Can I calculate sampling uncertainties for summary statistics?
 
 No. Further information about summary statistics is available here:
-\[\[Evaluation summary statistics\]\].
+[Evaluation summary statistics](https://github.com/NOAA-OWP/wres/wiki/Evaluation-summary-statistics).
 
 First, summary statistics are generally descriptive. In other words,
 they are not intended to make inferences about a broader population,
@@ -237,7 +237,7 @@ uncertainties calculated.
 
 The sampling uncertainties are estimated with a resampling technique,
 known as the stationary bootstrap, [How does the stationary bootstrap
-work?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Sampling_uncertainty_assessment#8-How-does-the-stationary-bootstrap-work).
+work?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#8-how-does-the-stationary-bootstrap-work).
 The technique itself makes several assumptions and its implementation
 within the WRES introduces several further assumptions for practicality.
 In general, the estimates should be reliable when the `sample_size` is
@@ -265,12 +265,12 @@ dataset will contain zero sampling uncertainty according to resampling,
 which is clearly untrue. To mitigate this, you may choose to only
 calculate statistics when a `minimum_sample_size` is met. For example:
 
-    <code class="yaml">
-    minimum_sample_size: 30
-    sampling_uncertainty:
-      sample_size: 1000
-      quantiles: [0.05,0.95]
-    </code>
+```yml
+minimum_sample_size: 30
+sampling_uncertainty:
+  sample_size: 1000
+  quantiles: [0.05,0.95]
+```
 
 In this case, a statistic will not be calculated unless the sample size
 is at least 30 pairs (for dichotomous statistics, this means 30
@@ -297,7 +297,7 @@ Third, when resampling the paired data, the WRES invokes several
 “stationary bootstrap” technique, but are adopted by WRES for
 simplicity:
 
--   That the time-series have a regular structure, meaning a consistent
+* That the time-series have a regular structure, meaning a consistent
     timestep between values. When resampling values, they are sampled to
     account for the temporal relationships (”statistical dependencies”)
     between values. As noted earlier, the relationships between values
@@ -306,14 +306,14 @@ simplicity:
     relationships depends on a regular structure. If the time-series are
     irregular, whether inherently or due to missing data, the estimates
     may not be reliable.
--   The WRES calculates evaluation statistics for “pools” of data that
+* The WRES calculates evaluation statistics for “pools” of data that
     are declared by a user. For example, an evaluation of forecasts will
     typically contain a separate “pool” for each forecast lead time.
     When a pool contains multiple forecast lead times, the resampling
     occurs for each lead time separately. In other words, when
     resampling values for a given forecast lead time, only those values
     with a corresponding lead time are eligible for resampling.
--   When a pool contains multiple locations, the resampling assumes
+* When a pool contains multiple locations, the resampling assumes
     perfect statistical dependence between locations. In other words, if
     the pool contains samples for two locations, DRRC2 and DOLC2,
     randomly resampling a value at 2023-10-27T12:00:00Z from location
@@ -330,7 +330,7 @@ simplicity:
 The technique implemented in WRES is adapted from
 `Politis, D. N. and Romano, J. P. (1994)` (see [Where can I learn more
 about the stationary
-bootstrap?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Sampling_uncertainty_assessment#8-Where-can-I-learn-more-about-the-stationary-bootstrap)).
+bootstrap?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#8-where-can-i-learn-more-about-the-stationary-bootstrap).
 
 Consider a time-series, with valid times, `v=1,...,V`, and lead
 durations, `w=1,...,W`. The time-series values always contain pairs of
@@ -349,12 +349,12 @@ time-series. For example, consider a sequence of time-series, such that
 each issued time is separated by one time-step (i.e., one gap between
 consecutive valid times):
 
-t <sub>1</sub> = t <sub>1,1</sub>,…,t <sub>V,W</sub>  
-t <sub>2</sub> = t <sub>2,1</sub>,…,t <sub>V+1,W</sub>  
+t<sub>1</sub> = t<sub>1,1</sub>,…,t<sub>V,W</sub>  
+t<sub>2</sub> = t<sub>2,1</sub>,…,t<sub>V+1,W</sub>  
 .  
 .  
 .  
-t <sub>T</sub> = t <sub>T,1</sub>,…,t <sub>VT,W</sub>
+t<sub>T</sub> = t<sub>T,1</sub>,…,t<sub>VT,W</sub>
 
 The evaluation statistics are computed from all of the values (pairs of
 predictions and observations) within this pool. Typically, when
@@ -382,15 +382,12 @@ denoted: t <sup>r</sup> <sub>1</sub> = t <sup>r</sup> <sub>1,1</sub>,…,t
 <sup>r</sup> <sub>V,W</sub>. Thus, for example, the first realization of
 a pool can be written as:
 
-t <sup>1</sup> <sub>1</sub> = t <sup>1</sup> <sub>1,1</sub>,…,t
-<sup>1</sup> <sub>V,W</sub>  
-t <sup>1</sup> <sub>2</sub> = t <sup>1</sup> <sub>2,1</sub>,…,t
-<sup>1</sup> <sub>V+1,W</sub>  
+t<sup>1</sup><sub>1</sub> = t<sup>1</sup><sub>1,1</sub>,…,t<sup>1</sup><sub>V,W</sub>  
+t<sup>1</sup><sub>2</sub> = t<sup>1</sup><sub>2,1</sub>,…,t<sup>1</sup><sub>V+1,W</sub>  
 .  
 .  
 .  
-t <sup>1</sup> <sub>T</sub> = t <sup>1</sup> <sub>T,1</sub>,…,t
-<sup>1</sup> <sub>VT,W</sub>
+t<sup>1</sup><sub>T</sub> = t<sup>1</sup><sub>T,1</sub>,…,t<sup>1</sup><sub>VT,W</sub>
 
 To generate this realization, the stationary bootstrap uses the
 following sequence:
