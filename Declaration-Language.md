@@ -7,8 +7,8 @@ datasets whose values will be compared or evaluated:
 
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
+observed: observations.csv
+predicted: predictions.csv
 ```
 
 In this example, the two datasets contain time-series values in CSV
@@ -46,10 +46,10 @@ declaration in JSON, which the WRES will accept. For example, the
 equivalent minimal evaluation in JSON is:
 
 ```json
-    {
-      "observed": "observations.csv",
-      "predicted": "predictions.csv"
-    }
+{
+  "observed": "observations.csv",
+  "predicted": "predictions.csv"
+}
 ```
 
 As you can see, YAML tends to be cleaner and more human readable than
@@ -59,10 +59,8 @@ prefer to use it.
 If you are curious, the following resources provide some more
 information about YAML:
 
--   https://en.wikipedia.org/wiki/YAML \[comprehensive description and
-    examples\]
--   https://www.yamllint.com/ \[this will tell you whether your
-    declaration is valid YAML\]
+* https://en.wikipedia.org/wiki/YAML \[comprehensive description and examples\]
+* https://www.yamllint.com/ \[this will tell you whether you declaration is valid YAML\]
 
 # 3. Why has the old format been replaced?
 
@@ -77,27 +75,27 @@ declaration with the old language. Considering the minimal declaration
 above, the equivalent declaration with the old language is this:
 
 ```xml
-    <project>
-        <inputs>
-            <left label="">
-                <type>observations</type>
-                <source>observations.csv</source>
-                <variable>QINE</variable>
-            </left>
-            <right label="HEFS">
-                <type>simulations</type>
-                <source>predictions.csv</source>
-                <variable>SQIN</variable>
-            </right>
-        </inputs>
-        </pair>
-        <metrics>
-            <metric><name>all valid</name></metric>
-        </metrics>
-        <outputs>
-            <destination type="csv2" />
-        </outputs>
-    </project>
+<project>
+    <inputs>
+        <left label="">
+            <type>observations</type>
+            <source>observations.csv</source>
+            <variable>QINE</variable>
+        </left>
+        <right label="HEFS">
+            <type>simulations</type>
+            <source>predictions.csv</source>
+            <variable>SQIN</variable>
+        </right>
+    </inputs>
+    </pair>
+    <metrics>
+        <metric><name>all valid</name></metric>
+    </metrics>
+    <outputs>
+        <destination type="csv2" />
+    </outputs>
+</project>
 ```
 
 # 4. How do I migrate my existing evaluations?
@@ -124,17 +122,17 @@ As indicated above, the basic datasets to compare are `observed` and
 `predicted`:
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
+observed: observations.csv
+predicted: predictions.csv
 ```
 
 Additionally, a `baseline` dataset may be declared as a benchmark for
 the `predicted` dataset.
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
-    baseline: baseline_predictions.csv
+observed: observations.csv
+predicted: predictions.csv
+baseline: baseline_predictions.csv
 ```
 
 For example, when computing a `mean square error skill score`, the
@@ -157,10 +155,10 @@ other datasets (note the plural form, `covariates`, because there may be
 one or more):
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
-    baseline: baseline_predictions.csv
-    covariates: covariate_observations.csv
+observed: observations.csv
+predicted: predictions.csv
+baseline: baseline_predictions.csv
+covariates: covariate_observations.csv
 ```
 
 In this example, the evaluation pairs will include only those valid
@@ -170,14 +168,14 @@ Unlike the `observed`, `predicted` and `baseline` datasets, more than
 one covariate may be declared using a list. For example:
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
-    baseline: baseline_predictions.csv
-    covariates:
-      - sources: precipitation.csv
-        variable: precipitation
-      - sources: temperature.csv
-        variable: temperature
+observed: observations.csv
+predicted: predictions.csv
+baseline: baseline_predictions.csv
+covariates:
+  - sources: precipitation.csv
+    variable: precipitation
+  - sources: temperature.csv
+    variable: temperature
 ```
 
 In this case, the list includes two covariates, one that contains
@@ -189,16 +187,16 @@ will additionally filter evaluation pairs to only those valid times when
 the covariate meets the filter condition(s). For example:
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
-    baseline: baseline_predictions.csv
-    covariates:
-      - sources: precipitation.csv
-        variable: precipitation
-        minimum: 0.25
-      - sources: temperature.csv
-        variable: temperature
-        maximum: 0
+observed: observations.csv
+predicted: predictions.csv
+baseline: baseline_predictions.csv
+covariates:
+  - sources: precipitation.csv
+    variable: precipitation
+    minimum: 0.25
+  - sources: temperature.csv
+    variable: temperature
+    maximum: 0
 ```
 
 In this case, the evaluation pairs will include only those valid times
@@ -214,25 +212,25 @@ scale function can be declared separately for each covariate using the
 `rescale_function`. For example:
 
 ```yaml
-    observed: 
-      sources: observations.csv
-      variable: streamflow
-    predicted: 
-      sources: predictions.csv
-      variable: streamflow
-    covariates:
-      - sources: precipitation.csv
-        variable: precipitation
-        minimum: 0.25
-        rescale_function: total
-      - sources: temperature.csv
-        variable: temperature
-        maximum: 0
-        rescale_function: minimum
-    time_scale:
-      period: 24
-      unit: hours
-      function: mean
+observed: 
+  sources: observations.csv
+  variable: streamflow
+predicted: 
+  sources: predictions.csv
+  variable: streamflow
+covariates:
+  - sources: precipitation.csv
+    variable: precipitation
+    minimum: 0.25
+    rescale_function: total
+  - sources: temperature.csv
+    variable: temperature
+    maximum: 0
+    rescale_function: minimum
+time_scale:
+  period: 24
+  unit: hours
+  function: mean
 ```
 
 In this case, the subject of the evaluation is daily mean streamflow and
@@ -243,8 +241,7 @@ below freezing.
 Otherwise, all of the parameters that can be used to clarify an
 `observed` or `predicted` dataset can be used to clarify a covariate
 dataset (see [5.4. How do I clarify the datasets to evaluate, such as
-the variable to
-use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#54-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
+the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#54-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
 
 ## 5.3. How do I declare a dataset that composes multiple data sources or URIs?
 
@@ -255,11 +252,11 @@ if the `observed` dataset contains several URIs, they may be declared as
 follows:
 
 ```yaml
-    observed: observed.csv
-    predicted: 
-      - predictions.csv
-      - more_predictions.csv
-      - yet_more_predictions.csv
+observed: observed.csv
+predicted: 
+  - predictions.csv
+  - more_predictions.csv
+  - yet_more_predictions.csv
 ```
 
 In this context, the dashes and indentations are important to preserve.
@@ -271,8 +268,8 @@ continuous list or array and uses square brackets to begin and end the
 list:
 
 ```yaml
-    observed: observed.csv
-    predicted: [predictions.csv, more_predictions.csv, yet_more_predictions.csv]
+observed: observed.csv
+predicted: [predictions.csv, more_predictions.csv, yet_more_predictions.csv]
 ```
 
 ## 5.4. How do I clarify the datasets to evaluate, such as the variable to use?
@@ -291,11 +288,11 @@ not clarified by the source format itself, then it may be necessary to
 clarify this within the declaration:
 
 ```yaml
-    observed:
-      - uri: some_observations.csv
-        missing_value: -999.0
-      - more_predictions.csv
-    predicted: some_predictions.csv
+observed:
+  - uri: some_observations.csv
+    missing_value: -999.0
+  - more_predictions.csv
+predicted: some_predictions.csv
 ```
 
 Here, the `some_observations.csv` has now acquired a `uri` property, in
@@ -307,20 +304,19 @@ of data within the dataset). In that case, it would be further necessary
 to distinguish the data `sources` from the `variable`:
 
 ```yaml
-    observed:
-      sources:
-        - uri: some_observations.csv
-          missing_value: -999.0
-        - more_predictions.csv
-      variable: streamflow
-    predicted: some_predictions.csv
+observed:
+  sources:
+    - uri: some_observations.csv
+      missing_value: -999.0
+    - more_predictions.csv
+  variable: streamflow
+predicted: some_predictions.csv
 ```
 
 The following table contains the options that may be used to clarify
 either an `observed` or `predicted` dataset as of v6.14, with examples
 in context. You can also examine the schema, [Does the declaration
-language use a
-schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema),
+language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema),
 which defines the superset of all possible evaluations supported by
 WRES.
 
@@ -377,12 +373,12 @@ features?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#66-how-do-
 There are three scenarios in which you should declare the geographic
 features to evaluate, namely:
 
-1.  When the declared datasets contain more features than you would like
+1. When the declared datasets contain more features than you would like
     to evaluate, i.e., when you would like to evaluate a subset of the
     features for which data is available;
-2.  When you are reading data from a web-service, otherwise the
+1.  When you are reading data from a web-service, otherwise the
     evaluation would request a potentially unlimited amount of data; or
-3.  When there are multiple geographic features present within the
+1.  When there are multiple geographic features present within the
     declared datasets and two or more of the datasets use a different
     feature naming authority. In these circumstances, it is necessary to
     declare how the features are correlated with each other.
@@ -393,8 +389,8 @@ scenarios, you can expect an error message.
 Conversely, it is unnecessary to declare the geographic features to
 evaluate when:
 
-1.  There is a single geographic feature in each dataset; or
-2.  There are multiple geographic features and:
+1. There is a single geographic feature in each dataset; or
+1. There are multiple geographic features and:
     -   All of the datasets use a consistent feature naming authority;
         and
     -   The evaluation should include all of the features discovered.
@@ -422,9 +418,9 @@ authority and the aim is to pair corresponding feature names, the
 features may be declared as follows:
 
 ```yaml
-    features:
-      - DRRC2
-      - DOLC2
+features:
+  - DRRC2
+  - DOLC2
 ```
 
 Where `DRRC2` and `DOLC2` are the names of two geographic features in
@@ -438,9 +434,9 @@ information present, then the features must be declared separately for
 each side of data, as follows:
 
 ```yaml
-    features:
-      - {observed: '07140900', predicted: '21215289'}
-      - {observed: '07141900', predicted: '941030274'}
+features:
+  - {observed: '07140900', predicted: '21215289'}
+  - {observed: '07141900', predicted: '941030274'}
 ```
 
 In this example, the feature authority for the `observed` data is a USGS
@@ -455,17 +451,17 @@ feature authority from the other information present. For example,
 consider the following declaration:
 
 ```yaml
-    observed:
-      sources:
-        - uri: https://nwis.waterservices.usgs.gov/nwis/iv
-          interface: usgs nwis
-      variable:
-        name: '00060'
-    predicted:
-      sources:
-        - uri: data/nwmVector/
-          interface: nwm short range channel rt conus
-      variable: streamflow
+observed:
+  sources:
+    - uri: https://nwis.waterservices.usgs.gov/nwis/iv
+      interface: usgs nwis
+  variable:
+    name: '00060'
+predicted:
+  sources:
+    - uri: data/nwmVector/
+      interface: nwm short range channel rt conus
+  variable: streamflow
 ```
 
 In this case, it is unambiguous that the `observed` data uses a USGS
@@ -483,37 +479,37 @@ information about the feature authority. In this case, the feature
 authority may be declared explicitly:
 
 ```yaml
-    observed:
-      sources: data/DRRC2QINE.xml
-      feature_authority: nws lid
-    predicted:
-      sources: data/drrc2ForecastsOneMonth/
-      feature_authority: nws lid
+observed:
+  sources: data/DRRC2QINE.xml
+  feature_authority: nws lid
+predicted:
+  sources: data/drrc2ForecastsOneMonth/
+  feature_authority: nws lid
 ```
 
 The above unlocks the following as valid declaration:
 
 ```yaml
-    observed:
-      sources: data/DRRC2QINE.xml
-      feature_authority: nws lid
-    predicted:
-      sources: data/drrc2ForecastsOneMonth/
-      feature_authority: nws lid
-    features:
-      - DRRC2
+observed:
+  sources: data/DRRC2QINE.xml
+  feature_authority: nws lid
+predicted:
+  sources: data/drrc2ForecastsOneMonth/
+  feature_authority: nws lid
+features:
+  - DRRC2
 ```
 
 Conversely, in the absence of the declared `feature_authority` for each
 side of data, this would be required:
 
 ```yaml
-    observed:
-      sources: data/DRRC2QINE.xml
-    predicted:
-      sources: data/drrc2ForecastsOneMonth/
-    features:
-      - {observed: DRRC2, predicted: DRRC2}
+observed:
+  sources: data/DRRC2QINE.xml
+predicted:
+  sources: data/drrc2ForecastsOneMonth/
+features:
+  - {observed: DRRC2, predicted: DRRC2}
 ```
 
 ## 6.4. What if I don’t know the relationship between different geographic features?
@@ -528,7 +524,7 @@ Office of Water Prediction web services.
 A feature service may be declared as follows:
 
 ```yaml
-    feature_service: https://[WRDS]/api/location/v3.0/metadata
+feature_service: https://[WRDS]/api/location/v3.0/metadata
 ```
 
 Where `[WRDS]` is the host name of the WRDS feature service.
@@ -541,21 +537,21 @@ associated with each of the feature names that need to be correlated.
 For example, consider the following declaration:
 
 ```yaml
-    observed:
-      sources:
-        - uri: https://nwis.waterservices.usgs.gov/nwis/iv
-          interface: usgs nwis
-      variable:
-        name: '00060'
-    predicted:
-      sources:
-        - uri: data/nwmVector/
-          interface: nwm short range channel rt conus
-      variable: streamflow
-    feature_service: https://[WRDS]/api/location/v3.0/metadata
-    features:
-      - observed: '07140900'
-      - observed: '07141900'
+observed:
+  sources:
+    - uri: https://nwis.waterservices.usgs.gov/nwis/iv
+      interface: usgs nwis
+  variable:
+    name: '00060'
+predicted:
+  sources:
+    - uri: data/nwmVector/
+      interface: nwm short range channel rt conus
+  variable: streamflow
+feature_service: https://[WRDS]/api/location/v3.0/metadata
+features:
+  - observed: '07140900'
+  - observed: '07141900'
 ```
 
 In this case, the feature authority of the `observed` data is a USGS
@@ -579,10 +575,10 @@ For example, consider the following declaration, which requests all
 named features within the Arkansas-Red Basin RFC:
 
 ```yaml
-    feature_service:
-      uri: https://[WRDS]/api/location/v3.0/metadata
-      group: RFC
-      value: ABRFC
+feature_service:
+  uri: https://[WRDS]/api/location/v3.0/metadata
+  group: RFC
+  value: ABRFC
 ```
 
 Where `[WRDS]` is the host name of the WRDS feature service. Here, the
@@ -596,12 +592,12 @@ example, to additionally includes features from the California Nevada
 RFC:
 
 ```yaml
-    feature_service:
-      uri: https://[WRDS]/api/location/v3.0/metadata
-      - group: RFC
-        value: ABRFC
-      - group: RFC
-        value: CNRFC
+feature_service:
+  uri: https://[WRDS]/api/location/v3.0/metadata
+  - group: RFC
+    value: ABRFC
+  - group: RFC
+    value: CNRFC
 ```
 
 By default, each geographic feature is evaluated separately. However, to
@@ -609,11 +605,11 @@ pool all of the geographic features together and produce a single set of
 statistics for the overall group, the `pool` attribute may be declared:
 
 ```yaml
-    feature_service:
-      uri: https://[WRDS]/api/location/v3.0/metadata
-      - group: RFC
-        value: ABRFC
-        pool: true
+feature_service:
+  uri: https://[WRDS]/api/location/v3.0/metadata
+  - group: RFC
+    value: ABRFC
+    pool: true
 ```
 
 ## 6.6. How do I declare a spatial mask to evaluate only a subset of features?
@@ -623,7 +619,7 @@ boundaries for an evaluation. This requires a Well Known Text (WKT)
 string. For example:
 
 ```yaml
-    spatial_mask: 'POLYGON ((-76.825 39.225, -76.825 39.275, -76.775 39.275, -76.775 39.225, -76.825 39.225))'
+spatial_mask: 'POLYGON ((-76.825 39.225, -76.825 39.275, -76.775 39.275, -76.775 39.225, -76.825 39.225))'
 ```
 
 In this case, the evaluation will only include (e.g., gridded) locations
@@ -635,10 +631,10 @@ reference system for the supplied WKT:
 https://en.wikipedia.org/wiki/Spatial_reference_system:
 
 ```yaml
-    spatial_mask: 
-      name: Region south of Ellicott City, MD
-      wkt: 'POLYGON ((-76.825 39.225, -76.825 39.275, -76.775 39.275, -76.775 39.225, -76.825 39.225))'
-      srid: 4326
+spatial_mask: 
+  name: Region south of Ellicott City, MD
+  wkt: 'POLYGON ((-76.825 39.225, -76.825 39.275, -76.775 39.275, -76.775 39.225, -76.825 39.225))'
+  srid: 4326
 ```
 
 # 7. How do I filter the time-series data to consider only specific dates or times?
@@ -647,9 +643,9 @@ https://en.wikipedia.org/wiki/Spatial_reference_system:
 
 You should filter the time-series data in either of these scenarios:
 
-1.  When the goal is to evaluate only a subset of the available
+1. When the goal is to evaluate only a subset of the available
     time-series data; or
-2.  When reading data from a web service, otherwise the evaluation would
+1. When reading data from a web service, otherwise the evaluation would
     request a potentially unlimited amount of data.
 
 ## 7.2. What timelines are understood by WRES and how do I constrain them?
@@ -657,18 +653,18 @@ You should filter the time-series data in either of these scenarios:
 An evaluation may be composed of up to three timelines, depending on the
 type of data to evaluate:
 
-1.  Valid times. These are the ordinary datetimes at which values are
+1. Valid times. These are the ordinary datetimes at which values are
     recorded. For example, if streamflow is observed at
     `2023-03-25T12:00:00Z`, then its “valid time” is
     `2023-03-25T12:00:00Z`.
-2.  Reference times. These are the times to which forecasts are
+1. Reference times. These are the times to which forecasts are
     referenced. In practice, there are different flavors of forecast
     reference times, such as forecast “issued times”, which may
     correspond to the times at which forecast products are released to
     the public, or “T0s”, which may correspond to the times at which a
     forecast model begins forward integration. However, as of v6.14, all
     reference times are considered par.
-3.  Lead times. These are durations rather than datetimes and refer to
+1. Lead times. These are durations rather than datetimes and refer to
     the period elapsed between a forecast reference time and a forecast
     valid time. For example, if a forecast is issued at
     `2023-03-25T12:00:00Z` and valid at `2023-03-25T13:00:00Z`, then its
@@ -688,9 +684,9 @@ exactly on either boundary are included.
 Consider the following declaration of a valid time interval:
 
 ```yaml
-    valid_dates:
-      minimum: 2017-08-07T23:00:00Z
-      maximum: 2017-08-09T17:00:00Z
+valid_dates:
+  minimum: 2017-08-07T23:00:00Z
+  maximum: 2017-08-09T17:00:00Z
 ```
 
 In this case, the evaluation will consider all time-series values whose
@@ -700,8 +696,8 @@ valid times are between `2017-08-07T23:00:00Z` and
 The following is also accepted:
 
 ```yaml
-    valid_dates:
-      minimum: 2017-08-07T23:00:00Z
+valid_dates:
+  minimum: 2017-08-07T23:00:00Z
 ```
 
 In this case, there is a lower bound or `minimum` date, but no upper
@@ -711,18 +707,18 @@ times occur on or after `2017-08-07T23:00:00Z`.
 A reference time interval may be declared in a similar way:
 
 ```yaml
-    reference_dates:
-      minimum: 2017-08-07T23:00:00Z
-      maximum: 2017-08-08T23:00:00Z
+reference_dates:
+  minimum: 2017-08-07T23:00:00Z
+  maximum: 2017-08-08T23:00:00Z
 ```
 
 Finally, lead times may be constrained like this:
 
 ```yaml
-    lead_times:
-      minimum: 0
-      maximum: 18
-      unit: hours
+lead_times:
+  minimum: 0
+  maximum: 18
+  unit: hours
 ```
 
 In this example, the evaluation will only consider forecast values whose
@@ -740,10 +736,10 @@ constrained in WRES.
 For example, consider the following declaration:
 
 ```yaml
-    analysis_times:
-      minimum: -2
-      maximum: 0
-      unit: hours
+analysis_times:
+  minimum: -2
+  maximum: 0
+  unit: hours
 ```
 
 In this case, the evaluation will consider analysis cycles that are less
@@ -763,11 +759,11 @@ A seasonal evaluation is declared with a minimum day and month and a
 maximum day and month. For example:
 
 ```yaml
-    season:
-      minimum_day: 1
-      minimum_month: 4
-      maximum_day: 31
-      maximum_month: 7
+season:
+  minimum_day: 1
+  minimum_month: 4
+  maximum_day: 31
+  maximum_month: 7
 ```
 
 In this example, the evaluation will consider only those pairs whose
@@ -782,7 +778,7 @@ the very last time on 31 July).
 The desired measurement units are declared as follows:
 
 ```yaml
-    unit: m3/s
+unit: m3/s
 ```
 
 The unit may be any valid Unified Code for Units of Measure
@@ -806,12 +802,12 @@ an `alias`, and a formal UCUM unit, known as a `unit`. For example,
 consider the following declaration:
 
 ```yaml
-    unit: K
-    unit_aliases:
-      - alias: °F
-        unit: '[degF]'
-      - alias: °C
-        unit: '[cel]'
+unit: K
+unit_aliases:
+  - alias: °F
+    unit: '[degF]'
+  - alias: °C
+    unit: '[cel]'
 ```
 
 In this example, `°F` and `°C` are informal measurement units whose
@@ -837,10 +833,10 @@ declaring the `minimum` and/or `maximum` values that the evaluation
 should consider, as follows:
 
 ```yaml
-    unit: mm
-    values:
-      minimum: 0.0
-      maximum: 100.0
+unit: mm
+values:
+  minimum: 0.0
+  maximum: 100.0
 ```
 
 In this example, only those values (`observed`, `predicted` and
@@ -853,12 +849,12 @@ Optionally, however, values that fall outside of the nominated range may
 be assigned another value. For example:
 
 ```yaml
-    unit: mm
-    values:
-      minimum: 0.25
-      maximum: 100.0
-      below_minimum: 0.0
-      above_maximum: 100.0
+unit: mm
+values:
+  minimum: 0.25
+  maximum: 100.0
+  below_minimum: 0.0
+  above_maximum: 100.0
 ```
 
 In this example, values that are less than 0.25mm will be assigned a
@@ -871,24 +867,24 @@ assigned a value of 100mm (the `above_maximum` value).
 
 There are three flavors of thresholds that may be declared:
 
-1.  Ordinary thresholds (`thresholds`), which are real-valued. If not
+1. Ordinary thresholds (`thresholds`), which are real-valued. If not
     otherwise declared, the thresholds values are assumed to be in the
     same measurement units as the evaluation;
-2.  Probability thresholds (`probability_thresholds`) whose values must
+1. Probability thresholds (`probability_thresholds`) whose values must
     fall within the interval \[0,1\]. These are converted into
     real-valued thresholds by finding the corresponding quantile of the
     `observed` dataset; and
-3.  Classifier thresholds (`classifier_thresholds`) whose values must
+1. Classifier thresholds (`classifier_thresholds`) whose values must
     fall within the interval \[0,1\]. These are used to convert
     probability forecasts into dichotomous (yes/no) forecasts.
 
 The simplest use of thresholds may look like this, in context:
 
 ```yaml
-    observed: some_observations.csv
-    predicted: some_forecasts.csv
-    unit: ft
-    thresholds: 12.3
+observed: some_observations.csv
+predicted: some_forecasts.csv
+unit: ft
+thresholds: 12.3
 ```
 
 In this case, the evaluation will consider only those pairs of
@@ -899,17 +895,17 @@ There are several other attributes that may be declared alongside the
 threshold value(s). For example, consider this declaration:
 
 ```yaml
-    observed: some_observations.csv
-    predicted: some_forecasts.csv
-    unit: m
-    thresholds:
-      name: MAJOR FLOOD
-      values: 
-        - { value: 23.0, feature: DRRC2 }
-        - { value: 27.0, feature: DOLC2 }
-      operator: greater equal
-      apply_to: predicted
-      unit: ft
+observed: some_observations.csv
+predicted: some_forecasts.csv
+unit: m
+thresholds:
+  name: MAJOR FLOOD
+  values: 
+    - { value: 23.0, feature: DRRC2 }
+    - { value: 27.0, feature: DOLC2 }
+  operator: greater equal
+  apply_to: predicted
+  unit: ft
 ```
 
 In this example, the evaluation will consider only those pairs of
@@ -964,10 +960,10 @@ The probability thresholds and classifier thresholds may be declared in
 a similar way. For example:
 
 ```yaml
-    observed: some_observations.csv
-    predicted: some_forecasts.csv
-    unit: ft
-    probability_thresholds: [0.1,0.5,0.9]
+observed: some_observations.csv
+predicted: some_forecasts.csv
+unit: ft
+probability_thresholds: [0.1,0.5,0.9]
 ```
 
 In this example, the evaluation will consider only those pairs of
@@ -983,16 +979,16 @@ within the evaluation, if desired. For example, consider the following
 declaration:
 
 ```yaml
-    observed: some_file.csv
-    predicted: another_file.csv
-    unit: ft
-    metrics:
-      - name: mean square error skill score
-        thresholds: 23
-      - name: pearson correlation coefficient
-        probability_thresholds:
-          values: [0.1,0.2]
-          operator: greater equal
+observed: some_file.csv
+predicted: another_file.csv
+unit: ft
+metrics:
+  - name: mean square error skill score
+    thresholds: 23
+  - name: pearson correlation coefficient
+    probability_thresholds:
+      values: [0.1,0.2]
+      operator: greater equal
 ```
 
 In this example, the `mean square error skill score` will be computed
@@ -1008,8 +1004,8 @@ separately, the 20th percentile of `observed` values.
 Yes. An evaluation may declare thresholds from one or both of these
 external sources:
 
-1.  The Water Resources Data Service (WRDS) threshold service; and
-2.  Comma separate values from a file on the default filesystem.
+1. The Water Resources Data Service (WRDS) threshold service; and
+1. Comma separate values from a file on the default filesystem.
 
 ## 10.4. How do I declare thresholds from the Water Resources Data Service (WRDS)?
 
@@ -1018,13 +1014,13 @@ request thresholds from the WRDS when declared. Consider the following
 declaration:
 
 ```yaml
-    observed:
-      sources: data/CKLN6_STG.xml
-      feature_authority: nws lid
-    predicted: data/CKLN6_HEFS_STG_forecasts.tgz
-    features:
-      - observed: CKLN6
-    threshold_sources: https://[WRDS]/api/location/v3.0/nws_threshold/
+observed:
+  sources: data/CKLN6_STG.xml
+  feature_authority: nws lid
+predicted: data/CKLN6_HEFS_STG_forecasts.tgz
+features:
+  - observed: CKLN6
+threshold_sources: https://[WRDS]/api/location/v3.0/nws_threshold/
 ```
 
 Where `[WRDS]` is the host name for the WRDS production
@@ -1037,27 +1033,27 @@ will request streamflow thresholds unless otherwise declared.
 Consider a more complicated declaration:
 
 ```yaml
-    observed:
-      sources:
-        - uri: https://nwis.waterservices.usgs.gov/nwis/iv
-          interface: usgs nwis
-      variable:
-        name: '00060'
-    predicted:
-      sources:
-        - uri: data/nwmVector/
-          interface: nwm short range channel rt conus
-      variable: streamflow
-    features:
-      - {observed: '07140900', predicted: '21215289'}
-      - {observed: '07141900', predicted: '941030274'}
-    threshold_sources:
-      uri: https://[WRDS]/api/location/v3.0/nws_threshold/
-      parameter: stage
-      provider: NWS-NRLDB
-      rating_provider: NRLDB
-      missing_value: -999.0
-      feature_name_from: predicted
+observed:
+  sources:
+    - uri: https://nwis.waterservices.usgs.gov/nwis/iv
+      interface: usgs nwis
+  variable:
+    name: '00060'
+predicted:
+  sources:
+    - uri: data/nwmVector/
+      interface: nwm short range channel rt conus
+  variable: streamflow
+features:
+  - {observed: '07140900', predicted: '21215289'}
+  - {observed: '07141900', predicted: '941030274'}
+threshold_sources:
+  uri: https://[WRDS]/api/location/v3.0/nws_threshold/
+  parameter: stage
+  provider: NWS-NRLDB
+  rating_provider: NRLDB
+  missing_value: -999.0
+  feature_name_from: predicted
 ```
 
 In this example, the WRES will ask WRDS to provide all thresholds for
@@ -1073,7 +1069,7 @@ from the Water Resources Data Service (WRDS). For example, consider the
 following declaration:
 
 ```yaml
-    threshold_sources: data/thresholds.csv
+threshold_sources: data/thresholds.csv
 ```
 
 In this example, thresholds will be read from the path
@@ -1086,14 +1082,14 @@ to qualify thresholds from CSV files. For example, consider the
 following declaration:
 
 ```yaml
-    threshold_sources:
-      - uri: data/thresholds.csv
-        missing_value: -999.0
-        feature_name_from: observed
-      - uri: data/more_thresholds.csv
-        missing_value: -999.0
-        feature_name_from: predicted
-        type: probability
+threshold_sources:
+  - uri: data/thresholds.csv
+    missing_value: -999.0
+    feature_name_from: observed
+  - uri: data/more_thresholds.csv
+    missing_value: -999.0
+    feature_name_from: predicted
+    type: probability
 ```
 
 In this example, thresholds will be read from two separate paths on the
@@ -1133,9 +1129,9 @@ by WRES and how do I constrain
 them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#72-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them),
 namely:
 
-1.  Valid times;
-2.  Reference times (of forecasts); and
-3.  Lead times (of forecasts).
+1. Valid times;
+1. Reference times (of forecasts); and
+1. Lead times (of forecasts).
 
 There is a consistent grammar for declaring a regular sequence of pools
 along each of these timelines. In each case, the sequence begins at the
@@ -1147,12 +1143,12 @@ For the same reason, a sequence of pools requires both a constraint on
 the timeline and the pool sequence itself. For example:
 
 ```yaml
-    reference_dates:
-      minimum: 2023-03-17T00:00:00Z
-      maximum: 2023-03-19T19:00:00Z
-    reference_date_pools:
-      period: 13
-      unit: hours
+reference_dates:
+  minimum: 2023-03-17T00:00:00Z
+  maximum: 2023-03-19T19:00:00Z
+reference_date_pools:
+  period: 13
+  unit: hours
 ```
 
 In this example, there is a regular sequence of reference time pools.
@@ -1207,24 +1203,24 @@ declared in a similar way. For example, the equivalent pools by valid
 time are:
 
 ```yaml
-    valid_dates:
-      minimum: 2023-03-17T00:00:00Z
-      maximum: 2023-03-19T19:00:00Z
-    valid_date_pools:
-      period: 13
-      unit: hours
+valid_dates:
+  minimum: 2023-03-17T00:00:00Z
+  maximum: 2023-03-19T19:00:00Z
+valid_date_pools:
+  period: 13
+  unit: hours
 ```
 
 A similar sequence of lead time pools may be declared as follows:
 
 ```yaml
-    lead_times:
-      minimum: 0
-      maximum: 44
-      unit: hours
-    lead_time_pools:
-      period: 13
-      unit: hours
+lead_times:
+  minimum: 0
+  maximum: 44
+  unit: hours
+lead_time_pools:
+  period: 13
+  unit: hours
 ```
 
 ## 11.2. Can I declare a regular sequence of pools that overlap each other?
@@ -1234,13 +1230,13 @@ boundaries may not abut perfectly. This is achieved by declaring a
 `frequency`, which operates alongside the `period`. For example:
 
 ```yaml
-    reference_dates:
-      minimum: 2023-03-17T00:00:00Z
-      maximum: 2023-03-19T19:00:00Z
-    reference_date_pools:
-      period: 13
-      frequency: 7
-      unit: hours
+reference_dates:
+  minimum: 2023-03-17T00:00:00Z
+  maximum: 2023-03-19T19:00:00Z
+reference_date_pools:
+  period: 13
+  frequency: 7
+  unit: hours
 ```
 
 In this case, a new reference time pool will begin every 7 hours and
@@ -1306,10 +1302,10 @@ For example, to declare a desired timescale that represents a mean
 average value over a 6 hour period, use the following:
 
 ```yaml
-    time_scale:
-      function: mean
-      period: 6
-      unit: hours
+time_scale:
+  function: mean
+  period: 6
+  unit: hours
 ```
 
 ## 12.2. Can I declare a timescale that spans certain dates?
@@ -1322,12 +1318,12 @@ April and the instant before 0Z on 1 August (i.e., the end of 31 July),
 declare the following:
 
 ```yaml
-    time_scale:
-      function: maximum
-      minimum_day: 1
-      minimum_month: 4
-      maximum_day: 31 
-      maximum_month: 7
+time_scale:
+  function: maximum
+  minimum_day: 1
+  minimum_month: 4
+  maximum_day: 31 
+  maximum_month: 7
 ```
 
 More information and examples can be found here: [Time Scale and
@@ -1343,8 +1339,8 @@ described in [What is the simplest possible evaluation I can
 declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#1-what-is-the-simplest-possible-evaluation-i-can-declare):
 
 ```yaml
-    observed: observations.csv
-    predicted: predictions.csv
+observed: observations.csv
+predicted: predictions.csv
 ```
 
 When no metrics are declared explicitly, the software will read the
@@ -1360,10 +1356,10 @@ to calculate only a subset of the metrics that are technically valid for
 a given type of data. A list of metrics may be declared as follows:
 
 ```yaml
-    metrics:
-      - sample size
-      - mean error
-      - mean square error
+metrics:
+  - sample size
+  - mean error
+  - mean square error
 ```
 
 The list of supported metrics is contained in this spreadsheet: [list of
@@ -1378,13 +1374,13 @@ and not others, you can indicate that specific graphics formats should
 be omitted for some metrics:
 
 ```yaml
-    metrics:
-      - sample size
-      - mean error
-      - name: ensemble quantile quantile diagram
-        png: false
-        svg: false
-      - mean square error
+metrics:
+  - sample size
+  - mean error
+  - name: ensemble quantile quantile diagram
+    png: false
+    svg: false
+  - mean square error
 ```
 
 In this example, the `png` and `svg` graphics formats would be omitted
@@ -1418,9 +1414,9 @@ Summary statistics are declared as a list of `summary_statistics`. For
 example:
 
 ```yaml
-    summary_statistics:
-      - mean
-      - standard deviation
+summary_statistics:
+  - mean
+  - standard deviation
 ```
 
 By default, summary statistics are calculated across all geographic
@@ -1428,13 +1424,13 @@ features. Optionally, the `dimensions` to summarize may be declared
 explicitly. For example:
 
 ```yaml
-    summary_statistics:
-      statistics: 
-        - mean
-        - standard deviation
-      dimensions:
-        - features
-        - feature groups
+summary_statistics:
+  statistics: 
+    - mean
+    - standard deviation
+  dimensions:
+    - features
+    - feature groups
 ```
 
 In this example, the `features` option indicates that summary statistics
@@ -1455,19 +1451,19 @@ the `quantiles` and the `histogram`. In that case, the statistic `name`
 must be qualified separately from the parameters. For example:
 
 ```yaml
-    summary_statistics:
-      statistics:
-        - mean
-        - median
-        - minimum
-        - maximum
-        - standard deviation
-        - mean absolute
-        - name: quantiles
-          probabilities: [0.05,0.5,0.95]
-        - name: histogram
-          bins: 5
-        - box plot
+summary_statistics:
+  statistics:
+    - mean
+    - median
+    - minimum
+    - maximum
+    - standard deviation
+    - mean absolute
+    - name: quantiles
+      probabilities: [0.05,0.5,0.95]
+    - name: histogram
+      bins: 5
+    - box plot
 ```
 
 The default `probabilities` associated with the `quantiles` are 0.1,
@@ -1480,9 +1476,9 @@ technique, known as the “stationary bootstrap”. The declaration requires
 a `sample_size` and a list of `quantiles` to estimate. For example:
 
 ```yaml
-    sampling_uncertainty:
-      sample_size: 1000
-      quantiles: [0.05,0.95]
+sampling_uncertainty:
+  sample_size: 1000
+  quantiles: [0.05,0.95]
 ```
 
 Care should be taken in choosing the `sample_size` because each
@@ -1490,17 +1486,17 @@ additional sample requires that the pairs are resampled for every pool
 and the statistics recalculated each time, which is computationally
 expensive.
 
-See: \[\[Sampling uncertainty assessment\]\] for more details.
+See: [Sampling uncertainty assessment](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment) for more details.
 
 # 16. How do I declare output formats to write?
 
 The statistics output formats are declared by listing them. For example:
 
 ```yaml
-    output_formats:
-      - csv
-      - pairs
-      - png
+output_formats:
+  - csv
+  - pairs
+  - png
 ```
 
 When no `output_formats` are declared, the software will write the
@@ -1555,7 +1551,7 @@ below:
 # 18. Do you have some examples of complete declarations?
 
 Yes, examples of complete declarations can be found in a separate wiki,
-\[\[Complete Examples of Evaluation Declarations\]\].
+[[Complete Examples of Evaluation Declarations]] **TODO**.
 
 # 19. Does the declaration language use a schema?
 
@@ -1584,9 +1580,9 @@ will be straightforward. You should generally look for the simplest/most
 understandable among them. For example, a declaration like this:
 
 ```yaml
-    observed: some_observations.csv
-    predicted: some_forecasts.csv
-    foo: bar.csv
+observed: some_observations.csv
+predicted: some_forecasts.csv
+foo: bar.csv
 ```
 
 Will produce an error like this, because the `foo` key is not part of
@@ -1607,14 +1603,14 @@ invalid:
 1.  The declaration is not a valid YAML document. You can test whether
     your declaration is a valid YAML document using an online tool, such
     as: https://www.yamllint.com/
-2.  The declaration contains options that are not understood or allowed
+1.  The declaration contains options that are not understood or allowed
     by WRES (specifically, they are not consistent with the declaration
     schema, as described in [Does the declaration language use a
     schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema)).
     For example, if you include options that are misspelled or options
     that fall outside valid bounds, such as probabilities that fall
     outside \[0,1\], you can expect an error; or
-3.  The declaration contains options that are disallowed by WRES in
+1.  The declaration contains options that are disallowed by WRES in
     combination with other options. For example, if you add an
     ensemble-like metric and declare that none of the data types are
     ensemble-like, then you can expect an error.
@@ -1627,13 +1623,13 @@ be listed at once. For example, consider the following invalid
 declaration:
 
 ```yaml
-    observed: some_observations.csv
-    predicted: some_predictions.csv
-    lead_time_pools:
-      period: 13
-      unit: hours
-    metrics:
-      - probability of detection
+observed: some_observations.csv
+predicted: some_predictions.csv
+lead_time_pools:
+  period: 13
+  unit: hours
+metrics:
+  - probability of detection
 ```
 
 This declaration produces the following errors:
@@ -1652,10 +1648,10 @@ immediately intuitive. For example, consider the following, invalid
 declaration:
 
 ```yaml
-    observed: some_observations.csv
-    predicted: some_predictions.csv
-    metrics:
-      - some metric
+observed: some_observations.csv
+predicted: some_predictions.csv
+metrics:
+  - some metric
 ```
 
 Since `some metric` is not an expected metric, this declaration will
