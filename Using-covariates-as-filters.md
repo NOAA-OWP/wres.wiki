@@ -1,5 +1,3 @@
-# Using covariates to filter evaluation pairs
-
 # 1. What is a covariate?
 
 A covariate is a separate dataset that varies alongside the main
