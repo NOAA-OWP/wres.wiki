@@ -67,7 +67,7 @@ may be substantially weakened, to the extent that improvements from
 several years of model upgrades cannot be reliably detected, let alone a
 single model upgrade.
 
-**FIGURE OUT HOW TO GET FIRST IMAGE TRANSFERRED!**
+[[images/sampling_uncertainty_assessment/s1.png]]
 
 However, when using a large reforecast dataset (in this case, 1985-1999)
 and explicitly assessing the sampling uncertainties, there is a greater
@@ -81,7 +81,7 @@ meteorological forcing is lagged, i.e., takes some time to “wash
 through”, depending on basin characteristics (e.g., fast vs. slow
 responding).
 
-**SECOND IMAGE, TOO**
+[[images/sampling_uncertainty_assessment/s2.png]]
 
 Unless you calculate the sampling uncertainties explicitly, you are
 relying on experience to know when your statistics are informative. Can
@@ -165,7 +165,7 @@ quantiles and declaring graphics formats, these quantiles will be drawn
 as error bars in the graphics (when you declare more than two quantiles,
 the WRES will always draw the outermost quantiles). For example:
 
-**THIRD IMAGE**
+[[images/sampling_uncertainty_assessment/DRRC2HSF_DRRC2HSF_HEFS_BIAS_FRACTION.png]]
 
 # 5. Is sampling uncertainty expensive to calculate?
 
