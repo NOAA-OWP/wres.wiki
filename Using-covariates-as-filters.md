@@ -92,4 +92,4 @@ location. Future iterations of the software may relax these constraints.
 # 5. How do I declare covariates?
 
 See [How do I declare covariate
-datasets?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-how-do-i-declare-covariate-datasets) on the (Declaration Language)[https://github.com/NOAA-OWP/wres/wiki/Declaration-Language] page.
+datasets?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-how-do-i-declare-covariate-datasets) on the [Declaration Language](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language) page.
