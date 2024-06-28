@@ -1,5 +1,3 @@
-# Evaluation summary statistics
-
 # 1. What are summary statistics?
 
 Summary statistics describe or summarize a collection of evaluation
