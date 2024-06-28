@@ -36,7 +36,7 @@ summarized?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Evalu
 # 4. How do I declare summary statistics?
 
 See [How do I declare summary
-statistics?][(https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#14-how-do-i-declare-summary-statistics)] on the (Declaration Language)[https://github.com/NOAA-OWP/wres/wiki/Declaration-Language] page.
+statistics?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#14-how-do-i-declare-summary-statistics) on the [Declaration Language](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language) page.
 
 # 5. Can I calculate sampling uncertainties for summary statistics?
 
