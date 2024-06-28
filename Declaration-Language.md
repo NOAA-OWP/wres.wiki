@@ -148,8 +148,8 @@ and `observed` datasets and then, finally, by comparing the two
 As of v6.22, covariate datasets can be used to filter evaluation pairs.
 For example, precipitation forecasts may be evaluated conditionally upon
 observed temperatures (a covariate) being at or below freezing. Further
-information about covariates is available here: \[\[Using covariates as
-filters\]\].
+information about covariates is available here: [Using covariates as
+filters](https://github.com/NOAA-OWP/wres/wiki/Using-covariates-as-filters).
 
 In the simplest case, involving a single covariate dataset without
 additional parameters, the covariate may be declared in the same way as
