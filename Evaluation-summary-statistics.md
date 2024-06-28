@@ -42,5 +42,5 @@ statistics?][(https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#14-how-
 
 No. For a complete answer see: [Can I calculate sampling-uncertainties
 for summary
-statistics?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Sampling_uncertainty_assessment#6-Can-I-calculate-sampling-uncertainties-for-summary-statistics)
-on the [Declaration Language](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language) page.
+statistics?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#6-can-i-calculate-sampling-uncertainties-for-summary-statistics)
+on the [Sampling uncertainty assessment](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment) page.
