@@ -1479,8 +1479,8 @@ Some of these formats support additional parameters, as follows:
 
 | Parameter | Applicable formats | Purpose | Example in context |
 |----|----|----|----|
-| `width` | All graphics formats (e.g., `png`). | An integer value (greater than 0) that prescribes the width of the graphics to produce. |  |
-| `height` | All graphics formats (e.g., `png`). | An integer value (greater than 0) that prescribes the height of the graphics to produce. |  |
+| ```width```| All graphics formats (e.g., ```png```). | An integer value (greater than 0) that prescribes the width of the graphics to produce.  | <pre>metrics:<br>  - name: png<br>    width: 800<br></pre> |
+| ```height```| All graphics formats (e.g., ```png```). | An integer value (greater than 0) that prescribes the height of the graphics to produce.  | <pre>metrics:<br>  - name: png<br>    height: 600<br></pre> |
 
 # 15. Are there any other options?
 
@@ -1490,11 +1490,12 @@ below:
 
 | Option | Purpose | Example in context |
 |----|----|----|
-| `pair_frequency` | By default, all paired values are included. However, this option allows for paired values to be included only at a prescribed frequency, such as every 12 hours. |  |
-| `cross_pair` | When calculating skill scores, all paired values are used by default. This can be misleading when the (`observed`, `predicted`) pairs contain many more or fewer pairs than the (`observed`, `baseline`) pairs. In order to mitigate this, cross pairing is supported. When using cross-pairing, only those pairs whose valid times appear in both sets of pairs will be included. In addition, the treatment of forecast reference times is prescribed by an option. The available options are: |  |
-| `minimum_sample_size` | An integer greater than zero that identifies the minimum sample size for which a statistic will be included. For continuous measures, this is the number of pairs. For dichotomous measures, it is the smaller of the number of occurrences and non-occurrences of the dichotomous event. If a statistic was computed from a smaller sample size than the `minimum_sample_size`, it will be discarded. |  |
-| `decimal_format` | The decimal format to use when writing statistics to numeric formats. It also controls the format of tick labels for time-based domain axes in generated graphics. |  |
-| `duration_format` | The duration format to use when writing statistics to numeric formats. It also controls the units of time-based domain axes in generated graphics. The supported values include: |  |
+| ```pair_frequency```| By default, all paired values are included. However, this option allows for paired values to be included only at a prescribed frequency, such as every 12 hours. | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>pair_frequency:<br>  period: 12<br>  unit: hours<br></pre> |
+| ```cross_pair```| When calculating skill scores, all paired values are used by default. This can be misleading when the (```observed```, ```predicted```) pairs contain many more or fewer pairs than the (```observed```, ```baseline```) pairs. In order to mitigate this, cross pairing is supported. When using cross-pairing, only those pairs whose valid times appear in both sets of pairs will be included. In addition, the treatment of forecast reference times is prescribed by an option. The available options are:<br>- ```exact```: Only admit those pairs whose forecast reference times appear in both sets of pairs; and<br>- ```fuzzy```: Choose the nearest forecast reference times in both sets of pairs and discard any others.
+In all cases, the resulting skill score statistics will always use the same number of (```observed```, ```predicted```) pairs and (```observed```, ```baseline```) pairs. In addition, when using ```exact``` cross-pairing, the valid times and reference times are both guaranteed to match exactly. | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>baseline: some_more_predictions.csv<br>cross_pair: exact<br></pre> |
+| ```minimum_sample_size```| An integer greater than zero that identifies the minimum sample size for which a statistic will be included. For continuous measures, this is the number of pairs. For dichotomous measures, it is the smaller of the number of occurrences and non-occurrences of the dichotomous event. If a statistic was computed from a smaller sample size than the ```minimum_sample_size```, it will be discarded. | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>minimum_sample_size: 30<br></pre> |
+| ```decimal_format```| The decimal format to use when writing statistics to numeric formats. It also controls the format of tick labels for time-based domain axes in generated graphics. | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>decimal_format: '#0.000000'<br></pre> |
+| ```duration_format```| The duration format to use when writing statistics to numeric formats. It also controls the units of time-based domain axes in generated graphics. The supported values include:<br>- ```seconds```<br>- ```minutes```<br>- ```hours```<br>- ```days``` | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>duration_format: hours<br></pre> |
 
 # 16. Do you have some examples of complete declarations?
 
