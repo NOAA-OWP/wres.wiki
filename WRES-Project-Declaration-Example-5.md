@@ -70,8 +70,12 @@ features:
 # A feature service can be defined to declare groups of features to include
 # in an evaluation, or to "crosswalk" identifiers with known but different 
 # "feature authority".
+#
+# The WRDS services are only available to those running the WRES at the NWC;
+# hence, the URL is omitted, below, and replaced with "[WRDS]". For the example
+# to execute replace "[WRDS]" appropriately. 
 feature_service:
-  uri: https://nwcal-wrds.nwc.nws.noaa.gov/api/location/v3.0/metadata
+  uri: https://[WRDS]/api/location/v3.0/metadata
   groups:
     # Employs a tag provided by WRDS location services to identify all known USGS
     # Gages-II reference gauges that are headwater locations.
