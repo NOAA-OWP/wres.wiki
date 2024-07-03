@@ -189,7 +189,7 @@ below freezing.
 Otherwise, all of the parameters that can be used to clarify an
 `observed` or `predicted` dataset can be used to clarify a covariate
 dataset (see [5.4. How do I clarify the datasets to evaluate, such as
-the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#54-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
+the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#34-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
 
 ## 3.3. How do I declare a dataset that composes multiple data sources or URIs?
 
@@ -264,7 +264,7 @@ predicted: some_predictions.csv
 The following table contains the options that may be used to clarify
 either an `observed` or `predicted` dataset as of v6.14, with examples
 in context. You can also examine the schema, [Does the declaration
-language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema),
+language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#17-does-the-declaration-language-use-a-schema),
 which defines the superset of all possible evaluations supported by
 WRES.
 
@@ -309,14 +309,14 @@ avoidance of doubt, these options extend the options available for an
 
 Geographic features may be declared explicitly by listing each feature
 to evaluate ([How do I declare a list of geographic features to
-evaluate?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#62-how-do-i-declare-a-list-of-geographic-features-to-evaluate)).
+evaluate?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#42-how-do-i-declare-a-list-of-geographic-features-to-evaluate)).
 Alternatively, they may be declared implicitly, either by declaring a
 named region to evaluate ([How do I declare a region to evaluate without
 listing all of the features within
-it?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#65-how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it))
+it?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#45-how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it))
 or by declaring a geospatial mask ([How do I declare a spatial mask to
 evaluate only a subset of
-features?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#66-how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)).
+features?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#46-how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)).
 
 There are three scenarios in which you should declare the geographic
 features to evaluate, namely:
@@ -1074,7 +1074,7 @@ hence 16 pools of data to evaluate.
 In general, an evaluation will require a regular sequence of pools along
 one or more of the timelines described in [What timelines are understood
 by WRES and how do I constrain
-them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#72-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them),
+them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them),
 namely:
 
 1. Valid times;
@@ -1086,7 +1086,7 @@ along each of these timelines. In each case, the sequence begins at the
 `minimum` value and ends at the `maximum` value associated with the
 corresponding timeline described in [What timelines are understood by
 WRES and how do I constrain
-them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#72-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them).
+them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them).
 For the same reason, a sequence of pools requires both a constraint on
 the timeline and the pool sequence itself. For example:
 
@@ -1554,7 +1554,7 @@ invalid:
 1.  The declaration contains options that are not understood or allowed
     by WRES (specifically, they are not consistent with the declaration
     schema, as described in [Does the declaration language use a
-    schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#19-does-the-declaration-language-use-a-schema)).
+    schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#17-does-the-declaration-language-use-a-schema)).
     For example, if you include options that are misspelled or options
     that fall outside valid bounds, such as probabilities that fall
     outside \[0,1\], you can expect an error; or
