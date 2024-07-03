@@ -1,4 +1,4 @@
-The declaration language refers to the language employed by the WRES to declare an evaluation that is to executed. 
+The declaration language refers to the language employed by the WRES to declare the contents of an evaluation. 
 
 # 1. What is the simplest possible evaluation I can declare?
 
