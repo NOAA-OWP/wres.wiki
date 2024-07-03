@@ -299,9 +299,9 @@ avoidance of doubt, these options extend the options available for an
 
 | Option | Purpose | Examples in context |
 |----|----|----|
-| `minimum` | Allows for the declaration of a `minimum` value the covariate should take. Only those evaluation pairs will be considered when the covariate value is at or above the `minimum` value at the same valid time. The measurement unit is the unit in which the covariate dataset is supplied. The time scale is the evaluation time scale. |  |
-| `maximum` | Allows for the declaration of a `maximum` value the covariate should take. Only those evaluation pairs will be considered when the covariate value is at or below the `maximum` value at the same valid time. The measurement unit is the unit in which the covariate dataset is supplied. The time scale is the evaluation time scale. |  |
-| `rescale_function` | A function to use when rescaling the covariate dataset to the evaluation time scale. |  |
+| ```minimum```| Allows for the declaration of a ```minimum``` value the covariate should take. Only those evaluation pairs will be considered when the covariate value is at or above the ```minimum``` value at the same valid time. The measurement unit is the unit in which the covariate dataset is supplied. The time scale is the evaluation time scale. | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>covariates:<br>  - sources: some_covariate_observations.csv<br>    minimum: 14<br></pre> |
+| ```maximum```| Allows for the declaration of a ```maximum``` value the covariate should take. Only those evaluation pairs will be considered when the covariate value is at or below the ```maximum``` value at the same valid time. The measurement unit is the unit in which the covariate dataset is supplied. The time scale is the evaluation time scale. | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>covariates:<br>  - sources: some_covariate_observations.csv<br>    maximum: 28<br></pre> |
+| ```rescale_function```| A function to use when rescaling the covariate dataset to the evaluation time scale.  | <pre>observed: some_observations.csv<br>predicted: some_predictions.csv<br>covariates:<br>  - sources: some_covariate_observations.csv<br>    maximum: 28<br>    rescale_function: total<br></pre> |
 
 # 4. How do I declare geographic features to evaluate?
 
