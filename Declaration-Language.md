@@ -1449,7 +1449,7 @@ output_formats:
 
 When no `output_formats` are declared, the software will write the
 `csv2` format, by default. For example, when considering the simplest
-possible evaluation described in [1. What is the simplest possible
+possible evaluation described in [What is the simplest possible
 evaluation I can
 declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#1-what-is-the-simplest-possible-evaluation-i-can-declare),
 no `output_formats` are declared and `csv2` will be written.
