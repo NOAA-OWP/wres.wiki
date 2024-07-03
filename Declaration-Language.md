@@ -62,61 +62,9 @@ information about YAML:
 * https://en.wikipedia.org/wiki/YAML \[comprehensive description and examples\]
 * https://www.yamllint.com/ \[this will tell you whether you declaration is valid YAML\]
 
-# 3. Why has the old format been replaced?
+# 3. How do I declare the datasets to evaluate?
 
-The YAML format replaces the old declaration format, which was XML.
-Overall, the new format is much cleaner and less fussy than the old
-format. In particular, the different components of an evaluation may be
-declared in any order and there is no special “markup” required to
-declare items (e.g., like ```<foo>some data</foo>```
-for xml). As such, an evaluation declared with the new language
-typically requires 30% or fewer characters than an equivalent
-declaration with the old language. Considering the minimal declaration
-above, the equivalent declaration with the old language is this:
-
-```xml
-<project>
-    <inputs>
-        <left label="">
-            <type>observations</type>
-            <source>observations.csv</source>
-            <variable>QINE</variable>
-        </left>
-        <right label="HEFS">
-            <type>simulations</type>
-            <source>predictions.csv</source>
-            <variable>SQIN</variable>
-        </right>
-    </inputs>
-    </pair>
-    <metrics>
-        <metric><name>all valid</name></metric>
-    </metrics>
-    <outputs>
-        <destination type="csv2" />
-    </outputs>
-</project>
-```
-
-# 4. How do I migrate my existing evaluations?
-
-Backwards compatibility will be maintained for some period. In practice,
-this means that the WRES will continue to accept evaluations in the old
-(XML) language, as well as the new language.
-
-It will also propose a migrated declaration in the new format when it
-receives an evaluation in the old format. You will find the migrated
-declaration towards the beginning of the “standard out” from the
-software. When running WRES as a standalone, this will appear in the
-command prompt that you are using to execute the WRES. When running an
-evaluation against the Central OWP WRES (COWRES) web service or using
-the web GUI, the standard out is conveniently linked to the job
-metadata, which is accessible from the job link (accessible from the
-COWRES response or web GUI).
-
-# 5. How do I declare the datasets to evaluate?
-
-## 5.1. How do I declare a baseline dataset?
+## 3.1. How do I declare a baseline dataset?
 
 As indicated above, the basic datasets to compare are `observed` and
 `predicted`:
@@ -141,7 +89,7 @@ For example, when computing a `mean square error skill score`, the
 and `observed` datasets and then, finally, by comparing the two
 `mean square error` scores in a skill score.
 
-## 5.2. How do I declare covariate datasets?
+## 3.2. How do I declare covariate datasets?
 
 As of v6.22, covariate datasets can be used to filter evaluation pairs.
 For example, precipitation forecasts may be evaluated conditionally upon
@@ -243,7 +191,7 @@ Otherwise, all of the parameters that can be used to clarify an
 dataset (see [5.4. How do I clarify the datasets to evaluate, such as
 the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#54-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
 
-## 5.3. How do I declare a dataset that composes multiple data sources or URIs?
+## 3.3. How do I declare a dataset that composes multiple data sources or URIs?
 
 You can declare multiple datasets by listing them. In this regard, YAML
 has two styles for collections, such as arrays, lists and maps. The
@@ -272,7 +220,7 @@ observed: observed.csv
 predicted: [predictions.csv, more_predictions.csv, yet_more_predictions.csv]
 ```
 
-## 5.4. How do I clarify the datasets to evaluate, such as the variable to use?
+## 3.4. How do I clarify the datasets to evaluate, such as the variable to use?
 
 In some cases, it may be necessary to clarify the datasets to evaluate.
 For example, if a URI references a dataset that contains multiple
@@ -331,7 +279,7 @@ WRES.
 | `ensemble_filter` | A filter that selects a subset of the ensemble forecasts to include in the evaluation or exclude from the evaluation. Only applies to datasets that contain ensemble forecasts. By default, the named members are included. |  |
 | `time_shift` | A time shift that is applied to the valid times associated with all time-series values. This may be used to to help pair values whose times are not exactly coincident. |  |
 | `time_scale` | The timescale associated with the time-series values. This may be necessary when the timescale is not explicitly included in the source format. In general, a time-scale is only required when the time-series values must be rescaled in order to form pairs. For example, if the `observed` dataset contains instantaneous values and the `predicted` dataset contains values that represent a 6-hour average, then the `observed` time-series values must be “upscaled” to 6-hourly averages before they can be paired with their corresponding `predicted` values. Upscaling to a desired time scale is only possible if the existing timescale is known/declared. |  |
-| `time_zone_offset` | The time zone offset associated with the dataset. This is only necessary when the source format does not explicitly identify the time zone in which the timestamps are recorded. Accepts either a quantitative time zone offset or, less precisely, a time zone shorthand, such as `CST` (Central Standard Time). When using a numeric offset, the value must be enclosed within single or double quotes to clarify that it should be treated as a time zone offset and not a number. |  |
+| `time_zone_offset` | The time zone offset associated with the dataset. This is only necessary when the source format does not explicitly identify the time zone in which the timestamps are recorded. Accepts either a quantitative time zone offset in ISO 8601 format (e.g., '-06:00') or, less precisely, a time zone shorthand, such as `CST` (Central Standard Time). When using a numeric offset, the value must be enclosed within single or double quotes to clarify that it should be treated as a time zone offset and not a number. |  |
 
 The following table contains the additional options that may be used to
 clarify a `baseline` dataset as of v6.14, with examples in context. For
@@ -355,9 +303,9 @@ avoidance of doubt, these options extend the options available for an
 | `maximum` | Allows for the declaration of a `maximum` value the covariate should take. Only those evaluation pairs will be considered when the covariate value is at or below the `maximum` value at the same valid time. The measurement unit is the unit in which the covariate dataset is supplied. The time scale is the evaluation time scale. |  |
 | `rescale_function` | A function to use when rescaling the covariate dataset to the evaluation time scale. |  |
 
-# 6. How do I declare geographic features to evaluate?
+# 4. How do I declare geographic features to evaluate?
 
-## 6.1. When do I need to declare geographic features?
+## 4.1. When do I need to declare geographic features?
 
 Geographic features may be declared explicitly by listing each feature
 to evaluate ([How do I declare a list of geographic features to
@@ -395,7 +343,7 @@ evaluate when:
         and
     -   The evaluation should include all of the features discovered.
 
-## 6.2. How do I declare a list of geographic features to evaluate?
+## 4.2. How do I declare a list of geographic features to evaluate?
 
 Different datasets may name geographic features differently. Formally
 speaking, they may use different “feature authorities”. For example,
@@ -444,7 +392,7 @@ Site Code and the feature authority for the `predicted` data is a
 National Water Model feature ID. The quotes around the names indicate
 that the values should be treated as characters, rather than numbers.
 
-## 6.3. Can I declare a geographic feature authority explicitly?
+## 4.3. Can I declare a geographic feature authority explicitly?
 
 Yes. Often, this is unnecessary because the software can determine the
 feature authority from the other information present. For example,
@@ -512,7 +460,7 @@ features:
   - {observed: DRRC2, predicted: DRRC2}
 ```
 
-## 6.4. What if I don’t know the relationship between different geographic features?
+## 4.4. What if I don’t know the relationship between different geographic features?
 
 If you are using datasets with different feature authorities and are
 either unaware of how features relate to each other across the different
@@ -564,7 +512,7 @@ each feature must be qualified as `observed` because the feature names
 are expressed as USGS Site Codes and the `observed` data uses this
 feature authority.
 
-## 6.5. How do I declare a region to evaluate without listing all of the features within it?
+## 4.5. How do I declare a region to evaluate without listing all of the features within it?
 
 You may use the WRDS Feature Service to acquire a list of features for a
 named geographic region, such as a River Forecast Center (RFC). The WRDS
@@ -612,7 +560,7 @@ feature_service:
     pool: true
 ```
 
-## 6.6. How do I declare a spatial mask to evaluate only a subset of features?
+## 4.6. How do I declare a spatial mask to evaluate only a subset of features?
 
 Yes, you can declare a spatial mask that defines the geospatial
 boundaries for an evaluation. This requires a Well Known Text (WKT)
@@ -637,9 +585,9 @@ spatial_mask:
   srid: 4326
 ```
 
-# 7. How do I filter the time-series data to consider only specific dates or times?
+# 5. How do I filter the time-series data to consider only specific dates or times?
 
-## 7.1. When should I filter the time-series data?
+## 5.1. When should I filter the time-series data?
 
 You should filter the time-series data in either of these scenarios:
 
@@ -648,7 +596,7 @@ You should filter the time-series data in either of these scenarios:
 1. When reading data from a web service, otherwise the evaluation would
     request a potentially unlimited amount of data.
 
-## 7.2. What timelines are understood by WRES and how do I constrain them?
+## 5.2. What timelines are understood by WRES and how do I constrain them?
 
 An evaluation may be composed of up to three timelines, depending on the
 type of data to evaluate:
@@ -724,7 +672,7 @@ lead_times:
 In this example, the evaluation will only consider forecast values whose
 lead times are between 0 hours and 18 hours, inclusive.
 
-## 7.3. How do I constrain analysis times?
+## 5.3. How do I constrain analysis times?
 
 When using model analyses in an evaluation, these analyses are sometimes
 referenced to the model initialization time, which is a particular
@@ -746,7 +694,7 @@ In this case, the evaluation will consider analysis cycles that are less
 than 2 hours before the model initialization time, up to the
 initialization time of 0 hours.
 
-## 7.4. How do I declare a seasonal evaluation?
+## 5.4. How do I declare a seasonal evaluation?
 
 The WRES allows for a seasonal evaluation to be declared through a
 `season` filter. The `season` filter will apply to the valid times
@@ -771,9 +719,9 @@ valid times (non-forecast sources) or reference times (forecast sources)
 fall between 0Z on 1 April and an instant before 0Z on 1 August (i.e.,
 the very last time on 31 July).
 
-# 8. How do I declare the measurement units for the evaluation?
+# 6. How do I declare the measurement units for the evaluation?
 
-## 8.1. What units does WRES accept and how do I declare them?
+## 6.1. What units does WRES accept and how do I declare them?
 
 The desired measurement units are declared as follows:
 
@@ -792,7 +740,7 @@ Further details on units of measurement can be found in a separate wiki,
 [Units of
 measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
 
-## 8.2. What happens if WRES does not understand a unit supplied in a data source?
+## 6.2. What happens if WRES does not understand a unit supplied in a data source?
 
 If a data source contains a measurement unit that is unrecognized by
 WRES, you may receive an `UnrecognizedUnitException` indicating that a
@@ -823,7 +771,7 @@ Further information about units of measurement and aliases can be found
 in a separate wiki, [Units of
 measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
 
-# 9. How do I filter the time-series data to consider only values within a range?
+# 7. How do I filter the time-series data to consider only values within a range?
 
 In some cases, it is necessary to omit values that fall outside a
 particular range. For example, it may be desirable to only evaluation
@@ -861,9 +809,9 @@ In this example, values that are less than 0.25mm will be assigned a
 value of 0mm (the `below_minimum` value) and values above 100mm will be
 assigned a value of 100mm (the `above_maximum` value).
 
-# 10. How do I declare thresholds to use in an evaluation?
+# 8. How do I declare thresholds to use in an evaluation?
 
-## 10.1. What types of thresholds are supported and how do I declare them?
+## 8.1. What types of thresholds are supported and how do I declare them?
 
 There are three flavors of thresholds that may be declared:
 
@@ -971,7 +919,7 @@ In this example, the evaluation will consider only those pairs of
 than each of the 10th, 50th and 90th percentiles of the `observed`
 values.
 
-## 10.2. What if I want to declare different thresholds for different metrics?
+## 8.2. What if I want to declare different thresholds for different metrics?
 
 All of the declaration options for thresholds that are applied to the
 evaluation as a whole can be applied equally to individual metrics
@@ -999,7 +947,7 @@ for those pairs of `observed` and `predicted` values where the
 than or equal to the 10th percentile of `observed` values and,
 separately, the 20th percentile of `observed` values.
 
-## 10.3. Can I obtain thresholds from external data sources?
+## 8.3. Can I obtain thresholds from external data sources?
 
 Yes. An evaluation may declare thresholds from one or both of these
 external sources:
@@ -1007,7 +955,7 @@ external sources:
 1. The Water Resources Data Service (WRDS) threshold service; and
 1. Comma separate values from a file on the default filesystem.
 
-## 10.4. How do I declare thresholds from the Water Resources Data Service (WRDS)?
+## 8.4. How do I declare thresholds from the Water Resources Data Service (WRDS)?
 
 For those users with access to the WRDS threshold service, the WRES will
 request thresholds from the WRDS when declared. Consider the following
@@ -1062,7 +1010,7 @@ the `parameter` of `stage`, the `provider` of `NWS-NRLDB`, and the
 feature IDs of `21215289` and `941030274`. Furthermore, the evaluation
 will consider any threshold values of –999.0 to be missing values.
 
-## 10.5. How do I declare thresholds to read from CSV files?
+## 8.5. How do I declare thresholds to read from CSV files?
 
 Thresholds may be read from CSV files in a similar way to thresholds
 from the Water Resources Data Service (WRDS). For example, consider the
@@ -1112,9 +1060,9 @@ location:
     CKLN6, 10, 12
     WALN6, 7.5, 9.5
 
-# 11. How do I declare the pools of data that should be evaluated separately?
+# 9. How do I declare the pools of data that should be evaluated separately?
 
-## 11.1. How do I declare a regular sequence of pools?
+## 9.1. How do I declare a regular sequence of pools?
 
 A “pool” is the atomic unit of paired data from which a statistic is
 computed. Typically, there are many pools of pairs in each evaluation.
@@ -1223,7 +1171,7 @@ lead_time_pools:
   unit: hours
 ```
 
-## 11.2. Can I declare a regular sequence of pools that overlap each other?
+## 9.2. Can I declare a regular sequence of pools that overlap each other?
 
 Yes, pools may overlap or underlap each other; in other words, the pool
 boundaries may not abut perfectly. This is achieved by declaring a
@@ -1268,7 +1216,7 @@ visualization:
 Here, pools `rp1` through `rp7` each contain one forecast and pool `rp8`
 contains no forecasts.
 
-# 12. How do I declare the desired timescale (e.g., accumulation period)?
+# 10. How do I declare the desired timescale (e.g., accumulation period)?
 
 The desired timescale associated with the evaluation is declarative,
 which means that it may be different than the timescale of the existing
@@ -1279,7 +1227,7 @@ More information about the timescale and rescaling can be found here:
 [Time Scale and Rescaling Time
 Series](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series).
 
-## 12.1. How do I declare a fixed timescale?
+## 10.1. How do I declare a fixed timescale?
 
 A fixed timescale contains three elements, namely:
 
@@ -1308,7 +1256,7 @@ time_scale:
   unit: hours
 ```
 
-## 12.2. Can I declare a timescale that spans certain dates?
+## 10.2. Can I declare a timescale that spans certain dates?
 
 Yes. The desired timescale can span an explicit `period` that begins or
 ends on a particular date or an implicit (and potentially varying)
@@ -1330,9 +1278,9 @@ More information and examples can be found here: [Time Scale and
 Rescaling Time
 Series](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series).
 
-# 13. How do I declare the metrics to evaluate?
+# 11. How do I declare the metrics to evaluate?
 
-## 13.1. Why do I need to declare the metrics to evaluate?
+## 11.1. Why do I need to declare the metrics to evaluate?
 
 In principle, you don’t. Recall the simplest possible evaluation
 described in [What is the simplest possible evaluation I can
@@ -1349,7 +1297,7 @@ types of data discovered. For example, if one of the data sources
 contains ensemble forecasts, then the software will include all metrics
 that are appropriate for ensemble forecasts.
 
-## 13.2. I only want to calculate a few metrics. How can I do that?
+## 11.2. I only want to calculate a few metrics. How can I do that?
 
 While the metrics can be chosen by the software, it is often desirable
 to calculate only a subset of the metrics that are technically valid for
@@ -1366,7 +1314,7 @@ The list of supported metrics is contained in this spreadsheet: [list of
 metrics supported by
 WRES](https://drive.google.com/open?id=1aRUvdktBdD0ZRMmnp4xT6P3BqmGMJGX8qCtMbGuf_r0).
 
-## 13.3. Do any of the metrics have parameters that I can declare?
+## 11.3. Do any of the metrics have parameters that I can declare?
 
 In rare cases, it may be necessary to declare parameter values for some
 metrics. For example, if graphics formats are required for some metrics
@@ -1402,7 +1350,7 @@ The list of currently supported parameter values are tabulated below.
 | `ensemble_average` | All single-valued metrics as they relate to ensemble forecasts (e.g., `mean error`). | A function to use when deriving a single value from an ensemble of values. For example, to calculate the ensemble mean, the `ensemble_average` should be `mean`. The supported values are: |  |
 | `summary_statistics` | All time-series metrics (e.g., `time to peak error`). | A collection of summary statistics to calculate from the distribution of time-series errors. For example, when calculating the `time to peak error`, there is one error value for each forecast and hence a distribution of errors across all forecasts. When declaring the `median` in this context, the median time to peak error will be reported alongside the distribution of errors. The supported values are: |  |
 
-# 14. How do I declare summary statistics?
+# 12. How do I declare summary statistics?
 
 Summary statistics can be used to describe or summarize a broader
 collection of evaluation statistics, such as the statistics associated
@@ -1469,7 +1417,7 @@ summary_statistics:
 The default `probabilities` associated with the `quantiles` are 0.1,
 0.5, and 0.9. The default number of `bins` in the `histogram` is 10.
 
-# 15. How do I ask for sampling uncertainties to be estimated?
+# 13. How do I ask for sampling uncertainties to be estimated?
 
 The sampling uncertainties may be estimated using a resampling
 technique, known as the “stationary bootstrap”. The declaration requires
@@ -1488,7 +1436,7 @@ expensive.
 
 See: [Sampling uncertainty assessment](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment) for more details.
 
-# 16. How do I declare output formats to write?
+# 14. How do I declare output formats to write?
 
 The statistics output formats are declared by listing them. For example:
 
@@ -1534,7 +1482,7 @@ Some of these formats support additional parameters, as follows:
 | `width` | All graphics formats (e.g., `png`). | An integer value (greater than 0) that prescribes the width of the graphics to produce. |  |
 | `height` | All graphics formats (e.g., `png`). | An integer value (greater than 0) that prescribes the height of the graphics to produce. |  |
 
-# 17. Are there any other options?
+# 15. Are there any other options?
 
 Yes, there several additional other options for filtering or
 transforming data or otherwise refining the evaluation. These are listed
@@ -1548,12 +1496,12 @@ below:
 | `decimal_format` | The decimal format to use when writing statistics to numeric formats. It also controls the format of tick labels for time-based domain axes in generated graphics. |  |
 | `duration_format` | The duration format to use when writing statistics to numeric formats. It also controls the units of time-based domain axes in generated graphics. The supported values include: |  |
 
-# 18. Do you have some examples of complete declarations?
+# 16. Do you have some examples of complete declarations?
 
 Yes, examples of complete declarations can be found in a separate wiki,
 [[Complete Examples of Evaluation Declarations]] **TODO**.
 
-# 19. Does the declaration language use a schema?
+# 17. Does the declaration language use a schema?
 
 Yes, the declaration language uses a schema, which defines the superset
 of declarations that the WRES could accept. The schema uses the JSON
@@ -1591,7 +1539,7 @@ the schema and the schema does not permit additional properties:
     wres.config.yaml.DeclarationException: When comparing the declared evaluation to the schema, encountered 1 errors, which must be fixed. Hint: some of these errors may have the same origin, so look for the most precise/informative error(s) among them. The errors are:
         - $.foo: is not defined in the schema and the schema does not allow additional properties
 
-# 20. What does this error really mean?
+# 18. What does this error really mean?
 
 You will sometimes encounter warnings or errors that relate to your
 declaration. For example, if an error is wrapped in a
