@@ -118,24 +118,24 @@ with a period of “6 hours”, this may be declared as follows (with
 context):
 
 ```yml
-    observed:
-      sources: some_file.csv
-      time_scale:
-        function: total
-        period: 6
-        unit: hours
+observed:
+  sources: some_file.csv
+  time_scale:
+    function: total
+    period: 6
+    unit: hours
 ```
 
 Similarly, when the evaluation time scale is a “total” within a period
 of “24 hours”, this may be declared as follows (with context):
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    time_scale:
-      function: total
-      period: 24
-      unit: hours
+observed: some_file.csv
+predicted: some_other_file.csv
+time_scale:
+  function: total
+  period: 24
+  unit: hours
 ```
 
 ### How do I declare an instantaneous time scale?
@@ -146,11 +146,11 @@ as “instantaneous”, regardless of the time scale `function`. If the
 used to declare an instantaneous time scale for the `observed` dataset:
 
 ```yml
-    observed:
-      sources: some_file.csv
-      time_scale:
-        period: 1
-        unit: minute
+observed:
+  sources: some_file.csv
+  time_scale:
+    period: 1
+    unit: minute
 ```
 
 ### How do I declare an evaluation time scale that spans a fixed interval?
@@ -160,28 +160,28 @@ from 0Z on 1 April through the end of the day on 31 July (i.e., one
 instant before 0Z on 1 August):
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    time_scale:
-      function: mean
-      minimum_month: 4
-      minimum_day: 1
-      maximum_month: 7
-      maximum_day: 31
+observed: some_file.csv
+predicted: some_other_file.csv
+time_scale:
+  function: mean
+  minimum_month: 4
+  minimum_day: 1
+  maximum_month: 7
+  maximum_day: 31
 ```
 
 The following declares an evaluation time scale that spans a 90 day
 period that begins at 0Z on 1 April:
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    time_scale:
-      function: mean
-      period: 90
-      unit: days
-      minimum_month: 4
-      minimum_day: 1
+observed: some_file.csv
+predicted: some_other_file.csv
+time_scale:
+  function: mean
+  period: 90
+  unit: days
+  minimum_month: 4
+  minimum_day: 1
 ```
 
 The following declares an evaluation time scale that spans a 31 day
@@ -189,14 +189,14 @@ period that ends just before 0Z on 1 February (in other words, the month
 of January):
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    time_scale:
-      function: mean
-      period: 30
-      unit: days
-      maximum_month: 1
-      maximum_day: 31
+observed: some_file.csv
+predicted: some_other_file.csv
+time_scale:
+  function: mean
+  period: 30
+  unit: days
+  maximum_month: 1
+  maximum_day: 31
 ```
 
 ## When do I need to declare a time scale for a dataset?
@@ -265,15 +265,15 @@ To provide further control over how the upscaling is performed, a
 each new upscaled measurement. For example:
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    time_scale:
-      function: total
-      period: 24
-      unit: hours
-    pair_frequency:
-      period: 6
-      unit: hours
+observed: some_file.csv
+predicted: some_other_file.csv
+time_scale:
+  function: total
+  period: 24
+  unit: hours
+pair_frequency:
+  period: 6
+  unit: hours
 ```
 
 In this example, a 24-hour accumulation will be computed every 6 hours
@@ -317,15 +317,15 @@ extended period (e.g., 1 April through 31 July), then the following
 declaration is admissible:
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    unit: m3
-    time_scale:
-      function: total
-      minimum_month: 4
-      minimum_day: 1
-      maximum_month: 7
-      maximum_day: 31
+observed: some_file.csv
+predicted: some_other_file.csv
+unit: m3
+time_scale:
+  function: total
+  minimum_month: 4
+  minimum_day: 1
+  maximum_month: 7
+  maximum_day: 31
 ```
 
 In other words, evaluate the `total` volume in `m³` from 1 April through
@@ -443,14 +443,14 @@ mean?!](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Seri
 Yes. You may declare the `rescale_lenience` as follows:
 
 ```yml
-    observed: some_file.csv
-    predicted: some_other_file.csv
-    unit: m3
-    time_scale:
-      function: total
-      period: 24
-      unit: hours
-    rescale_lenience: all
+observed: some_file.csv
+predicted: some_other_file.csv
+unit: m3
+time_scale:
+  function: total
+  period: 24
+  unit: hours
+rescale_lenience: all
 ```
 
 This will allow rescaling to be performed for all sides of data
