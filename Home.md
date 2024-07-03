@@ -24,7 +24,7 @@ Executing an evaluation requires either (1) obtaining the latest distribution .z
 
 ### How do I build and install the software locally?
 
-To build WRES for local use, clone the repository, and run the following commands in your preferred terminal
+To build WRES for local use, clone the repository, and run the following commands in your preferred terminal (use `gradlew.bat` on a Windows machine):
 
     ./gradlew check javadoc installDist
 
@@ -43,9 +43,8 @@ To execute a project you can run the following command:
 
 ## Example Evaluation
 
-If the software was cloned, built, and installed locally, running the following command will execute a test project using the executable you have created
-(this running successfully is reliant on being in the `wres/build/install/wres` directory)
+Once the software has been installed locally, running the following command (use `wres.bat` on a Windows machine) will execute a test project using the executable you have created (this running successfully is reliant on being in the `wres/build/install/wres` directory):
 
-    bin/wres execute ../../../systests/testScenario/evaluation.yml
+    bin/wres ../../../systests/testScenario/evaluation.yml
 
 
