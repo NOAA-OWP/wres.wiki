@@ -8,20 +8,20 @@
 # forecast data and the computation of a temporal offset (due to time zones) in order to 
 # align the forecasts and observations.
 label: Example 1
-# Observations are provided in a PI-timeseries file as 24h QME. Though the path
-# below is relative, for most executions of WRES, it will need to be an absolute
-# path starting from the directory /mnt/wres_share/... on the WRES Deployment
-# Platform.
+
+# Observations are provided in a PI-timeseries file as 24h QME.
 observed:
   sources: data/abrfcExample/LGNN5_QME.xml
   variable: QME
   type: observations
+
 # The forecasts are HEFS provided in a gzipped tarball of PI-timeseries XML files.
 predicted:
   label: HEFS
   sources: data/abrfcExample/LGNN5_hefs_flow_1yr.tgz
   variable: QINE
   type: ensemble forecasts
+
 # The baseline for calculating skill scores are ESP forecasts also provided in a
 # gzipped tarball of PI-timeseries XML files. 
 baseline:
@@ -29,8 +29,10 @@ baseline:
   sources: data/abrfcExample/LGNN5_hefs-mefp_flow_1yr.tgz
   variable: QINE
   type: ensemble forecasts
+
 # The measurement unit of the evaluation
 unit: CMS
+
 # The evaluation is restricted to pairs that have a lead time of 42h. In general, 
 # it may be more useful to evaluate a longer period of lead durations, setting 
 # minimum to be "0" hours and maximum to be "120", "240", or even longer depending
@@ -41,16 +43,19 @@ lead_times:
   minimum: 42
   maximum: 42
   unit: hours
+
 # The time scale of the evaluation, which matches that of the observations.
 time_scale:
   function: mean
   period: 24
   unit: hours
+
 # Specifies the thresholds for which to perform the evaluation as quantiles of the
 # distribution of the "observed" data.
 probability_thresholds:
   values: [0.1, 0.25, 0.5, 0.75, 0.9, 0.95]
   operator: greater equal
+
 # The metrics to calculate
 metrics:
   - mean error
@@ -62,8 +67,10 @@ metrics:
   - brier score
   - sample size
   - continuous ranked probability score
+
 # The decimal format to use when writing numeric outputs.
 decimal_format: '#0.000000'
+
 # The output formats to write.
 output_formats:
   - csv
