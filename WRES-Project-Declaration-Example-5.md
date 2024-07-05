@@ -1,9 +1,14 @@
 ```yml
+# NOTE: Execution of this evaluation requires access to NWC-hosted WRDS services. You
+# will not be able to execute this evaluation, as is, unless you are on a machine that
+# can access those services. To execute, be sure to replace "[WRDS]" with the correct
+# WRDS services URL. If you are not sure of that URL, contact the WRES team.
+
 # This example illustrates how to incorporate data from the sources USGS NWIS, and NWM
 # and AHPS forecasts served through WRDS services hosted at the NWC. Each source has 
 # its own unique requirements for use, as described below. In this case, the NWM 
 # medium-range channel routing forecasts are being evaluated against USGS observations
-# and compared to AHPS forecasts for the same locations. To determine locations, the 
+# and compared to AHPS forecasts for the same locations. To determine features, the 
 # user is defining one feature explicitly, while using WRDS location services to 
 # identify other features.
 label: Example 5
@@ -12,7 +17,7 @@ label: Example 5
 # acquisition of instantaneous values; at present, that is the only USGS service
 # to which it can connect. In this case, instantaneous streamflow values are obtained 
 # by specifying the USGS variable code 00060. The features for which data is acquired
-# is specified by the "features" below.  The dates for which data is acquired 
+# is specified by the "features" tag below.  The dates for which data is acquired 
 # are specified by the "valid_dates".
 observed:
   label: USGS NWIS Observed Flows
@@ -28,10 +33,6 @@ observed:
 # (for channel routing data). Though the "feature authority" is included, it is 
 # unnecessary since the "wrds nwm" interface is specified so that the authority is
 # already known.
-#
-# The WRDS services are only available to those running the WRES at the NWC;
-# hence, the URL is omitted, below, and replaced with "[WRDS]". For the example
-# to execute replace "[WRDS]" appropriately. 
 predicted:
   label: WRDS NWM MRF Single Valued Streamflow Forecasts
   sources:
@@ -48,10 +49,6 @@ predicted:
 # data. The attribute "seperate_metrics" is included to ensure that the 
 # metrics are computed separately for the baseline dataset, as well as the 
 # predicted dataset (and the skill score).
-#
-# The WRDS services are only available to those running the WRES at the NWC;
-# hence, the URL is omitted, below, and replaced with "[WRDS]". For the example
-# to execute replace "[WRDS]" appropriately. 
 baseline:
   label: AHPS Single Valued Flow Forecasts
   sources:
@@ -70,10 +67,6 @@ features:
 # A feature service can be defined to declare groups of features to include
 # in an evaluation, or to "crosswalk" identifiers with known but different 
 # "feature authority".
-#
-# The WRDS services are only available to those running the WRES at the NWC;
-# hence, the URL is omitted, below, and replaced with "[WRDS]". For the example
-# to execute replace "[WRDS]" appropriately. 
 feature_service:
   uri: https://[WRDS]/api/location/v3.0/metadata
   groups:
