@@ -1310,9 +1310,7 @@ metrics:
   - mean square error
 ```
 
-The list of supported metrics is contained in this spreadsheet: [list of
-metrics supported by
-WRES](https://drive.google.com/open?id=1aRUvdktBdD0ZRMmnp4xT6P3BqmGMJGX8qCtMbGuf_r0).
+The list of supported metrics is provided here: \[\[List of metrics available\]\].
 
 ## 11.3. Do any of the metrics have parameters that I can declare?
 
