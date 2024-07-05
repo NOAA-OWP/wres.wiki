@@ -1,4 +1,8 @@
 ```yml
+# NOTE: The observed and predicted data, below, are available in the repository in 
+# systests/smalldata. Either download or clone the repository and modify the sources paths
+# accordingly.
+
 # An example of an evaluation of single-valued, operational flow forecasts applying a time
 # series metric, such as time-to-peak-error. Such evaluations are inherently different than
 # other evaluations which most often yield results per lead time or other temporal pooling
