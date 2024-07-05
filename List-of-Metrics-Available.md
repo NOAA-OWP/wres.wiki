@@ -1,6 +1,6 @@
 The below lists the metrics available to users of the WRES, providing the text that must be entered into the declaration to specify the corresponding metric. Text provided in parentheses and leading hyphens, '-', which are included to better delineate between metric names, should not be included in the declaration.			
 
-**Metric listed by output type against corresponding input type.**
+# Metric listed by output type against corresponding input type.
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
@@ -118,7 +118,7 @@ The below lists the metrics available to users of the WRES, providing the text t
 - Valid categories for single-valued pairs with no thresholds defined: B3
 - Valid categories for time-series of single-valued pairs: C4, C8
 
-**Metric listed by input type against output type**
+# Metric listed by input type against output type
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
