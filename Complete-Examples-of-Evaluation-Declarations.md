@@ -1,11 +1,16 @@
 WRES performs an evaluation following instructions provided to it by a
 user through an evaluation project declaration file, as described in the
-\[\[Declaration language\]\].
+\[\[Declaration language\]\]. The following sections provide examples of project declarations;
+instructions to execute those examples either through the NWC-hosted Central OWP WRES (COWRES) or locally using a release package or built software; a link to the current project declaration
+schema; and supporting information.
 
-The following sections provide examples of project declarations,
-instructions to execute those examples through the current WRES
-web-service landing page, a link to the current project declaration
-schema, and support information.
+### Executing the Examples Through the Central OWP WRES Web Interface
+
+The COWRES is a WRES web service hosted at the National Water Center (NWC). For those with access to that service, any example below can be executed with paths for ```sources``` modified following guidance available in the WRES User Support VLab wiki, or you can contact the WRES Team.
+
+### Executing the Examples Locally
+
+Instructions for executing the examples locally, from either an installed release package or locally built software, are provided in the table, below, and in the YAML example declarations following the links. Data will need to be downloaded and the paths for ```sources``` modified to point to the downloaded location. See the table, below, for more information.
 
 ## Examples
 
@@ -24,17 +29,9 @@ _NOTE: The data supporting examples 1, 2, and 3, are currently unavailable to th
 | 4 | Evaluation of single valued forecasts against observations through a time series analysis including the metrics “time to peak error” and “time to peak relative error”. The data backing this evaluation is available in the repository at https://github.com/NOAA-OWP/wres/tree/master/systests/smalldata. Clone the repository or download the data, and modify the declaration accordingly. | \[\[WRES Project Declaration Example 4\]\] |
 | 5 | Example of the use of the data sources USGS NWIS, WRDS-served NWM channel routing NetCDF output files, the WRDS AHPS forecast data services, and the WRDS location service. Execution of this examples requires access to NWC-hosted WRDS services; the WRDS URL must be known and the example modified to point to those services. | \[\[WRES Project Declaration Example 5\]\] |
 
-### Executing the Examples Through the Central OWP WRES Web Interface
-
-Under construction
-
-### Executing the Examples Locally
-
-Under construction!
-
 ## Declaration Schema
 
-Additionally, the schema of the XML in which the above examples are
+Additionally, the schema of the YAML in which the above examples are
 provided, including descriptions of various options (more descriptions
 will be added in the future), can be found here (for WRES version 6.14):
 
