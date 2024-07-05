@@ -24,9 +24,9 @@ The metrics available within WRES are listed below. They are organized by input 
                <div class="row-header-wrapper" style="line-height: 19px">1</div>
             </th>
             <td class="s3"></td>
-            <td class="s4" dir="ltr">INPUT TYPE</td>
             <td class="s5"></td>
             <td class="s5"></td>
+            <td class="s5"><b>INPUT TYPE</b></td>
             <td class="s5"></td>
             <td class="s5"></td>
             <td class="s5"></td>
@@ -35,7 +35,7 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="836335295R3" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">2</div>
             </th>
-            <td class="s6" dir="ltr">OUTPUT TYPE</td>
+            <td class="s6" dir="ltr"><b>OUTPUT TYPE</b></td>
             <td class="s7" dir="ltr">SINGLE VALUED</td>
             <td class="s7" dir="ltr">SINGLE VALUED TIME SERIES</td>
             <td class="s7">DISCRETE PROBABILITY</td>
