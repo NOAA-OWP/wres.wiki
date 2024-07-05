@@ -8,20 +8,9 @@ The metrics available within WRES are listed below. They are organized by input 
    <table class="waffle" cellspacing="0" cellpadding="0">
       <tbody>
       <thead>
-         <tr>
-            <th class="row-header freezebar-origin-ltr"></th>
-            <th id="836335295C0" style="width:160px;" class="column-headers-background">A</th>
-            <th id="836335295C1" style="width:257px;" class="column-headers-background">B</th>
-            <th id="836335295C2" style="width:298px;" class="column-headers-background">C</th>
-            <th id="836335295C3" style="width:292px;" class="column-headers-background">D</th>
-            <th id="836335295C4" style="width:268px;" class="column-headers-background">E</th>
-            <th id="836335295C5" style="width:165px;" class="column-headers-background">F</th>
-            <th id="836335295C6" style="width:286px;" class="column-headers-background">G</th>
-         </tr>
-      </thead>
          <tr style="height: 19px">
             <th id="836335295R2" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">1</div>
+               <div class="row-header-wrapper" style="line-height: 19px"></div>
             </th>
             <td class="s3"></td>
             <td class="s5"></td>
@@ -31,9 +20,20 @@ The metrics available within WRES are listed below. They are organized by input 
             <td class="s5"></td>
             <td class="s5"></td>
          </tr>
+         <tr>
+            <th class="row-header freezebar-origin-ltr"></th>
+            <th id="836335295C0" style="width:160px;" class="column-headers-background"></th>
+            <th id="836335295C1" style="width:257px;" class="column-headers-background">B</th>
+            <th id="836335295C2" style="width:298px;" class="column-headers-background">C</th>
+            <th id="836335295C3" style="width:292px;" class="column-headers-background">D</th>
+            <th id="836335295C4" style="width:268px;" class="column-headers-background">E</th>
+            <th id="836335295C5" style="width:165px;" class="column-headers-background">F</th>
+            <th id="836335295C6" style="width:286px;" class="column-headers-background">G</th>
+         </tr>
+      </thead>
          <tr style="height: 19px">
             <th id="836335295R3" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">2</div>
+               <div class="row-header-wrapper" style="line-height: 19px"></div>
             </th>
             <td class="s6" dir="ltr"><b>OUTPUT TYPE</b></td>
             <td class="s7" dir="ltr">SINGLE VALUED</td>
