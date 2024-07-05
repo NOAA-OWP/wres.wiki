@@ -1,6 +1,6 @@
-The below lists the metrics available to users of the WRES, providing the text that must be entered into the declaration to specify the corresponding metric. Text provided in parentheses and leading hyphens, '-', which are included to better delineate between metric names, should not be included in the declaration.			
+The metrics available within WRES are listed below. They are organized by input data type and output data type. The metric names should be declared without any leading hyphens, '-', or any of the qualifying information contained in brackets.			
 
-# Metric listed by output type against corresponding input type.
+# Metric listed by output type against input type
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
