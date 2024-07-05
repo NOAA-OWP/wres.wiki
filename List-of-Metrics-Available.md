@@ -7,9 +7,21 @@ The below lists the metrics available to users of the WRES, providing the text t
 <div class="ritz grid-container" dir="ltr">
    <table class="waffle" cellspacing="0" cellpadding="0">
       <tbody>
+      <thead>
+         <tr>
+            <th class="row-header freezebar-origin-ltr"></th>
+            <th id="836335295C0" style="width:160px;" class="column-headers-background">A</th>
+            <th id="836335295C1" style="width:257px;" class="column-headers-background">B</th>
+            <th id="836335295C2" style="width:298px;" class="column-headers-background">C</th>
+            <th id="836335295C3" style="width:292px;" class="column-headers-background">D</th>
+            <th id="836335295C4" style="width:268px;" class="column-headers-background">E</th>
+            <th id="836335295C5" style="width:165px;" class="column-headers-background">F</th>
+            <th id="836335295C6" style="width:286px;" class="column-headers-background">G</th>
+         </tr>
+      </thead>
          <tr style="height: 19px">
             <th id="836335295R2" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">3</div>
+               <div class="row-header-wrapper" style="line-height: 19px">1</div>
             </th>
             <td class="s3"></td>
             <td class="s4" dir="ltr">INPUT TYPE</td>
@@ -21,7 +33,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R3" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">4</div>
+               <div class="row-header-wrapper" style="line-height: 19px">2</div>
             </th>
             <td class="s6" dir="ltr">OUTPUT TYPE</td>
             <td class="s7" dir="ltr">SINGLE VALUED</td>
@@ -33,7 +45,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R4" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">5</div>
+               <div class="row-header-wrapper" style="line-height: 19px">3</div>
             </th>
             <td class="s8" dir="ltr">SCORE (NUMBER)</td>
             <td class="s9" dir="ltr">- bias fraction<br>- coefficient of determination<br>- pearson correlation coefficient<br>- index of agreement<br>- mean absolute error<br>- mean absolute error skill score<br>-mean error<br>- median error<br>-root mean square error<br>- root mean square error normalized<br>-volumetric efficiency<br>- sample size<br>- kling gupta efficiency<br>- mean square error<br>- mean square error skill score<span style="font-weight:normal;"> (Nash-Sutcliffe model efficiency coefficient)</span><br>- mean square error skill score normalized<br>minimum <span style="font-weight:normal;">(for each side of pairs)</span><br>- maximum<span style="font-weight:normal;"> (for each side of pairs)</span><br>- mean <span style="font-weight:normal;">(for each side of pairs)</span><br>- standard deviation <span style="font-weight:normal;">(for each side of pairs)</span></td>
@@ -45,7 +57,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R5" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">6</div>
+               <div class="row-header-wrapper" style="line-height: 19px">4</div>
             </th>
             <td class="s11 softmerge" dir="ltr">
                <div class="softmerge-inner" style="width:415px;left:-1px">SCORE (TIME DURATION)</div>
@@ -59,7 +71,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R6" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">7</div>
+               <div class="row-header-wrapper" style="line-height: 19px">5</div>
             </th>
             <td class="s8" dir="ltr">DIAGRAM</td>
             <td class="s9" dir="ltr">- quantile quantile diagram</td>
@@ -71,7 +83,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R7" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">8</div>
+               <div class="row-header-wrapper" style="line-height: 19px">6</div>
             </th>
             <td class="s8" dir="ltr">TABLE</td>
             <td class="s9"></td>
@@ -83,7 +95,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R8" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">9</div>
+               <div class="row-header-wrapper" style="line-height: 19px">7</div>
             </th>
             <td class="s8">BOXPLOT</td>
             <td class="s9" dir="ltr">- box plot of errors <span style="font-weight:normal;">(for single-valued predictions; one box per pool)</span><br>- box plot of percentage errors <span style="font-weight:normal;">(for single-valued predictions; one box per pool)</span></td>
@@ -95,7 +107,7 @@ The below lists the metrics available to users of the WRES, providing the text t
          </tr>
          <tr style="height: 19px">
             <th id="836335295R9" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">10</div>
+               <div class="row-header-wrapper" style="line-height: 19px">8</div>
             </th>
             <td class="s8" dir="ltr">PAIRED</td>
             <td class="s9"></td>
@@ -125,6 +137,14 @@ The below lists the metrics available to users of the WRES, providing the text t
 <div class="ritz grid-container" dir="ltr">
    <table class="waffle" cellspacing="0" cellpadding="0">
       <tbody>
+      <thead>
+         <tr>
+            <th class="row-header freezebar-origin-ltr"></th>
+            <th id="2047196827C0" style="width:228px;" class="column-headers-background">A</th>
+            <th id="2047196827C1" style="width:295px;" class="column-headers-background">B</th>
+            <th id="2047196827C2" style="width:134px;" class="column-headers-background">C</th>
+         </tr>
+      </thead>
          <tr style="height: 19px">
             <th id="2047196827R0" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">1</div>
