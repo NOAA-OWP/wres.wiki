@@ -20,12 +20,14 @@ observed:
     function: mean
     period: 1
     unit: seconds
+
 # Forecasts are provided as PI-timeseries XML files contained beneath a directory.
 # The directory is navigated recursively with every file found processed.
 predicted:
   label: Operational Single-Valued Forecasts
   sources: data/singleValuedEx_ABRFC_ARCFUL_QINE
   variable: QINE
+
 # The baseline forecast source is persistence, which is computed from the source 
 # specified, which matches the "observed" source above. The default order is "1", i.e.  
 # the persisted baseline value is obtained from the "observed" source, one timestep 
@@ -35,39 +37,49 @@ baseline:
   variable: QINE
   time_zone_offset: '-0600'
   method: persistence
+
 # The feature name associated with the evaluation for each side of data; 
 # in this case an NWS "Handbook 5" id.
 features:
   - {observed: GLOO2X, predicted: GLOO2, baseline: GLOO2X}
+
 # The measurement unit of the evaluation.
 unit: CMS
+
 # The evaluation is restricted to the first 48 hours of lead times.
 lead_times:
   minimum: 0
   maximum: 48
   unit: hours
+
 # Specifies how to pool the data by lead time.  In this case, since the lead_times
 # maximum is 48 hours, two windows are defined: (0h, 24h] and (24h, 48h].
 lead_time_pools:
   period: 24
   frequency: 24
   unit: hours
+
 # The time scale at which to perform the evaluation, which is a 24-hour mean.
 time_scale:
   function: mean
   period: 24
   unit: hours
+
 # Specifies the thresholds for which to perform the evaluation as quantiles of the
 # distribution of the "observed" data. 
 probability_thresholds:
   values: [0.1, 0.25, 0.5, 0.75, 0.9, 0.95]
   operator: greater equal
+
+# The selected metrics.
 metrics:
   - mean square error skill score
   - mean error
   - sample size
+
 # The decimal format to use when writing numeric outputs.
 decimal_format: '#0.000000'
+
 # The output formats to write.
 output_formats:
   - csv
