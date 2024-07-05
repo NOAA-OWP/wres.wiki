@@ -15,6 +15,7 @@ observed:
   sources: 
     - smalldata/25510317T00_FAKE3_observations.xml
   variable: DISCHARGE
+
 # The forecasts are provided in multiple PI-timeseries XML files, each specified
 # separately.
 predicted:
@@ -24,8 +25,10 @@ predicted:
     - smalldata/25510318T12_FAKE3_forecast.xml
     - smalldata/25510319T00_FAKE3_forecast.xml
   variable: STREAMFLOW
+
 # The measurement unit.
 unit: CMS
+
 # Thresholds are used to restrict the range of outputs for which timing errors 
 # will be computed. Here, the thresholds will select those portions of the 
 # paired time series whose "observed" and "predicted" values are "greater than" 
@@ -36,6 +39,7 @@ unit: CMS
 thresholds:
   values: [183.0, 184.0]
   apply_to: observed and predicted
+
 metrics:
   # A time-series metric is a metric that operates on a time-ordered list of
   # pairs, i.e. a paired time series. The "time to peak error" is one example 
@@ -56,6 +60,7 @@ metrics:
       - mean absolute
       - mean
       - standard deviation
+
   # This is another example of a time-series metric. In this case, each
   # timing error is expressed as a fraction of the duration between
   # the start of the paired time-series and the time of the observed
@@ -70,8 +75,10 @@ metrics:
       - mean
       - mean absolute
       - standard deviation
+
 # The decimal format to use when writing numeric outputs.
 decimal_format: '#0.000000'
+
 # The output formats to write.
 output_formats:
   - csv
