@@ -14,6 +14,8 @@ the following examples. In each case, the project declaration file that
 is linked is annotated with comments explaining the different aspects of
 the declaration.
 
+_NOTE: The data supporting examples 1, 2, and 3, are currently unavailable to the public, while we investigate how best to share that data._
+
 | \# | Description | Link |
 |----|----|----|
 | 1 | Ensemble forecasts evaluated against observations, all in PI-timeseries XML format with the forecasts provided in a gzipped tarball. Included is a baseline of ESP forecasts used to calculate skill scores. This makes use of one year of an HEFS Baseline Validation data set. | \[\[WRES Project Declaration Example 1\]\] |
