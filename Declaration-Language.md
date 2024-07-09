@@ -1450,7 +1450,7 @@ The statistics output formats are declared by listing them. For example:
 
 ```yaml
 output_formats:
-  - csv
+  - csv2
   - pairs
   - png
 ```
@@ -1466,7 +1466,7 @@ The supported statistics formats include:
 
 -   `png`: Portable Network Graphics (PNG);
 -   `svg`: Scalable Vector Graphics (SVG);
--   `csv2`: Comma separated values with a single file per evaluation;
+-   `csv2`: Comma separated values with a single file per evaluation (see \[\[Output format description for CSV2\]\] for more information);
 -   `netcdf2`: Network Common Data Form (NetCDF);
 -   `protobuf`: Protocol buffers. An efficient binary format that
     produces one file per evaluation.
