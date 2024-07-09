@@ -1466,7 +1466,7 @@ The supported statistics formats include:
 
 -   `png`: Portable Network Graphics (PNG);
 -   `svg`: Scalable Vector Graphics (SVG);
--   `csv2`: Comma separated values with a single file per evaluation (see \[\[Output format description for CSV2\]\] for more information);
+-   `csv2`: Comma separated values with a single file per evaluation (see \[\[Output Format Description for CSV2\]\] for more information);
 -   `netcdf2`: Network Common Data Form (NetCDF);
 -   `protobuf`: Protocol buffers. An efficient binary format that
     produces one file per evaluation.
