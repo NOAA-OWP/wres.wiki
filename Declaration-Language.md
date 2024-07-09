@@ -1062,14 +1062,18 @@ location:
 
 # 9. How do I declare the pools of data that should be evaluated separately?
 
-## 9.1. How do I declare a regular sequence of pools?
-
 A “pool” is the atomic unit of paired data from which a statistic is
 computed. Typically, there are many pools of pairs in each evaluation.
-For example, if the goal is to evaluate a collection of forecasts at
-each forecast lead time, separately, and all of the forecasts contain
-3-hourly lead times for 2 days, then there are 24/3\*2=16 lead times and
-hence 16 pools of data to evaluate.
+For example, considering pooling over time, or temporal pooling, if the 
+goal is to evaluate a collection of forecasts at each forecast lead time, 
+separately, and all of the forecasts contain 3-hourly lead times for 2 
+days, then there are 24/3\*2=16 lead times and hence 16 pools of data to
+evaluate.
+
+Pooling can be done temporally (over time) or spatially (over features), 
+both of which are described here. 
+
+## 9.1. How do I declare a regular sequence of temporal pools?
 
 In general, an evaluation will require a regular sequence of pools along
 one or more of the timelines described in [What timelines are understood
@@ -1171,7 +1175,7 @@ lead_time_pools:
   unit: hours
 ```
 
-## 9.2. Can I declare a regular sequence of pools that overlap each other?
+## 9.2. Can I declare a regular sequence of temporal pools that overlap each other?
 
 Yes, pools may overlap or underlap each other; in other words, the pool
 boundaries may not abut perfectly. This is achieved by declaring a
@@ -1215,6 +1219,12 @@ visualization:
 
 Here, pools `rp1` through `rp7` each contain one forecast and pool `rp8`
 contains no forecasts.
+
+## 9.3 How can I pool spatially, over the geographic features of an evaluation?
+
+An evaluation answers a question (e.g., about forecast quality). When that question is concerned with a geographic area or region, it may be appropriate to gather and pool together data from several geographic features. However, there will be cases where pooling over geographic features is inappropriate, such as if evaluation land surface variables where evaluation results may vary significantly between features.  
+
+The why and how of pooling over geographic features is described in \[\[Pooling geographic features\]\]. 
 
 # 10. How do I declare the desired timescale (e.g., accumulation period)?
 
