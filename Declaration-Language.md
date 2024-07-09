@@ -1315,9 +1315,9 @@ time_scale:
   maximum_month: 7
 ```
 
-More information and examples can be found here: [Time Scale and
+More information and examples can be found here: [[Time Scale and
 Rescaling Time
-Series](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series).
+Series]].
 
 # 11. How do I declare the metrics to evaluate?
 
@@ -1394,8 +1394,8 @@ The list of currently supported parameter values are tabulated below.
 Summary statistics can be used to describe or summarize a broader
 collection of evaluation statistics, such as the statistics associated
 with all geographic features in an evaluation. Further information about
-summary statistics is available here: [Evaluation summary
-statistics](https://github.com/NOAA-OWP/wres/wiki/Evaluation-summary-statistics).
+summary statistics is available here: [[Evaluation summary
+statistics]].
 
 Summary statistics are declared as a list of `summary_statistics`. For
 example:
@@ -1473,7 +1473,7 @@ additional sample requires that the pairs are resampled for every pool
 and the statistics recalculated each time, which is computationally
 expensive.
 
-See: [Sampling uncertainty assessment](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment) for more details.
+See [[Sampling uncertainty assessment]] for more details.
 
 # 14. How do I declare output formats to write?
 
