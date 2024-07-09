@@ -94,8 +94,8 @@ and `observed` datasets and then, finally, by comparing the two
 As of v6.22, covariate datasets can be used to filter evaluation pairs.
 For example, precipitation forecasts may be evaluated conditionally upon
 observed temperatures (a covariate) being at or below freezing. Further
-information about covariates is available here: [Using covariates as
-filters](https://github.com/NOAA-OWP/wres/wiki/Using-covariates-as-filters).
+information about covariates is available here: [[Using covariates as
+filters]].
 
 In the simplest case, involving a single covariate dataset without
 additional parameters, the covariate may be declared in the same way as
@@ -1255,7 +1255,7 @@ contains no forecasts.
 
 An evaluation answers a question (e.g., about forecast quality). When that question is concerned with a geographic area or region, it may be appropriate to gather and pool together data from several geographic features. However, there will be cases where pooling over geographic features is inappropriate, such as if evaluation land surface variables where evaluation results may vary significantly between features.  
 
-The why and how of pooling over geographic features is described in \[\[Pooling geographic features\]\]. 
+The why and how of pooling over geographic features is described in [[Pooling geographic features]]. 
 
 # 10. How do I declare the desired timescale (e.g., accumulation period)?
 
@@ -1351,7 +1351,7 @@ metrics:
   - mean square error
 ```
 
-The list of supported metrics is provided here: \[\[List of metrics available\]\].
+The list of supported metrics is provided here: [[List of metrics available]].
 
 ## 11.3. Do any of the metrics have parameters that I can declare?
 
@@ -1497,7 +1497,7 @@ The supported statistics formats include:
 
 -   `png`: Portable Network Graphics (PNG);
 -   `svg`: Scalable Vector Graphics (SVG);
--   `csv2`: Comma separated values with a single file per evaluation (see \[\[Output Format Description for CSV2\]\] for more information);
+-   `csv2`: Comma separated values with a single file per evaluation (see [[Output Format Description for CSV2]] for more information);
 -   `netcdf2`: Network Common Data Form (NetCDF);
 -   `protobuf`: Protocol buffers. An efficient binary format that
     produces one file per evaluation.
