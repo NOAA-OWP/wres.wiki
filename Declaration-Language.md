@@ -768,8 +768,8 @@ such as CFS (cubic feet per second, formal UCUM unit `[ft_i]3/s`), CMS
 formal UCUM unit `[in_i]`).
 
 Further details on units of measurement can be found in a separate wiki,
-[Units of
-measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
+[[Units of
+measurement]].
 
 ## 6.2. What happens if WRES does not understand a unit supplied in a data source?
 
@@ -799,8 +799,8 @@ convert the informal units of `°F` and `°C`, on the one hand, to the
 formal unit of `K`, on the other.
 
 Further information about units of measurement and aliases can be found
-in a separate wiki, [Units of
-measurement](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement).
+in a separate wiki, [[Units of
+measurement]].
 
 # 7. How do I filter the time-series data to consider only values within a range?
 
@@ -1265,8 +1265,8 @@ datasets. However, the WRES currently only supports limited forms of
 “upscaling” (increasing the timescale of existing datasets) and does not
 support “downscaling” (reducing the timescale of existing datasets).
 More information about the timescale and rescaling can be found here:
-[Time Scale and Rescaling Time
-Series](https://github.com/NOAA-OWP/wres/wiki/Time-Scale-and-Rescaling-Time-Series).
+[[Time Scale and Rescaling Time
+Series]].
 
 ## 10.1. How do I declare a fixed timescale?
 
