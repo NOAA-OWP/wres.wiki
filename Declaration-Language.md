@@ -316,7 +316,7 @@ The following web services may be accessible options for obtaining input data:
 - **Recent NWM data via WRDS Services**: If you have access to WRDS services (see note, below), the WRES can read recent (generally, 90 days) NWM data directly from services developed by the OWP WRDS team. 
 - **AHPS Forecasts via WRDS API**: If you have access to WRDS services (see note, below), a decades long archive of AHPS forecast data is available to support a WRES evaluation.
 
-_NOTE: WRDS services are only accessible from within the NWC network. If you are on that network +or+ you are using the Central OWP WRES, then you should have access to those services; see the NOAA VLab project WRES User Support wiki for information on how to declare use of WRDS services._
+_NOTE: WRDS services are only accessible from within the NWC network. If you are on that network OR you are using the Central OWP WRES, then you should have access to those services; see the NOAA VLab project WRES User Support wiki for information on how to declare use of WRDS services._
 
 Files provided to the WRES must be in one of the following formats:
    
