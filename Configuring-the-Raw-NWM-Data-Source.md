@@ -40,7 +40,7 @@ https://[omitted D-Store URL]/nwm/2.1 has data (apparently) from 2021-04-20 thro
 https://[omitted D-Store URL]/nwm/2.2 has data (apparently) from 2022-06-28 through 2023-09-20.  
 https://[omitted D-Store URL]/nwm/3.0 has data (apparently) from 2023-08-17 through the present (overlaps with 2.2; official cutover was 2023-09-20)
 
-In the examples below, only the CONUS data is evaluated. However, `interface` options are also available for **Puerto Rico**, **Hawaii**, and **Alaska**. Please review the schema at the link provided above for a complete listing. Alternatively, visit the WRES GUI and scan the options for the **Sources** **Type** for a data source.
+In the examples below, only the CONUS data is evaluated. However, `interface` options are also available for **Puerto Rico**, **Hawaii**, and **Alaska**. Please review the schema at the link provided above for a complete listing. 
 
 #### Example declaration for NWM short-range forecasts
 
