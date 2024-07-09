@@ -188,7 +188,7 @@ below freezing.
 
 Otherwise, all of the parameters that can be used to clarify an
 `observed` or `predicted` dataset can be used to clarify a covariate
-dataset (see [5.4. How do I clarify the datasets to evaluate, such as
+dataset (see [How do I clarify the datasets to evaluate, such as
 the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#34-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
 
 ## 3.3. How do I declare a dataset that composes multiple data sources or URIs?
