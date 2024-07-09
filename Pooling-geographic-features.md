@@ -63,7 +63,9 @@ Yes, if you have access to the WRDS feature service (i.e., the WRDS Location API
 
 For users of the WRES that have access to the WRDS feature service (hint: if you have access to the Central OWP WRES or COWRES, then you have access to the WRDS feature service via the COWRES), you can benefit from the capabilities of this service, which include obtaining feature correlations for named features and for geographic regions, such as the operating area of the California Nevada River Forecast Center or the U.S. State if Mississippi.
 
-By way of example, the following WRES declaration evaluates all geographic features located within the U.S. State of Alabama (WRDS URL is omitted; if you are using the COWRES, visit the WRES User Support VLab wiki to identify the WRDS URL):
+By way of example, the following WRES declaration evaluates all geographic features located within the U.S. State of Alabama:
+
+_NOTE: In all examples below, the WRDS URL is omitted, since it is internal to the NWC. If you are using the COWRES and need that URL, see the wiki for the WRES User Support project in NOAA's VLab, to which you should also have access._
 
 ```yml
 feature_service:
