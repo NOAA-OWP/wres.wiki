@@ -18,7 +18,7 @@ The user must begin by identifying and designing the evaluation to perform. For 
 
 **(The resources mentioned below are only available to NOAA personnel. We are working to migrate those resources and make them available to the public in the near future.)**
 
-For a discussion on how to plan an evaluation, the user is referred to the [WRES Training, Part 1: Concepts](https://docs.google.com/presentation/d/1NR5WOxGinTLKPJtJJ4o2AUayWCOMZW1S3C2UH89_nNE/edit#slide=id.g73acca206d_2_69) slide deck and [recorded training video](https://drive.google.com/file/d/1tHbHcLzBh8OGY1c4SgO1MCHJagz1YmIn/view?usp=sharing) (both are available in the WRES User Support Past Training Materials wiki for the [Training Conducted on July 15, 2020] (**TODO**). In general, the evaluator must answer the questions,
+For a discussion on how to plan an evaluation, the user is referred to the [WRES Training, Part 1: Concepts](https://docs.google.com/presentation/d/1NR5WOxGinTLKPJtJJ4o2AUayWCOMZW1S3C2UH89_nNE/edit#slide=id.g73acca206d_2_69) slide deck and [recorded training video](https://drive.google.com/file/d/1tHbHcLzBh8OGY1c4SgO1MCHJagz1YmIn/view?usp=sharing). Complete training materials are available in the WRES User Support Past Training Materials wiki for the Training Conducted on July 15, 2020 **TODO**). In general, the evaluator must answer the questions,
 
 **Why** do you want to evaluate something?  
 **What** do you want to evaluate?  
