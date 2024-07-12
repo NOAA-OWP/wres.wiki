@@ -1487,8 +1487,8 @@ Some of these formats support additional parameters, as follows:
 
 | Parameter | Applicable formats | Purpose | Example in context |
 |----|----|----|----|
-| ```width```| All graphics formats (e.g., ```png```). | An integer value (greater than 0) that prescribes the width of the graphics to produce.  | <pre>metrics:<br>  - name: png<br>    width: 800<br></pre> |
-| ```height```| All graphics formats (e.g., ```png```). | An integer value (greater than 0) that prescribes the height of the graphics to produce.  | <pre>metrics:<br>  - name: png<br>    height: 600<br></pre> |
+| ```width```| All graphics formats (e.g., ```png```). | An integer value (greater than 0) that prescribes the width of the graphics to produce.  | <pre>output_formats:<br>  - format: png<br>    width: 800<br></pre> |
+| ```height```| All graphics formats (e.g., ```png```). | An integer value (greater than 0) that prescribes the height of the graphics to produce.  | <pre>output_formats:<br>  - format: png<br>    height: 600<br></pre> |
 
 # 15. Are there any other options?
 
