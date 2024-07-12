@@ -2,11 +2,11 @@
 
 The WRES can be used to perform an evaluation as follows:
 
-- **Via the Central OWP WRES (COWRES), which is a web service hosted at the National Water Center in Tuscaloosa, Alabama.** The COWRES is only accessible to River Forecast Center and Office of Water Prediction systems, including AWIPS systems. The NOAA VLab User Support wiki provides instructions for use of the COWRES.
+- **Via a WRES web-service instance.** This mechanism of use is described in the wiki, [[WRES Web Service]], which includes instructions for setting up such an instance. Any WRES web-service has a URL, which is noticed as its `web-service URL` in the instructions, below. An example WRES web-service instance is the Central OWP WRES (COWRES) hosted at the National Water Center in Tuscaloosa, Alabama, and available for use from National Weather Service River Forecast Center and Office of Water Prediction machines.
 
-- **By downloading the WRES and running it as a stand-alone application.** This mechanism of use is described in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki#how-do-i-execute-an-evaluation) and requires either downloading a release artifact and unzipping it or building the code locally. 
+- **Via a command-line application.** This mechanism of use is described in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki#how-do-i-execute-an-evaluation) and requires either downloading a release artifact and unzipping it or building the code locally. 
 
-- **By downloading the WRES and running it as a long-running, local-server.** This mechanism of use is described in the wiki [[WRES Local Server]]. It, too, requires downloading a release artifact and unzipping it or building the code locally.
+- **Via a long-running, WRES local-server instance.** This mechanism of use is described in the wiki [[WRES Local Server]]. It, too, requires downloading a release artifact and unzipping it or building the code locally.
 
 As appropriate, the different options, above, are referenced below, particularly when the specific instructions differ depending on the option used.
 
@@ -18,7 +18,7 @@ The user must begin by identifying and designing the evaluation to perform. For 
 
 **(The resources mentioned below are only available to NOAA personnel. We are working to migrate those resources and make them available to the public in the near future.)**
 
-For a discussion on how to plan an evaluation, the user is referred to the [WRES Training, Part 1: Concepts](https://docs.google.com/presentation/d/1NR5WOxGinTLKPJtJJ4o2AUayWCOMZW1S3C2UH89_nNE/edit#slide=id.g73acca206d_2_69) slide deck and [recorded training video](https://drive.google.com/file/d/1tHbHcLzBh8OGY1c4SgO1MCHJagz1YmIn/view?usp=sharing). Complete training materials are available in the WRES User Support Past Training Materials wiki for the Training Conducted on July 15, 2020 **TODO**). In general, the evaluator must answer the questions,
+For a discussion on how to plan an evaluation, the user is referred to the [WRES Training, Part 1: Concepts](https://docs.google.com/presentation/d/1NR5WOxGinTLKPJtJJ4o2AUayWCOMZW1S3C2UH89_nNE/edit#slide=id.g73acca206d_2_69) slide deck and [recorded training video](https://drive.google.com/file/d/1tHbHcLzBh8OGY1c4SgO1MCHJagz1YmIn/view?usp=sharing). Complete training materials are available in the WRES User Support [Past Training Materials](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Past_Training_Materials) wiki for the Training Conducted on July 15, 2020. In general, the evaluator must answer the questions,
 
 **Why** do you want to evaluate something?  
 **What** do you want to evaluate?  
@@ -40,10 +40,10 @@ One important aspect of that evaluation plan is identifying the sources of data 
 The following web services may be accessible options for obtaining input data:
 
 - **USGS Observations**:  The WRES can pull observations directly from the USGS National Water Information System (NWIS) where such observations are available.  Instructions for configuration are provided via Example 5 within [[Complete Examples of Evaluation Declarations]]. Not only is WRES not responsible for the accuracy of data, but also not responsible for availability of data services nor data availability within those services. One may subscribe to NWIS service announcements at https://listserv.usgs.gov/mailman/listinfo/nwisweb-notification
-- **Recent NWM data via WRDS Services**: If you have access to WRDS services (see note, below), the WRES can read recent (generally, 90 days) NWM data directly from services developed by the OWP WRDS team. See the wiki **TODO** for more information. 
-- **AHPS Forecasts via WRDS API**: If you have access to WRDS services (see note, below), a decades long archive of AHPS forecast data is available to support a WRES evaluation. See the wiki **TODO** for more information.
+- **Recent NWM data via WRDS Services**: If you have access to WRDS services (see note, below), the WRES can read recent (generally, 90 days) NWM data directly from services developed by the OWP WRDS team. 
+- **AHPS Forecasts via WRDS API**: If you have access to WRDS services (see note, below), a decades long archive of AHPS forecast data is available to support a WRES evaluation.
 
-_NOTE: WRDS services are only accessible from within the NWC network. If you are on that network OR you are using the Central OWP WRES, then you should have access to those services._
+_NOTE: WRDS services are only accessible from within the NWC network. If you are on that network OR you are using the Central OWP WRES, then you should have access to those services. Declaration instructions can be found at the VLab project WRES User Support wiki._
 
 Files provided to the WRES must be in one of the following formats:
    
@@ -53,7 +53,7 @@ Files provided to the WRES must be in one of the following formats:
 - **NWS datacard format files**: This format is allowed for observed or simulation data only. *It is highly recommended that this format be avoided if possible.* It insufficiently describes the data contained, therefore requiring specification of declaration that other formats do not.
 - **WRDS-JSON Format Files**: WRDS services will use a JSON format for data interchange. The WRES can also read data formatted following WRDS-JSON from flat files. 
 - **NWM v1.1 - v3.0 compliant netCDF files**: To be considered NWM-compliant, the NetCDF must include the expected metadata. For more information, see [[Format Requirements for NetCDF Files]].
-- **NWM data available on-line**: In general, the WRES can read NWM netCDF files from any online location so long as (1) WRES has access and (2) the files are organized identically to what is found in the NOMADS; again, see [[Configuring the Raw NWM Data Source]]. For example, it can access data provided through the @para.nomads.ncep.noaa.gov@ website: https://para.nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/para/. _NOTE: If you have access to NWC resources, then you can obtain NWM data from the NWC D-Store; see the NOAA VLab WRES User Support project wiki for more information)._
+- **NWM data available on-line**: In general, the WRES can read NWM netCDF files from any online location so long as (1) WRES has access and (2) the files are organized identically to what is found in the NOMADS; again, see [[Configuring the Raw NWM Data Source]]. For example, it can access data provided through the @para.nomads.ncep.noaa.gov@ website: https://para.nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/para/. _NOTE: If you have access to NWC resources, then you can obtain NWM data from the NWC D-Store; see the NOAA VLab WRES User Support project wiki for more information._
 - **USGS JSON (WaterML)**: The WRES can read files in USGS-style, JSON, WaterML format.  WaterML is described [here](https://www.ogc.org/standards/waterml). 
 
 The following compressed archives of files can be read:
@@ -73,7 +73,7 @@ Those other aspects include:
 -   **Whether to calculate the sampling uncertainties**. For further details see [[Sampling uncertainty assessment]].
 -   **The outputs desired.** Outputs can include ASCII Comma Separated Value (CSV) files; 2-D chart PNG files; pairs CSV files; and NetCDF files. See [5. Examine the WRES Output Verification Statistics](TBD)
 
-## 2. Prepare the Data (Optional)
+# 2. Prepare the Data (Optional)
 
 The user must identify the data necessary for their evaluation. There are four types of data that can be supplied to WRES for an evaluation:
 
@@ -87,25 +87,49 @@ The data for all sources can either be,
 (1) a web service to which the WRES has access, such as USGS NWIS or WRDS (if running in the NWC network);
 (2) a file local to the WRES instance and to which it has read permissions;
 (3) a file placed online in a location the WRES can access;
-(4) a file posted directly to the COWRES instance (if a COWRES instance is being used; see below).
+(4) a file posted directly to the COWRES instance (if a WRES web-service instance is being used; see below).
 
-### Posting data directly to the COWRES
+## Posting data directly to a WRES web-service
 
-If the COWRES is to be used to perform the evaluation, then data can be posted directly to the COWRES to support that evaluation. For more information, see the NOAA VLab WRES User Support project wiki (to which you will have access if you can access the COWRES) for more information. 
+Custom `observed`, `predicted`, and `baseline` data can be posted directly to a WRES web-service; see below. However, for "other" data, such as thresholds, the WRES web-service does not yet support posting. In those cases, the only option is to place the data local to the web-service manually. For the COWRES, that will require WRES team assistance; please contact the WRES team through an appropriate ticket.
 
-## 3. Prepare the WRES Project Declaration
+# 3. Prepare the WRES Project Declaration
 
-Declaration of an evaluation project is described in the wiki, [[Declaration language]]. For users who intend to make use of the COWRES hosted at the NWC, the WRES Graphical User Interface (WRES GUI) is highly recommended to help with declaring the evaluation. For more information, see the WRES Cookbook available in the NOAA VLab WRES User Support project wiki.
+Declaration of an evaluation project is described in the wiki, [[Declaration language]]. 
 
-### Checking a declaration before use
+## Checking a declaration before use
 
-For users of a local WRES application or local-server, validating a declaration before use can be readily done by simply executing the evaluation and examining the logging. However, for users of the COWRES or WRES GUI, validation can help you avoid posting a declaration and potentially "waiting your turn" for an evaluation worker to become available. The COWRES offers an endpoint specifically for validation that does not require a worker to be free, while the WRES GUI makes use of that endpoint prior to any evaluation. For instructions on how to post a declaration to the COWRES for validation, see the wiki **TODO**.  
+For users of a local WRES command-line application or local-server, checking, or validating, a declaration can be readily done by simply executing the evaluation and examining the logging. However, for users of a WRES web-service, validation can help you avoid posting a declaration and potentially "waiting your turn" for an evaluation worker to become available (only to see the declaration fail validation after that period of waiting). A WRES web-service offers an endpoint specifically for validation that does not require a worker to be free.
 
-## 4. Execute the WRES Project and Gather the Results
+Checking can be done through a WRES web-service landing page via browser or by posting a declaration to a specific web-service endpoint. To use the landing page, in a browser navigate to https://.../api (replace the three dots, "...", with the web-service URL), paste the declaration YAML into the text area, and click the **Check** button at the bottom. The browser will be forwarded to the website https://.../job/validate/html which will display the declaration and any problems discovered under **Validation Issues** at the bottom. If no issues are listed (i.e., no messages are listed below Validation Issues), then the declaration check passed.
 
-An evaluation can be executed using a downloaded WRES application or local-server, or through the COWRES for those who have access to it. For instructions on how to use the COWRES to execute an evaluation and obtain results, see the wiki **TODO**. For instructions on running an evaluation using a downloaded WRES and executing as a one-off application, see the top level [here](https://github.com/NOAA-OWP/wres/wiki#how-do-i-execute-an-evaluation).  For instructions on running an evaluation and obtaining results using a locally executing server, see [[WRES Local Server]].  
+Posting a declaration to be checked can be done using a tool such as `curl` or something equivalent. The command to execute will appear identical to how an evaluation is posted, with `projectConfig` being set to the declaration, except the URL includes "/validate" at the end. For example:
 
-## 5. Examine the WRES Output Verification Statistics
+curl -v --cacert [appropriate CA .pem file] -d "projectConfig=$(cat evaluation.yml)" https://.../job/validate
+
+Replace "..." with the wres-service URL and make sure to employ an appropriate certificate authority .pem file for authenticating the web-service.
+
+# 4. Execute the WRES Project and Gather the Results
+
+An evaluation can be executed using a downloaded WRES command-line application, a long-running local-server, or through a WRES web-service for those who have access to one. Each is described below.
+
+## Through programmatic interaction with a WRES web-service, from the command-line or using scripts
+
+Fully functional Python and bash scripts are available to support programmatic interaction with a WRES web-service, including the posting of custom data sets; instructions are provided in the [[WRES Scripts Usage Guide]]. It is recommended that users employ those scripts when possible. However, if the scripts cannot be used, perhaps because a different programming language is being used, then instructions for programmatic interaction are available in the wiki, [[Instructions for Programmatic Interaction with a WRES Web-service]]. If you need to post custom evaluation data sets to the web-service to support your evaluation, instructions are available in the wiki, [[Posting timeseries data directly to COWRES as inputs for a WRES job]].
+
+## Through direct interaction with a WRES Web-service Landing Page
+
+Instructions for a human to conduct an evaluation through interactions with a WRES web-service landing page and using command-line tools, such as `curl`, to obtain the output statistics are provided in [[Instructions for Human Interaction with a WRES Web-service]].
+
+## Through a WRES command-line application
+
+Instructions for use of the WRES command-line application are provided in the (top-level wiki)[https://github.com/NOAA-OWP/wres/wiki].
+
+## Through command-line interaction with a WRES local-server
+
+Instructions for using a WRES local-server to execute an evaluation are provided in the wiki [[WRES Local Server]].
+
+# 5. Examine the WRES Output Verification Statistics
 
 With the output gathered, it must then be interpreted. The user should also identify if different or additional outputs are required; in other words, if another execution of WRES is needed.
 
@@ -117,18 +141,20 @@ To support this examination, the WRES includes a variety of graphical and numeri
 -   Scalable Vector Graphics (SVG; declaration `svg`; file extension: `.svg`)
 -   Protocol Buffers (Protobuf; declaration `protobuf`; file extension: `.pb3`)
 
-## 6. Repeat Previous Steps as Needed
+# 6. Repeat Previous Steps as Needed
 
 If another execution of WRES is required, then return to Step 3, as appropriate. If additional data is required, return to Step 2.
 
-## 7. Final Clean Up
+# 7. Final Clean Up
 
-This step is particularly important for those using the COWRES to run the evaluation. The COWRES is not intended as an indefinite archive of evaluation results; results are generally "forgotten" by the COWRES 14 days after the evaluation is executed. And, unless told otherwise, input files posted to the COWRES to support an evaluation are removed immediately after the evaluation succeed, or in 90 days if the evaluation does not succeed. As such, the WRES team requests users of the COWRES delete outputs after collecting them. For instructions on how to do so, see the wiki **TODO**. 
+This step is particularly important for those using a WRES web-service to run the evaluation. While a command-line application or local-server run on the user's machine, so that the user has control over disk usage and system resources, the web-service is typically remote and not available for the user to directly interact with. The WRES web-service, therefore, has mechanism to control use of system resources. Specifically:
 
-**DISCLAIMER: The WRES team reserves the right to remove files placed anywhere on a WRES application machine, including those associated with an evaluation if necessary.** 
+- A WRES web-service provides a mechanism to delete evaluation output, which is described in the web-service instruction wikis referenced in Step 4. _This is the only cleanup that a user is expected to perform themselves._ If a user does not remove evaluation output, then the web-service administrator will do so at a time of their choosing.
+- A WRES web-service "forgets" about an evaluation's results and logging after 14 days. 
+- A WRES web-service removes posted evaluation input when the disk is near full. The web-service administrator may also do so at a time of their choosing.
 
 # Requesting user Support
 
-To request assistance in using the WRES, a new feature related to an evaluation, or to report a bug, post a ticket through the GitHub project, https://github.com/NOAA-OWP/wres/issues/new. 
+To request assistance in using the WRES, request a new feature related to an evaluation, or to report a bug, post a ticket through the GitHub project, https://github.com/NOAA-OWP/wres/issues/new. 
 
-**NWS users, only, should make any requests for assistance, report bugs, or request new features by a posting a ticket to the VLab WRES User Support project, TODO.**
+**National Weather Service users, only, should make any such requests by a posting a ticket to the WRES User Support project in NOAA's VLab.**
