@@ -43,7 +43,7 @@ This is similar to unzipping the production distribution zip locally. The WRES s
 Do the following:
 
     cd build/install/wres/
-bin/wres execute yourProject.yml
+    bin/wres execute yourProject.yml
 
 ### Example Evaluation
 
