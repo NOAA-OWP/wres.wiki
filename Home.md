@@ -2,19 +2,15 @@
 
 The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of existing and emerging OWP and RFC models and forecast systems.
 
-## What are the software requirements for executing the WRES?
+## What are the general instructions for using the WRES?
 
-Use of the WRES requires Java JDK 17+.  
+See [[Instructions for Using WRES]]. That wiki will redirect you to other wikis, as needed, including to the [[Declaration language]] wiki for evaluation declaration instructions. 
 
-## How do I declare an evaluation? 
+## What if I want to download a release and run the WRES as a command-line application?
 
-Evaluation instructions are declared through a YAML file. See [Declaration Language](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language) for instructions on how to declare an evaluation.
+### Make sure you have the correct version of Java, which must be at least Java 17+.
 
-## How do I execute an evaluation?
-
-Executing an evaluation requires either (1) obtaining the latest distribution .zip file, unpackaging it, and running a script; or (2) cloning the repository, building and installing the software locally, and running a script.  
-
-### How do I obtain the latest distribution .zip and install the software locally?
+### Obtain the latest distribution .zip and install the software locally.
 
 * Navigate to the releases page:
   https://github.com/NOAA-OWP/wres/releases
@@ -22,26 +18,32 @@ Executing an evaluation requires either (1) obtaining the latest distribution .z
 * Download the latest core zip from the assets of the most recent deploy
     * Should look like wres-DATE-VERSION.zip
 
-### How do I build and install the software locally?
+### Unpackage the file and execute your evaluation project.
+
+Unzip the release package and change directory to the unzipped `wres` directory. To execute a project you can run the following command:
+
+    bin/wres execute yourProject.yml
+
+## What if I want to obtain and build the software, and run my built WRES?
+
+### Make sure you have the correct version of Java, which must be at least Java 17+.
+
+### Obtain and build the WRES software.
 
 To build WRES for local use, clone the repository, and run the following commands in your preferred terminal (use `gradlew.bat` on a Windows machine):
 
     ./gradlew check javadoc installDist
 
-This is similar to unzipping the production distribution zip locally. The WRES 
-software will be built and installed in `build/install/wres` directory, as if unzipped.
+This is similar to unzipping the production distribution zip locally. The WRES software will be built and installed in `build/install/wres` directory, as if unzipped.
 
-### How do I execute the WRES software?
+How do I execute the WRES software for my evaluation project?
 
-Change directory to either the unzipped or built-and-installed `wres@` directory:
+Do the following:
 
     cd build/install/wres/
+bin/wres execute yourProject.yml
 
-To execute a project you can run the following command:
-
-    bin/wres execute yourProject.yml
-
-## Example Evaluation
+### Example Evaluation
 
 Once the software has been installed locally, running the following command (use `wres.bat` on a Windows machine) will execute a test project using the executable you have created (this running successfully is reliant on being in the `wres/build/install/wres` directory):
 
