@@ -11,7 +11,7 @@ The scripts noted above are described with examples in the [[WRES Scripts Usage 
 
 # What if I want to post data directly to the WRES web-service to support my evaluation?
 
-If your evaluation requires posting data directly to a WRES web-service as input for the evaluation, then the instructions below still apply, but additional actions are required in Steps 1 and 3, and are described in [[Posting timeseries data directly to a WRES web-service as inputs for a WRES job]].
+If your evaluation requires posting data directly to a WRES web-service as input for the evaluation, then the instructions below still apply, but additional actions are required in Steps 1 and 3, and are described in [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job]].
 
 # In general, how do I interact programmatically with a WRES web-service?
 
