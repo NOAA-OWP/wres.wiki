@@ -1,4 +1,4 @@
-For instructions on interacting with a WRES web-service through the command-line or via scripts or software, see [[Instructions for Programmatic Interaction with COWRES]]. These instructions are for a human user to interact with the WRES web-service mostly through a browser.
+For instructions on interacting with a WRES web-service through the command-line or via scripts or software, see [[Instructions for Programmatic Interaction with a WRES web-service]]. These instructions are for a human user to interact with the WRES web-service mostly through a browser.
 
 # 1. POST the Evaluation Job
 
