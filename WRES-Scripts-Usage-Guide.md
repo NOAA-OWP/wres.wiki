@@ -24,8 +24,8 @@ Before reading the below, note the following:
 
 ### Flags
 
-|----|----|
 | **Options** | **Description** |
+|----|----|
 | `-f`, `--filename` | Declaration filename |
 | `-u`, `--host` | The web-service URL (without the http/https prefix); defaults to the `WRES_HOST_NAME` environment variable. |
 | `-c`, `--cert` | The web-service CA .pem file to authenticate the WRES instance; defaults to `WRES_CA_FILE` environment variable. |
@@ -38,8 +38,8 @@ Before reading the below, note the following:
 
 The following flag is only available in the python version of the script:
 
-|----------------|---------------------------------------------|
 | **Options**    | **Description**                             |
+|----|----|
 | `-h`, `--help` | Lists the available options for the script. |
 
 ### Required information
