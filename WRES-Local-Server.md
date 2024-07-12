@@ -1,23 +1,25 @@
 # About
 
-The WRES evaluation engine can be run as a standalone, as described in the top level [wiki](https://github.com/NOAA-OWP/wres/wiki), or it can be run as a local-server, an long-running instance capably of being interacted with by the user via webservice requests. The Central OWP WRES (COWRES) hosted at the National Water Center in Alabama employs instances of the local-server, referred to as a worker-server, to process user requested evaluations. Hence, understanding the local-server approach is important to understanding and maintaining the COWRES. This wiki described how to start the local-server instance and how to interact with that instance. 
+The WRES evaluation engine can be run as a standalone, command-line application, as described in the top level [wiki](https://github.com/NOAA-OWP/wres/wiki), or it can be run as a local-server, an long-running instance capable of being interacted with by the user via webservice requests. A WRES web-service employs instances of the local-server, referred to as a worker-server, to process user requested evaluations. Hence, understanding the local-server approach is important to understanding and maintaining a web-service instance. 
+
+This wiki describes how to start the local-server instance and how to interact with that instance. 
 
 # Architecture
 
 ## Design decisions:
 
-There are some design decisions made while implementing this server mode that people should be aware of:
+There are some design decisions made while implementing this server mode that developers and users should be aware of:
 
 -   Worker servers handle jobs synchronously.
 -   The standalone server uses a cache to store the output of, at most, 100 jobs.
 -   The WRES implementation of the server does not store output paths. After they are returned by the request, the server "forgets" about the evaluation output.
--   A COWRES implementation requires that the worker-server be started on port 8010 for Docker health checks.
+-   A WRES web-service implementation requires that the worker-server be started on port 8010 for Docker health checks.
 -   Since the current implementation of the server handles jobs synchronously, we use atomic variables to track status and current evaluation ID.
 -   If a job is not closed in the WRES implementation then the local-server will hang for a maximum of 5 minutes until the stale job thread closes the opened job.
 
-## Evaluation Flow for the COWRES:
+## Evaluation Flow for a WRES web-service implementation:
 
-The COWRES instance employs the following work-flow for an evaluation:
+A web-service instance employs the following work-flow for an evaluation:
 
     Client                                            Server
 
@@ -74,7 +76,7 @@ The COWRES instance employs the following work-flow for an evaluation:
 
 # How do I start my own standalone server?
 
-To run a standalone server, do the following:
+To run a local-server, do the following:
 
 1. **Ensure that your machine has at least Java JDK 17 installed.** The WRES local server must be run with at least that version of Java.
 
@@ -82,7 +84,7 @@ To run a standalone server, do the following:
 
 1. **Unzip the release package.** It is a .zip file, so use the appropriate tool for your system.
 
-1. **Start up the server.** From the directory created by unzipping the package, `cd` into `bin` and run this command:
+1. **Start the server.** From the directory created by unzipping the package, `cd` into `bin` and run this command:
 
 `./wres server [PORT]`
 
@@ -92,7 +94,7 @@ where `[PORT]` is the number of the port through which you will be able to commu
 
 **Additional server paramaters.**  
 
-If you want this local server to attach to a database or you need a local cache (required to download files if you don’t have access to the output directory they are being written to), then you will need to add additional JAVA_OPTS:
+If you want this local-server to attach to a database or you need a local cache (required to download files if you don’t have access to the output directory they are being written to), then you will need to add additional JAVA_OPTS:
 
 `JAVA_OPTS="-Dwres.enableServerCache=[true/false] -Dwres.useDatabase=[true/false] -Dwres.databaseHost=[host] -Dwres.databaseName=[databaseName] -Dwres.username=[databaseUsername]" ./wres.bat server [PORT] `
 
