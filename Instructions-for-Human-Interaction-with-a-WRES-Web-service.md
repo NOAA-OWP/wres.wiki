@@ -6,7 +6,7 @@ To execute the WRES evaluation project through a web-service and gather the outp
 
 ## Import the appropriate WRES web-service certificate authority .pem file into the web client to be used to run WRES.
 
-To prepare for execution, an HTTP client must be used to make requests to the web interface of the WRES. That client can be on any machine, so long as that machine can find and access the WRES web-service. For a browser to access the web interface, the appropriate certificate authority .pem file, necessary to authenticate the service, must first be trusted by importing a the web-service CA .pem file into the browser to be used to access the COWRES. This is, most likely, already the case. However, if that appears to not be the case, see your system administrator.
+To prepare for execution, an HTTP client must be used to make requests to the web interface of the WRES. That client can be on any machine, so long as that machine can find and access the WRES web-service. For a browser to access the web interface, the appropriate certificate authority .pem file, necessary to authenticate the service, must first be trusted by importing a the web-service CA .pem file into the browser to be used to access the web-service. This is, most likely, already the case. However, if that appears to not be the case, see your system administrator.
 
 ## a) Use a browser to navigate to the WRES web-service landing page. 
 
