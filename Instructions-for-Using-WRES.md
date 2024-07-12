@@ -125,7 +125,7 @@ Instructions for using a WRES local-server to execute an evaluation are provided
 
 ## Using programmatic interaction with a WRES web-service, from the command-line or using scripts
 
-Fully functional Python and bash scripts are available to support programmatic interaction with a WRES web-service, including the posting of custom data sets; instructions are provided in the [[WRES Scripts Usage Guide]]. It is recommended that users employ those scripts when possible. However, if the scripts cannot be used, perhaps because a different programming language is being used, then instructions for programmatic interaction are available in the wiki, [[Instructions for Programmatic Interaction with a WRES Web-service]]. If you need to post custom evaluation data sets to the web-service to support your evaluation, instructions are available in the wiki, [[Posting timeseries data directly to COWRES as inputs for a WRES job]].
+Fully functional Python and bash scripts are available to support programmatic interaction with a WRES web-service, including the posting of custom data sets; instructions are provided in the [[WRES Scripts Usage Guide]]. It is recommended that users employ those scripts when possible. However, if the scripts cannot be used, perhaps because a different programming language is being used, then instructions for programmatic interaction are available in the wiki, [[Instructions for Programmatic Interaction with a WRES Web-service]]. If you need to post custom evaluation data sets to the web-service to support your evaluation, instructions are available in the wiki, [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job]].
 
 ## Using direct interaction with a WRES Web-service Landing Page
 
