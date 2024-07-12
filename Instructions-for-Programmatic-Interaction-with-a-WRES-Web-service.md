@@ -60,7 +60,7 @@ That status is reported in the “status” subdirectory of the `job location UR
 
 While the job is waiting to be processed, the status will be, “IN_QUEUE”. While the job is still running, the status will be, “IN_PROGRESS”. When the job has completed, that status will be either “COMPLETED_REPORTED_SUCCESS”, “COMPLETED_REPORTED_FAILURE”, or “NOT_FOUND” (e.g., corresponding to a job that is no longer available). Evaluation output is only available if the status is “COMPLETED_REPORTED_SUCCESS”.
 
-A diagram of the possible states for an evaluation, including those related to posting data directly to the COWRES, is provided (here)POSTING TIME SERIES DIRECTLY WIKI!!!.
+A diagram of the possible states for an evaluation, including those related to posting data directly to a web-service, is provided in [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job]] wiki [here](https://github.com/NOAA-OWP/wres/wiki/Posting-timeseries-data-directly-to-a-WRES-web%E2%80%90service-as-inputs-for-a-WRES-job#job-state-diagram-for-status-shown-at-jobjobidstatus).
 
 ## 7. Immediately after the evaluation, obtain the evaluation outputs.
 
