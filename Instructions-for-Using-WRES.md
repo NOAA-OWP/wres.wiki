@@ -1,8 +1,10 @@
+This wiki describes how to use the WRES to perform an evaluation, from scoping and planning the evaluation through examining the results. 
+
 # Different Options for Using the WRES
 
 The WRES can be used to perform an evaluation as follows:
 
-- **Via a WRES web-service instance.** This mechanism of use is described in the wiki, [[WRES Web Service]], which includes instructions for setting up such an instance. Any WRES web-service has a URL, which is noticed as its `web-service URL` in the instructions, below. An example WRES web-service instance is the Central OWP WRES (COWRES) hosted at the National Water Center in Tuscaloosa, Alabama, and available for use from National Weather Service River Forecast Center and Office of Water Prediction machines.
+- **Via a WRES web-service instance.** This mechanism of use is described in the wiki, [[WRES Web Service]], which includes instructions for setting up such an instance. Any WRES web-service has a URL, which is noted as its `web-service URL` in the instructions, below. An example WRES web-service instance is the Central OWP WRES (COWRES) hosted at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines.
 
 - **Via a command-line application.** This mechanism of use is described in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki#how-do-i-execute-an-evaluation) and requires either downloading a release artifact and unzipping it or building the code locally. 
 
@@ -35,15 +37,15 @@ Important points related to this are covered in the slide deck and training vide
 One important aspect of that evaluation plan is identifying the sources of data for both the forecast (or simulation) data to evaluate and the observation (or simulation) data against which to perform the evaluation. In general, evaluation input data can be either 
 
 1. requested from a web-service, or 
-1. available on the local files system with the WRES having read permissions.  
+1. flat files available on the local file system or via an online resource with the WRES having read permissions.  
 
 The following web services may be accessible options for obtaining input data:
 
 - **USGS Observations**:  The WRES can pull observations directly from the USGS National Water Information System (NWIS) where such observations are available.  Instructions for configuration are provided via Example 5 within [[Complete Examples of Evaluation Declarations]]. Not only is WRES not responsible for the accuracy of data, but also not responsible for availability of data services nor data availability within those services. One may subscribe to NWIS service announcements at https://listserv.usgs.gov/mailman/listinfo/nwisweb-notification
-- **Recent NWM data via WRDS Services**: If you have access to WRDS services (see note, below), the WRES can read recent (generally, 90 days) NWM data directly from services developed by the OWP WRDS team. 
-- **AHPS Forecasts via WRDS API**: If you have access to WRDS services (see note, below), a decades long archive of AHPS forecast data is available to support a WRES evaluation.
+- **Recent National Water Model (NWM) data via WRDS Services**: If you have access to WRDS services (see note, below), the WRES can read recent (generally, 90 days) NWM data directly from services developed by the OWP Water Resources Data Services (WRDS) team. 
+- **RFC AHPS forecasts and observations via WRDS services**: If you have access to WRDS services (see note, below), a decades long archive of AHPS forecast data and observations is available to support a WRES evaluation.
 
-_NOTE: WRDS services are only accessible from within the NWC network. If you are on that network OR you are using the Central OWP WRES, then you should have access to those services. Declaration instructions can be found at the VLab project WRES User Support wiki._
+_NOTE: WRDS services are only accessible from within the NWC network. If the WRES is running in that network OR you are using the COWRES, then you should have access to those services to support your evaluations. Declaration instructions can be found at the VLab project WRES User Support wiki._
 
 Files provided to the WRES must be in one of the following formats:
    
@@ -53,7 +55,7 @@ Files provided to the WRES must be in one of the following formats:
 - **NWS datacard format files**: This format is allowed for observed or simulation data only. *It is highly recommended that this format be avoided if possible.* It insufficiently describes the data contained, therefore requiring specification of declaration that other formats do not.
 - **WRDS-JSON Format Files**: WRDS services will use a JSON format for data interchange. The WRES can also read data formatted following WRDS-JSON from flat files. 
 - **NWM v1.1 - v3.0 compliant netCDF files**: To be considered NWM-compliant, the NetCDF must include the expected metadata. For more information, see [[Format Requirements for NetCDF Files]].
-- **NWM data available on-line**: In general, the WRES can read NWM netCDF files from any online location so long as (1) WRES has access and (2) the files are organized identically to what is found in the NOMADS; again, see [[Configuring the Raw NWM Data Source]]. For example, it can access data provided through the @para.nomads.ncep.noaa.gov@ website: https://para.nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/para/. _NOTE: If you have access to NWC resources, then you can obtain NWM data from the NWC D-Store; see the NOAA VLab WRES User Support project wiki for more information._
+- **NWM data available on-line**: In general, the WRES can read NWM netCDF files from any online location so long as (1) WRES has access and (2) the files are organized identically to what is found in the NOMADS; again, see [[Configuring the Raw NWM Data Source]]. For example, it can access data provided through the @para.nomads.ncep.noaa.gov@ website: https://para.nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/para/. _NOTE: If you have access to NWC resources, then you can obtain NWM data from the NWC D-Store; see the WRES User Support NOAA VLab project wiki for more information._
 - **USGS JSON (WaterML)**: The WRES can read files in USGS-style, JSON, WaterML format.  WaterML is described [here](https://www.ogc.org/standards/waterml). 
 
 The following compressed archives of files can be read:
@@ -73,7 +75,7 @@ Those other aspects include:
 -   **Whether to calculate the sampling uncertainties**. For further details see [[Sampling uncertainty assessment]].
 -   **The outputs desired.** Outputs can include ASCII Comma Separated Value (CSV) files; 2-D chart PNG files; pairs CSV files; and NetCDF files. See [5. Examine the WRES Output Verification Statistics](TBD)
 
-# 2. Prepare the Data (Optional)
+# 2. Prepare the Data
 
 The user must identify the data necessary for their evaluation. There are four types of data that can be supplied to WRES for an evaluation:
 
@@ -91,7 +93,7 @@ The data for all sources can either be,
 
 ## Posting data directly to a WRES web-service
 
-Custom `observed`, `predicted`, and `baseline` data can be posted directly to a WRES web-service; see below. However, for "other" data, such as thresholds, the WRES web-service does not yet support posting. In those cases, the only option is to place the data local to the web-service manually. For the COWRES, that will require WRES team assistance; please contact the WRES team through an appropriate ticket.
+Custom `observed`, `predicted`, and `baseline` data can be posted directly to a WRES web-service; see below. However, for "other" data, such as thresholds, the WRES web-service does not yet support posting. In those cases, the only option is to place the data local to the web-service or make it accessible online. For the COWRES, that will require WRES team assistance; please contact the WRES team through an appropriate ticket.
 
 # 3. Prepare the WRES Project Declaration
 
@@ -99,13 +101,13 @@ Declaration of an evaluation project is described in the wiki, [[Declaration lan
 
 ## Checking a declaration before use
 
-For users of a local WRES command-line application or local-server, checking, or validating, a declaration can be readily done by simply executing the evaluation and examining the logging. However, for users of a WRES web-service, validation can help you avoid posting a declaration and potentially "waiting your turn" for an evaluation worker to become available (only to see the declaration fail validation after that period of waiting). A WRES web-service offers an endpoint specifically for validation that does not require a worker to be free.
+For users of a local WRES command-line application or local-server, checking, or validating, a declaration can be readily done by simply executing the evaluation and examining the logging. However, for users of a WRES web-service, validation can help you avoid posting a declaration and potentially "waiting your turn" for an evaluation worker to become available only to then see the declaration fail validation after that period of waiting. A WRES web-service offers an endpoint specifically for validation that does not require a worker to be free.
 
-Checking can be done through a WRES web-service landing page via browser or by posting a declaration to a specific web-service endpoint. To use the landing page, in a browser navigate to https://.../api (replace the three dots, "...", with the web-service URL), paste the declaration YAML into the text area, and click the **Check** button at the bottom. The browser will be forwarded to the website https://.../job/validate/html which will display the declaration and any problems discovered under **Validation Issues** at the bottom. If no issues are listed (i.e., no messages are listed below Validation Issues), then the declaration check passed.
+Checking can be done through a WRES web-service landing page via browser or by posting a declaration to a specific web-service endpoint. To use the landing page, in a browser navigate to `https://.../api` (replace the three dots, "...", with the web-service URL), paste the declaration YAML into the text area, and click the **Check** button at the bottom. The browser will be forwarded to the website `https://.../job/validate/html` which will display the declaration and any problems discovered under **Validation Issues** at the bottom. If no issues are listed (i.e., no messages are listed below Validation Issues), then the declaration check passed.
 
 Posting a declaration to be checked can be done using a tool such as `curl` or something equivalent. The command to execute will appear identical to how an evaluation is posted, with `projectConfig` being set to the declaration, except the URL includes "/validate" at the end. For example:
 
-curl -v --cacert [appropriate CA .pem file] -d "projectConfig=$(cat evaluation.yml)" https://.../job/validate
+    curl -v --cacert [appropriate CA .pem file] -d "projectConfig=$(cat evaluation.yml)" https://.../job/validate
 
 Replace "..." with the wres-service URL and make sure to employ an appropriate certificate authority .pem file for authenticating the web-service.
 
@@ -113,21 +115,21 @@ Replace "..." with the wres-service URL and make sure to employ an appropriate c
 
 An evaluation can be executed using a downloaded WRES command-line application, a long-running local-server, or through a WRES web-service for those who have access to one. Each is described below.
 
-## Through programmatic interaction with a WRES web-service, from the command-line or using scripts
-
-Fully functional Python and bash scripts are available to support programmatic interaction with a WRES web-service, including the posting of custom data sets; instructions are provided in the [[WRES Scripts Usage Guide]]. It is recommended that users employ those scripts when possible. However, if the scripts cannot be used, perhaps because a different programming language is being used, then instructions for programmatic interaction are available in the wiki, [[Instructions for Programmatic Interaction with a WRES Web-service]]. If you need to post custom evaluation data sets to the web-service to support your evaluation, instructions are available in the wiki, [[Posting timeseries data directly to COWRES as inputs for a WRES job]].
-
-## Through direct interaction with a WRES Web-service Landing Page
-
-Instructions for a human to conduct an evaluation through interactions with a WRES web-service landing page and using command-line tools, such as `curl`, to obtain the output statistics are provided in [[Instructions for Human Interaction with a WRES Web-service]].
-
-## Through a WRES command-line application
+## Using a WRES command-line application
 
 Instructions for use of the WRES command-line application are provided in the (top-level wiki)[https://github.com/NOAA-OWP/wres/wiki].
 
-## Through command-line interaction with a WRES local-server
+## Using command-line interaction with a WRES local-server
 
 Instructions for using a WRES local-server to execute an evaluation are provided in the wiki [[WRES Local Server]].
+
+## Using programmatic interaction with a WRES web-service, from the command-line or using scripts
+
+Fully functional Python and bash scripts are available to support programmatic interaction with a WRES web-service, including the posting of custom data sets; instructions are provided in the [[WRES Scripts Usage Guide]]. It is recommended that users employ those scripts when possible. However, if the scripts cannot be used, perhaps because a different programming language is being used, then instructions for programmatic interaction are available in the wiki, [[Instructions for Programmatic Interaction with a WRES Web-service]]. If you need to post custom evaluation data sets to the web-service to support your evaluation, instructions are available in the wiki, [[Posting timeseries data directly to COWRES as inputs for a WRES job]].
+
+## Using direct interaction with a WRES Web-service Landing Page
+
+Instructions for a human to conduct an evaluation through interactions with a WRES web-service landing page and using command-line tools, such as `curl`, to obtain the output statistics are provided in [[Instructions for Human Interaction with a WRES Web-service]].
 
 # 5. Examine the WRES Output Verification Statistics
 
@@ -147,9 +149,9 @@ If another execution of WRES is required, then return to Step 3, as appropriate.
 
 # 7. Final Clean Up
 
-This step is particularly important for those using a WRES web-service to run the evaluation. While a command-line application or local-server run on the user's machine, so that the user has control over disk usage and system resources, the web-service is typically remote and not available for the user to directly interact with. The WRES web-service, therefore, has mechanism to control use of system resources. Specifically:
+This step is particularly important for those using a WRES web-service to run the evaluation. While a command-line application or local-server run on the user's machine, so that the user has control over disk usage and system resources, the web-service is typically remote and not available for the user to directly interact with. The WRES web-service, therefore, has mechanisms to control use of system resources. Specifically:
 
-- A WRES web-service provides a mechanism to delete evaluation output, which is described in the web-service instruction wikis referenced in Step 4. _This is the only cleanup that a user is expected to perform themselves._ If a user does not remove evaluation output, then the web-service administrator will do so at a time of their choosing.
+- A WRES web-service provides a mechanism to delete evaluation output, which is described in the web-service instruction wikis referenced in Step 4. _This is the only cleanup that a user is expected to perform themselves._ It is expected that a user let the web-service know when the outputs have been gathered and can be deleted.  If a user does not remove evaluation output, then the web-service administrator will do so at a time of their choosing.
 - A WRES web-service "forgets" about an evaluation's results and logging after 14 days. 
 - A WRES web-service removes posted evaluation input when the disk is near full. The web-service administrator may also do so at a time of their choosing.
 
