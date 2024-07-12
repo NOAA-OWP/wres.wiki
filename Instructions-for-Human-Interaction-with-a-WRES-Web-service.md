@@ -28,9 +28,9 @@ The `{job identification number}` is a randomly selected number assigned to the 
 
 Clicking on the job link at the bottom of the page will display a web page titled, “How to proceed with job \[job identification number\] using the WRES HTTP API.” The URL of that web page will be referred to as the `{job location URL}` below. For example,
 
-    https://wres.nwc.nws.noaa.gov/job/5298919962598457902
+    https://.../job/5298919962598457902
 
-Within the page will be provided four links:
+where ... is the omitted WRES web-service URL. Within the page will be provided four links:
 
 -   `/job/{job identification number}/status`: This link will be to a page displaying the status of the run, either IN PROGRESS, COMPLETED_REPORTED_SUCCESS, COMPLETED_REPORTED_FAILURE, or others.
 -   `/job/{job identification number}/output`: Once the output is completed, this link will be to a web page that lists the output of the run.
