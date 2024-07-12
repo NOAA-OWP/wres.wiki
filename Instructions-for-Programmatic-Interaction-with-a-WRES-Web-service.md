@@ -19,6 +19,8 @@ Regardless of language, the general instructions are as follows (see the example
 
 ## 1. Prepare the evaluation project declaration.
 
+Declaration of an evaluation project is described in the wiki, [[Declaration language]].
+
 ## 2. Obtain the latest TLS/SSL certificate authority .pem for authenticating WRES web-service. 
 
 This is required to authenticate the WRES web-service instance and will be referred to as the "web-service CA .pem" file in the instructions below. Obtain the web-service CA .pem file from the web-service administrator.
