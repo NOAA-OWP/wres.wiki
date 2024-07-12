@@ -117,7 +117,7 @@ An evaluation can be executed using a downloaded WRES command-line application, 
 
 ## Using a WRES command-line application
 
-Instructions for use of the WRES command-line application are provided in the (top-level wiki)[https://github.com/NOAA-OWP/wres/wiki].
+Instructions for use of the WRES command-line application are provided in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki).
 
 ## Using command-line interaction with a WRES local-server
 
