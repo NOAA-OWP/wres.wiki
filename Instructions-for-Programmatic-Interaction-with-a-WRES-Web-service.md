@@ -17,13 +17,13 @@ If your evaluation requires posting data directly to a WRES web-service as input
 
 Regardless of language, the general instructions are as follows (see the examples above for illustrations of each step):
 
-## Prepare the evaluation project declaration.
+## 1. Prepare the evaluation project declaration.
 
-## Obtain the latest TLS/SSL certificate authority .pem for authenticating WRES web-service. 
+## 2. Obtain the latest TLS/SSL certificate authority .pem for authenticating WRES web-service. 
 
 This is required to authenticate the WRES web-service instance and will be referred to as the "web-service CA .pem" file in the instructions below. Obtain the web-service CA .pem file from the web-service administrator.
 
-## “POST” the evaluation project declaration to the web-service using the web-service CA .pem file and record the server’s response.
+## 3. “POST” the evaluation project declaration to the web-service using the web-service CA .pem file and record the server’s response.
 
 By POSTing an evaluation project declaration, we are requesting the creation of an evaluation job on the web-server. The server will create the job and we can “GET” information about the job. Furthermore, the server’s response to the POST must be recorded, because it contains the result of the response and _the URL location of the job_. Upon posting, an example response (the WRES web-service URL has been omitted, replacing it with "...", in this example):
 
@@ -38,11 +38,11 @@ By POSTing an evaluation project declaration, we are requesting the creation of 
 
     <!DOCTYPE html><html><head><title>Evaluation job received.</title></head><body><h1>Evaluation job 1139901177795399825 has been received for processing.</h1><p>See <a href="/job/1139901177795399825">/job/1139901177795399825</a></p></body></html>
 
-## Check whether the POST was successful by looking for HTTP code 200 or 201. If not, then the POST command failed.
+## 4. Check whether the POST was successful by looking for HTTP code 200 or 201. If not, then the POST command failed.
 
 That HTTP code is reported in the example HTTP response, above, by the line, “HTTP/1.1 201 Created”. The code is 201, which denotes a success.
 
-## Identify the job location URL.
+## 5. Identify the job location URL.
 
 That location is reported in the HTTP response by the `Location:` output line. In the example response above, the job location is,
 
@@ -50,7 +50,7 @@ That location is reported in the HTTP response by the `Location:` output line. I
 
 The number at the end is referred to as the `jobId`, while the entire URL is referred to as the `job location URL`.
 
-## Monitor the status of the job.
+## 6. Monitor the status of the job.
 
 That status is reported in the “status” subdirectory of the `job location URL`. Using the example response above, the status can be found at the URL,
 
@@ -60,7 +60,7 @@ While the job is waiting to be processed, the status will be, “IN_QUEUE”. Wh
 
 A diagram of the possible states for an evaluation, including those related to posting data directly to the COWRES, is provided (here)POSTING TIME SERIES DIRECTLY WIKI!!!.
 
-## Immediately after the evaluation, obtain the evaluation outputs.
+## 7. Immediately after the evaluation, obtain the evaluation outputs.
 
 Upon “COMPLETED_REPORTED_SUCCESS”, the output will be available underneath of the “output” folder below the job location URL *for a short time*. Using the example above, the output would be under,
 
@@ -68,6 +68,6 @@ https://.../job/113990117779539982/output
 
 Immediately after the evaluation, download all files within that folder.
 
-## Clean up after yourself by deleting the output from the COWRES.
+## 8. Clean up after yourself by deleting the output from the COWRES.
 
 All files beneath the output folder must be removed to free up those resources. This is done by posting a "DELETE" request to the output endpoint in the above step.
