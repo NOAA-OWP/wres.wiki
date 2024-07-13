@@ -1,6 +1,6 @@
 # The Water Resources Evaluation Service
 
-The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of existing and emerging OWP and RFC models and forecast systems.
+The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of hydrologic models and forecast systems.
 
 ## What are the general instructions for using the WRES?
 
