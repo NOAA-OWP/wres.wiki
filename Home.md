@@ -10,7 +10,7 @@ The WRES has three modes of operation:
 - a long-running, local-server, listening for evaluation requests and performing them one at a time; and
 - a web-service, hosted on a machine and interacted with remotely through web-service request. 
 
-In each mode, the user can either run an evaluation in-memory, the size of the evaluation limited by memory allocation, or use a database, supporting large evaluations of many features and many time series. 
+In each mode, the user can either run an evaluation in-memory, the size of the evaluation limited by memory allocation, or use a database, supporting large evaluations of many features and many time series. See [[Instructions for Using WRES]] for more information.
 
 ## What are the general instructions for using the WRES to perform an evaluation?
 
