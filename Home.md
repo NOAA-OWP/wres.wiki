@@ -1,14 +1,24 @@
 # The Water Resources Evaluation Service
 
-The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of hydrologic models and forecast systems.
+The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of hydrologic models and forecast systems. The WRES performs all steps of the data-to-statistics transformation pipeline required to perform an evaluation, from data ingest, to constructing observed-prediction pairs, allocating those pairs to pools, computing statistics for each pool, and outputting results. 
 
-## What are the general instructions for using the WRES?
+## What are the modes of operation provided by the WRES?
+
+The WRES has three modes of operation:
+
+- a command-line application, executing one evaluation per execution;
+- a long-running, local-server, listening for evaluation requests and performing them one at a time; and
+- a web-service, hosted on a machine and interacted with remotely through web-service request. 
+
+In each mode, the user can either run an evaluation in-memory, the size of the evaluation limited by memory allocation, or use a database, supporting large evaluations of many features and many time series. 
+
+## What are the general instructions for using the WRES to perform an evaluation?
 
 See [[Instructions for Using WRES]]. That wiki will redirect you to other wikis, as needed, including to the [[Declaration language]] wiki for evaluation declaration instructions, and wikis specific to how you want to execute the evaluation (via command-line execution, long-running local-server, or full WRES web-service). 
 
 ## What if I just want to download a release and run the WRES as a command-line application?
 
-Running the WRES as a command-line application may be the simplest way to execute it, but its also not as robust nor as well supported. If a WRES web-service instance is available, its highly recommended that you use it. Still, instructions for downloading and executing are below.
+Running the WRES as a command-line application may be the simplest way to execute it, but its also not as robust and requires local updates and support. If a WRES web-service instance is available, its _highly_ recommended that you use it. Still, instructions for downloading and executing are below.
 
 ### Make sure you have the correct version of Java, which must be at least Java 17+.
 
@@ -45,7 +55,7 @@ Do the following:
     cd build/install/wres/
     bin/wres execute yourProject.yml
 
-### Example Evaluation
+### Run an example evaluation using system testing data available in the cloned repository.
 
 Once the software has been built and installed locally, running the following command (use `wres.bat` on a Windows machine) will execute a test project using the executable you have created (this running successfully is reliant on being in the `wres/build/install/wres` directory):
 
