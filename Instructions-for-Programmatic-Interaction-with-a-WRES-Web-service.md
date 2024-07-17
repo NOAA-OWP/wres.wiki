@@ -3,7 +3,7 @@ Calls to a WRES web-service instance can be made from the command-line, using `c
 -   [bash using `curl`](https://github.com/NOAA-OWP/wres/blob/master/scripts/helper/bash/wres_caller.sh)
 -   [Python using the requests library](https://github.com/NOAA-OWP/wres/blob/master/scripts/helper/python/wres_caller.py)
 
-When reading the **General Instructions** below, it is recommended you follow along in an appropriate example, above, in order to understand each step.
+**Since interaction depends upon language, specific commands are generally not provided below. Hence, when reading the general instructions, below, it is recommended you follow along in an appropriate example, above, in order to understand each step.** 
 
 # Using the fully functional `bash` and `Python` scripts, above, is recommended
 
@@ -27,7 +27,7 @@ This is required to authenticate the WRES web-service instance and will be refer
 
 ## 3. “POST” the evaluation project declaration to the web-service using the web-service CA .pem file and record the server’s response.
 
-By POSTing an evaluation project declaration, we are requesting the creation of an evaluation job on the web-server. The server will create the job and we can “GET” information about the job. Furthermore, the server’s response to the POST must be recorded, because it contains the result of the response and _the URL location of the job_. Upon posting, an example response (the WRES web-service URL has been omitted, replacing it with "...", in this example):
+By POSTing an evaluation project declaration, you are requesting the creation of an evaluation job on the web-server. The server will create the job and you can “GET” information about the job. Furthermore, the server’s response to the POST must be recorded, because it contains the result of the response and _the URL location of the job_. Upon posting, an example response (the WRES web-service URL has been omitted, replacing it with "...", in this example):
 
     HTTP/1.1 100 Continue
 
@@ -58,13 +58,13 @@ That status is reported in the “status” subdirectory of the `job location UR
 
 `https://.../job/113990117779539982/status`
 
-While the job is waiting to be processed, the status will be, “IN_QUEUE”. While the job is still running, the status will be, “IN_PROGRESS”. When the job has completed, that status will be either “COMPLETED_REPORTED_SUCCESS”, “COMPLETED_REPORTED_FAILURE”, or “NOT_FOUND” (e.g., corresponding to a job that is no longer available). Evaluation output is only available if the status is “COMPLETED_REPORTED_SUCCESS”.
+While the job is waiting to be processed, the status will be, “IN_QUEUE”. While the job is still running, the status will be, “IN_PROGRESS”. When the job has completed, that status will be either “COMPLETED_REPORTED_SUCCESS”, “COMPLETED_REPORTED_FAILURE”, or “NOT_FOUND” (e.g., corresponding to a job for which information is no longer available). Evaluation output is only available if the status is “COMPLETED_REPORTED_SUCCESS”.
 
 A diagram of the possible states for an evaluation, including those related to posting data directly to a web-service, is provided in [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job]] wiki [here](https://github.com/NOAA-OWP/wres/wiki/Posting-timeseries-data-directly-to-a-WRES-web%E2%80%90service-as-inputs-for-a-WRES-job#job-state-diagram-for-status-shown-at-jobjobidstatus).
 
 ## 7. Immediately after the evaluation, obtain the evaluation outputs.
 
-Upon “COMPLETED_REPORTED_SUCCESS”, the output will be available underneath of the “output” folder below the job location URL *for a short time*. Using the example above, the output would be under,
+Upon “COMPLETED_REPORTED_SUCCESS”, the output will be available underneath of the “output” folder below the job location URL <u>for a short time</u>. Using the example above, the output would be under,
 
 `https://.../job/113990117779539982/output`
 
