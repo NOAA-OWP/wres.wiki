@@ -62,7 +62,7 @@ The following flag is only available in the Python version of the script:
 
 #### If posting custom evaluation data sets to the WRES web-service, be sure to prepare the YAML declaration accordingly
 
-The `sources` entries for data to be posted must be omitted. For more information, see [[First prepare the declaration by omitting the sources for data to be sent directly]].
+The `sources` entries for data to be posted must be omitted. For more information, see [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job#Prepare the declaration by omitting the sources for data to be sent directly]].
 
 # Troubleshooting
 
