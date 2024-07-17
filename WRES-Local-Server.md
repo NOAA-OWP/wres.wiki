@@ -6,7 +6,7 @@ This wiki describes how to start the local-server instance and how to interact w
 
 # Architecture
 
-## Design decisions:
+## What were the key design decisions?
 
 There are some design decisions made while implementing this server mode that developers and users should be aware of:
 
@@ -17,9 +17,9 @@ There are some design decisions made while implementing this server mode that de
 -   Since the current implementation of the server handles jobs synchronously, we use atomic variables to track status and current evaluation ID.
 -   If a job is not closed in the WRES implementation then the local-server will hang for a maximum of 5 minutes until the stale job thread closes the opened job.
 
-## Evaluation Flow for a WRES web-service implementation:
+## What is the evaluation workflow for a WRES web-service implementation?
 
-A web-service instance employs the following work-flow for an evaluation:
+The WRES local-server is employed as worker-servers in a WRES web-service. Using the worker-server, a web-service instance employs the following workflow for an evaluation:
 
     Client                                            Server
 
@@ -31,33 +31,33 @@ A web-service instance employs the following work-flow for an evaluation:
     |
     |
     v    
-    Request an evaluation is prepared --------------------->
-                                                           |   Server creates the eval ID, starts redirecting standard streams, and starts an eval 
-                                                           |   Server kicks off a stale job thread to close jobs completed jobs (Checks every 5 minutes)
+    Request an evaluation to be prepared ------------------>
+                                                           |   Server creates the eval ID, starts redirecting standard streams, and starts an evaluation 
+                                                           |   Server kicks off a stale job thread to close completed jobs (Checks every 5 minutes)
                                                            v
     <----------------- evaluation job created, the id is foo
-
-
-
-    give me the standard out stream for job id, foo ------->
-                                                           |   Server sends the ChunkedOutput object we have redirect this stream to
+    |
+    |
+    v  
+    Request the standard out stream for job id, foo ------->
+                                                           |   Server sends the ChunkedOutput object to which we have redirected this stream
                                                            |   The thread continues until the atomic status is CLOSED 
                                                            |   Retrievable after the job finishes as well
                                                            v
     <------------ here is the standard stream for job id foo 
-
-
-
-    give me the standard error stream for job id, foo------>
-                                                           |   Server sends the ChunkedOutput object we have redirect this stream to
+    |
+    |
+    v  
+    Request the standard error stream for job id, foo------>
+                                                           |   Server sends the ChunkedOutput object to which we have redirected this stream
                                                            |   The thread continues until the atomic status is CLOSED 
                                                            |   Retrievable after the job finishes as well
                                                            v
     <------ here is the standard error stream for job id foo
-
-
-
-    Get evaluation with this ID --------------------------->
+    |
+    |
+    v  
+    Request output for evaluation with this ID ------------>
                                                            |  Server returns the Future evaluation response. Upon finishing sets status to COMPLETED
                                                            |  When the eval completes returns the paths the output was written to
                                                            v
@@ -65,7 +65,7 @@ A web-service instance employs the following work-flow for an evaluation:
     |
     |
     v  
-    please close the evaluation job with id foo------------>
+    Request the evaluation job with id foo to be closed --->
                                                            |
                                                            |   Server sets status to CLOSED and we reset the standard streams to their original source
                                                            v
