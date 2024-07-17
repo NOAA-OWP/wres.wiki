@@ -14,7 +14,7 @@ As appropriate, the different options, above, are referenced below, particularly
 
 ## What is the COWRES?
 
-In various places throughout these instructions, or wikis linked to herein, the "COWRES" is referenced. The COWRES is the Central OWP WRES, a WRES web-service hosted centrally at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines. **If the COWRES is available to a user, it is highly recommended that the user use the COWRES as opposed to the other modes of operations.** It is centrally supported, capable of handling very large evaluations since it is backed by a Postgres database server, and has access to both USGS NWIS and WRDS services.
+In various places throughout these instructions, or wikis linked to herein, the "COWRES" is referenced. The COWRES is the Central OWP WRES, a WRES web-service hosted centrally at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines. **If the COWRES is available to a user, it is highly recommended that the user use the COWRES as opposed to the other modes of operations.** It is centrally supported, capable of handling very large evaluations since it is backed by a Postgres database server, and has access to both USGS NWIS and WRDS services. Formal support for the COWRES is provided through the WRES User Support project in NOAA's VLab. 
 
 # 1. Scope the Evaluation to be Performed
 
