@@ -4,15 +4,11 @@ _NOTE: In all of the examples below, the WRES web-service URL is omitted and rep
 
 # Which steps of [[Instructions for Programmatic Interaction with a WRES web-service]] are modified?
 
-Steps 1 - 3 of those instructions are modified as follows, with details provided below:
+Steps 1 and 3 of those instructions are modified as follows, with details provided below:
 
 ## 1. Prepare the evaluation project declaration.
 
 The `source` tags for data to be posted directly should be omitted from the declaration, as explained below. Otherwise, this step is unchanged.
-
-## 2. Obtain the latest TLS/SSL certificate authority .pem for authenticating WRES web-service. 
-
-This is required to authenticate the WRES web-service instance and will be referred to as the "web-service CA .pem" file in the instructions below. Obtain the web-service CA .pem file from the web-service administrator.
 
 ## 3. “POST” the evaluation project declaration to the web-service using the web-service CA .pem file and record the server’s response. 
 
