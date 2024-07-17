@@ -1,17 +1,10 @@
 # Format Requirements for Comma Separated Values (CSV) Files
 
-The WRES can read WRES-compliant CSV files for input data for an
-evaluation. For how to declare the use of a .csv file, see [Section 5 in
-the Declaration Language
-wiki](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#5-how-do-i-declare-the-datasets-to-evaluate).
-
-In describing the file format, below, note that <u>all datetimes within
-a CSV must be in GMT</u> (also known as Zulu time or `Z`).
+The WRES can read WRES-compliant CSV files for input data for an evaluation. For how to declare the use of a .csv file, see [[Declaration Language]]. In describing the file format, below, note that <u>all datetimes within a CSV must be in GMT</u> (also known as Zulu time or `Z`).
 
 ## Single-valued Forecasts
 
-WRES is capable of ingesting single-valued forecast data provided in a
-CSV format. For example:
+WRES is capable of ingesting single-valued forecast data provided in a CSV format. For example:
 
     start_date,value_date,variable_name,location,measurement_unit,value
     1985-06-01T12:00:00Z,1985-06-01T13:00:00Z,SQIN,DRRC2,CMS,24.1255
@@ -24,21 +17,18 @@ CSV format. For example:
     1985-06-03T12:00:00Z,1985-06-03T14:00:00Z,SQIN,DRRC2,CMS,22.6702
     1985-06-03T12:00:00Z,1985-06-03T15:00:00Z,SQIN,DRRC2,CMS,22.8758
 
-The first line in the file in the example above is a header and it is
-required as of WRES 4.0. All other lines are processed as data and must
-obey the following column format:
+The first line in the file in the example above is a header and it is required as of WRES 4.0. All other lines are processed as data and must obey the following column format:
 
-1\. Forecast issued date/time.  
-2. Forecast valid date/time.  
-3. Forecast data type or parameter id.  
-4. Location identifier, handbook5id.  
-5. Measuring units.  
-6. The value (only one per row).
+1. Forecast issued date/time.  
+1. Forecast valid date/time.  
+1. Forecast data type or parameter id.  
+1. Location identifier, handbook5id.  
+1. Measuring units.  
+1. The value (only one per row).
 
 ## Ensemble Forecasts
 
-WRES is capable of ingesting ensemble forecast data provided in a CSV
-format. For example:
+WRES is capable of ingesting ensemble forecast data provided in a CSV format. For example:
 
     start_date,value_date,variable_name,location,measurement_unit,value,ensemble_name,qualifier_id,ensemblemember_id
     1985-06-01T12:00:00Z,1985-06-01T13:00:00Z,SQIN,DRRC2,CMS,22.9712,HEFSENSPOST,SIM1,1961
@@ -52,22 +42,19 @@ As with single-valued forecasts, the first row must be a header row.
 All other lines are processed as data and must obey the following column
 format:
 
-1\. Forecast issued date/time.  
-2. Forecast valid date/time.  
-3. Forecast data type or parameter id.  
-4. Location identifier, handbook5id.  
-5. Measuring units.  
-6. The value (only one per row).  
-7. Ensemble identifier.  
-8. Qualifier identifier (an additional id for the ensemble, allowing for
-uniquely delineating two different ensembles with the same name and
-members).  
-9. Ensemble member identifier.
+1. Forecast issued date/time.  
+1. Forecast valid date/time.  
+1. Forecast data type or parameter id.  
+1. Location identifier, handbook5id.  
+1. Measuring units.  
+1. The value (only one per row).  
+1. Ensemble identifier.  
+1. Qualifier identifier (an additional id for the ensemble, allowing for uniquely delineating two different ensembles with the same name and members).  
+1. Ensemble member identifier.
 
 ## Observations and Simulations
 
-WRES is capable of ingesting observation or simulation data provided in
-a CSV format. For example:
+WRES is capable of ingesting observation or simulation data provided in a CSV format. For example:
 
     value_date,variable_name,location,measurement_unit,value
     1985-06-01T13:00:00Z,QINE,DRRC2,CFS,747.78455
@@ -76,25 +63,17 @@ a CSV format. For example:
     1985-06-01T16:00:00Z,QINE,DRRC2,CFS,710.0755
     ...
 
-All other lines are processed as data and must obey the following column
-format:
+All other lines are processed as data and must obey the following column format:
 
-1\. Forecast valid date/time.  
-2. Forecast data type or parameter id.  
-3. Location identifier, handbook5id.  
-4. Measuring units.  
-5. The value (only one per row).
+1. Forecast valid date/time.  
+1. Forecast data type or parameter id.  
+1. Location identifier, handbook5id.  
+1. Measuring units.  
+1. The value (only one per row).
 
 ## Order and Grouping of Rows
 
-The order of values can affect the runtime performance of (and
-potentially the interpretation by) WRES when it uses the CSV.
-
-It is best to put the values in timeseries order, i.e. grouped by
-location, measurement_unit, and start_date.
-
-In other words, here is an example of data with two locations with data
-for the same valid datetimes:
+The order of values can affect the runtime performance of (and potentially the interpretation by) WRES when it uses the CSV. It is best to put the values in timeseries order, i.e. grouped by location, measurement_unit, and start_date. In other words, here is an example of data with two locations with data for the same valid datetimes:
 
     start_date,value_date,variable_name,location,measurement_unit,value
     1985-06-01T12:00:00Z,1985-06-01T13:00:00Z,SQIN,DRRC2,CMS,24.1255
@@ -104,28 +83,22 @@ for the same valid datetimes:
     1985-06-01T12:00:00Z,1985-06-01T14:00:00Z,SQIN,LOCA2,CMS,42.3102
     1985-06-01T12:00:00Z,1985-06-01T15:00:00Z,SQIN,LOCA2,CMS,42.4921
 
-The order of the value_date rows within a given
-location/measurement_unit/start_date group (timeseries, if you will) is
-not as important as ensuring timeseries grouping by those three key
-fields.
+The order of the value_date rows within a given location/measurement_unit/start_date group (timeseries, if you will) is not as important as ensuring timeseries grouping by those three key fields.
 
 ## Geometry metadata
 
-As of WRES 5.0, the following new (optional) columns are available:
+The following <u>optional<\u> columns are available:
 
 -   `location_description` The long name of the location.
 -   `location_srid` The EPSG SRID (an integer) of the coordinate
     reference system.
 -   `location_wkt` The Well-Known-Text of the geometry.
 
-These metadata are not fully made use of, but future releases of WRES
-may use them more fully.
+These metadata are not fully made use of, but future releases of WRES may use them more fully.
 
 ## Encoding and end-of-line characters
 
-As of WRES 5.11, UTF-8 encoding is required. ASCII is a compatible
-subset of UTF-8, so ASCII counts. The end of a line may be represented
-by any of the following:
+UTF-8 encoding is required. ASCII is a compatible subset of UTF-8, so ASCII counts. The end of a line may be represented by any of the following:
 
 -   Carriage return,
 -   line feed, or
@@ -133,8 +106,7 @@ by any of the following:
 
 ## Time scale metadata
 
-As of WRES 5.17, the following new (optional) columns are available,
-which must be provided in tandem or not at all:
+The following <u>optional</u> columns are available, which must be provided in tandem or not at all:
 
 -   `timescale_in_minutes` The duration or period that each value in the
     time series represents or was collected over. This must be an
@@ -143,8 +115,4 @@ which must be provided in tandem or not at all:
     `timescale_in_minutes`. Valid values: `MEAN`, `MINIMUM`, `MAXIMUM`,
     `TOTAL`.
 
-The time scale is distinct from (although frequently similar to) the
-time step between values. One can imagine a trailing one hour `MEAN`
-value that is recorded every fifteen minutes. In that example, the time
-step (between values) would be fifteen minutes while the time scale (of
-each value) would be one hour.
+The time scale is distinct from (although frequently similar to) the time step between values. One can imagine a trailing one hour `MEAN` value that is recorded every fifteen minutes. In that example, the time step (between values) would be fifteen minutes while the time scale (of each value) would be one hour.
