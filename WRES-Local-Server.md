@@ -92,7 +92,7 @@ where `[PORT]` is the number of the port through which you will be able to commu
 
 `./wres server 8010`
 
-**Additional server paramaters.**  
+## Are there any additional server parameters?  
 
 If you want this local-server to attach to a database or you need a local cache (required to download files if you don’t have access to the output directory they are being written to), then you will need to add additional JAVA_OPTS:
 
