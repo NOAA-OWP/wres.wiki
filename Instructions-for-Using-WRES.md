@@ -86,14 +86,14 @@ The user must identify the data necessary for their evaluation. There are four t
 
 The data for all sources can either be,
 
-(1) a web service to which the WRES has access, such as USGS NWIS or WRDS (if running in the NWC network);
-(2) a file local to the WRES instance and to which it has read permissions;
-(3) a file placed online in a location the WRES can access;
-(4) a file posted directly to the COWRES instance (if a WRES web-service instance is being used; see below).
+1. a web service to which the WRES has access, such as USGS NWIS or WRDS (if running in the NWC network);
+1. a file local to the WRES instance and to which it has read permissions;
+1. a file placed online in a location the WRES can access;
+1. a file posted directly to the COWRES instance (if a WRES web-service instance is being used; see below; `covariates` data cannot yet be posted).
 
 ## Posting data directly to a WRES web-service
 
-Custom `observed`, `predicted`, and `baseline` data can be posted directly to a WRES web-service; see below. However, for "other" data, such as thresholds, the WRES web-service does not yet support posting. In those cases, the only option is to place the data local to the web-service or make it accessible online. For the COWRES, that will require WRES team assistance; please contact the WRES team through an appropriate ticket.
+Custom `observed`, `predicted`, and `baseline` data (<u>not</u> `covariates` data) can be posted directly to a WRES web-service; see below. However, for "other" data, such as thresholds, the WRES web-service does not yet support posting. In those cases, the only option is to place the data local to the web-service or make it accessible online. For the COWRES, that will require WRES team assistance; please contact the WRES team through an appropriate ticket.
 
 # 3. Prepare the WRES Project Declaration
 
