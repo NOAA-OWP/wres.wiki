@@ -6,9 +6,11 @@ The Water Resources Evaluation Service (WRES) is a comprehensive service for eva
 
 The WRES has three modes of operation:
 
-- a command-line application, executing one evaluation per execution;
-- a long-running, local-server, listening for evaluation requests and performing them one at a time; and
-- a web-service, hosted on a machine and interacted with remotely through web-service request. 
+- **Via a WRES web-service instance.** This mechanism of use is described in the wiki, [[WRES Web Service]] (TODO: wiki not yet written), which includes instructions for setting up such an instance. Any WRES web-service has a URL, which is noted as its `web-service URL` in the instructions, below. An example WRES web-service instance is the Central OWP WRES (COWRES) hosted at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines.
+
+- **Via a command-line application.** This mechanism of use is described in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki) and requires either downloading a release artifact and unzipping it or building the code locally. 
+
+- **Via a long-running, WRES local-server instance.** This mechanism of use is described in the wiki [[WRES Local Server]]. It, too, requires downloading a release artifact and unzipping it or building the code locally.
 
 In each mode, the user can either run an evaluation in-memory, the size of the evaluation limited by memory allocation, or use a database, supporting large evaluations of many features and many time series. See [[Instructions for Using WRES]] for more information.
 
