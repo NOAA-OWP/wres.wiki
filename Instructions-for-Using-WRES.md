@@ -6,7 +6,7 @@ As discussed in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki/Home)
 
 - a command-line application, executing one evaluation per execution;
 - a long-running, local-server, listening for evaluation requests and performing them one at a time; and
-- a web-service, hosted on a machine and interacted with remotely through web-service request. 
+- a web-service, hosted on a machine and interacted with remotely through web-service request. Any WRES web-service has a URL, which is noted as its `web-service URL` in the instructions, below. 
 
 As appropriate, the different options, above, are referenced below, particularly when the specific instructions differ depending on the option used.
 
@@ -16,7 +16,7 @@ The user must begin by identifying and designing the evaluation to perform. For 
 
 ## Planning the Evaluation
 
-**(The resources mentioned below are only available to NOAA personnel. We are working to migrate those resources and make them available to the public in the near future.)**
+**(The resources mentioned below are currently only available to NOAA personnel. We are working to migrate those resources and make them available to the public in the near future.)**
 
 For a discussion on how to plan an evaluation, the user is referred to the [WRES Training, Part 1: Concepts](https://docs.google.com/presentation/d/1NR5WOxGinTLKPJtJJ4o2AUayWCOMZW1S3C2UH89_nNE/edit#slide=id.g73acca206d_2_69) slide deck and [recorded training video](https://drive.google.com/file/d/1tHbHcLzBh8OGY1c4SgO1MCHJagz1YmIn/view?usp=sharing). Complete training materials are available in the WRES User Support [Past Training Materials](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Past_Training_Materials) wiki for the Training Conducted on July 15, 2020. In general, the evaluator must answer the questions,
 
@@ -68,9 +68,11 @@ Those other aspects include:
 -   **The geographic features to evaluate and whether they should be evaluated separately or pooled into groups**. For example, see [[Pooling geographic features]].
 -   **The desired times scale at which the data will be evaluated.** The time scale is comprised of both the time period over which a value was derived, or “period”; and how the value was derived over that time period, or “function”. For example, you could evaluate the 24-hour average daily streamflow given data that is 6-hour instantaneous streamflow. You could also evaluate an accumulated precipitation amount over a 24-hour period calculated from 6-hour accumulated precipitation amounts. Optionally, rescaling may be performed using a fixed interval that is bounded by one or two month-days, such as 1 April through 31 July or 90 days beginning on 1 April. For further guidance, see [[Time Scale and Rescaling Time Series]].
 -   **Whether a baseline forecast system, against which the target forecast system is to be compared, will be included in an evaluation.** Such a baseline forecast can have implications for which (observation, forecast) pairs are included in an evaluation, since ensuring an apples-to-apples comparison is important. If pairs for different forecast systems span different time periods or include different gaps within the same time period, then that could lead to an invalid comparison that is not apples-to-apples.
+-   **Whether a covariate will be included in an evaluation.** A covariate allows for the evaluation pairs to be constructed conditional upon another variable, such as evaluating freezing level conditional on rainfall occurrence. For further details, see [[Using covariates as filters]].
 -   **How the verification (observation, forecast) pairs will be pooled for calculating metrics.** By default, metrics are calculated for all provided pairs, regardless of lead time. However, most often statistics will need to be computed for each lead time, independently, since there is typically a strong dependence between forecast quality and lead time. Pooling windows can also be defined relative to issued time (i.e., forecast basis time or T0), allowing for a rolling windows analysis or a seasonal analysis; as well as relative to thresholds, allowing for evaluation of high flow forecasts.
 -   **The metrics desired.** For a list of available metrics, see the [[List of Metrics Available]].
 -   **Whether to calculate the sampling uncertainties**. For further details see [[Sampling uncertainty assessment]].
+-   **Whether the results are to be summarized over features or features groups.** For further details, see [[Evaluation summary statistics]].
 -   **The outputs desired.** Outputs can include ASCII Comma Separated Value (CSV) files; 2-D chart PNG files; pairs CSV files; and NetCDF files. See [5. Examine the WRES Output Verification Statistics](TBD)
 
 # 2. Prepare the Data
