@@ -66,11 +66,11 @@ The `sources` entries for data to be posted must be omitted. For more informatio
 
 # Troubleshooting
 
-## Missing python packages
+## Missing Python packages
 
-Depending where you are using this script from, you may not have the required python libraries to use it. If you have the ability to `pip install <library>` onto your machine then you can do that, but if you are on a machine where you do not have those permissions then here is a guide on how to set up a virtual python environment to use the script.
+Depending where you are using this script from, you may not have the required Python libraries to use it. If you have the ability to `pip install <library>` onto your machine then you can do that, but if you are on a machine where you do not have those permissions then here is a guide on how to set up a virtual Python environment to use the script.
 
-Execution of the wres_caller.py script requires the Python libraries requests and urllib3. To create your run environment, required only the first time, do the following:
+Execution of the `wres_caller.py` script requires the Python libraries `requests` and `urllib3`. To create your run environment, required only the first time, do the following:
 
       $ python -m venv ./venv
 
@@ -84,4 +84,4 @@ You can then run the script with a -h argument to list options:
 
       (venv) $ python [path]/wres_caller.py -h
 
-Note that the install of a specific version of urllib3 may not be required. To test if it is required, run the script with -h before installing urllib3. If it works, then you should be good to go. Also note that the same @venv@ can be employed for future executions of the script without needing to install the packages again.
+Note that the install of a specific version of `urllib3` may not be required. To test if it is required, run the script with `-h` before installing `urllib3`. If it works, then you should be good to go. Also note that the same @venv@ can be employed for future executions of the script without needing to install the packages again.
