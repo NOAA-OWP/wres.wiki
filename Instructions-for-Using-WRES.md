@@ -88,6 +88,7 @@ The user must identify the data necessary for their evaluation. There are four t
 -   **The `observed` or “left” data sources**: Typically, observations or simulations against which simulations or forecasts are evaluated.
 -   **The `predicted` or “right” data sources**: Typically, simulations or forecasts that are to be evaluated.
 -   **The `baseline` data sources**: Typically, simulations or forecasts against which the `predicted` data will be compared to, for example, calculate skill scores.
+-   **The `covariates` data sources**: Additional data sets, if needed, which are used to further filter the evaluation pairs by conditioning on another variable. 
 -   **other**: These are files or web resources that do not contain evaluation data, but rather other data or information required for an evaluation. For example, thresholds can be provided in CSV file that the evaluation declaration points to.
 
 The data for all sources can either be,
