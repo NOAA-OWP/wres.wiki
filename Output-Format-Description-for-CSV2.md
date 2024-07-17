@@ -2,7 +2,7 @@ The WRES CSV is designed to facilitate use by machines. It emphasizes the use of
 
 There is one CSV file per evaluation, which adopts a `.csv.gz` extension. Additionally, there is a `.csvt` file, which contains the data types of each column in the `csv` file. The `.csvt` file is used by GDAL-enabled software, such as QGIS to import the `.csv` file with the correct column classes. For example, when expanding the `.csv.gz` into a `.csv` and placing alongside the `.csvt`, you may drag-and-drop the `.csv` file into the QGIS “Layers” dialog and the CSV file will import (version tried: QGIS 3.10.2 Long-Term Release). If the CSV file contains a Well Known Text (WKT) representations of each evaluated geometry (e.g., if the evaluation requested data from the USGS National Water Information System, which reports the location of each river gauge), then the geometries should be imported directly and displayed as a map.
 
-## Output Files
+## What are the two output files?
 
 When generating the WRES CSV output, two files will be created:
 
@@ -12,9 +12,9 @@ When generating the WRES CSV output, two files will be created:
 
     "String","String","String","Integer","String","String","WKT","Integer","String","String","WKT","Integer","String","String","WKT","Integer","String","String","String","String","String","String","String","String","String","String","Real","Real","String","Real","Real","String","String","String","Real","Real","String","Real","Real","String","String","String","String","String","String","Real","Real","Real","Integer","Real","Real"
 
-## Columns
+## What are the columns of the CSV file?
 
-The column names and data types are summarized below. Where helpful, a brief description is also provided. In this context, `LEFT` refers to data provided in the `left` input source and is typically observations or simulations; `RIGHT` refers to data provided in the `right` source and is typically forecasts or simulations; and `BASELINE` refers to data provided in the `baseline` source and is typically of the same type as the `right`.
+The column names and data types are summarized below. Where helpful, a brief description is also provided. In this context, `LEFT` refers to data provided in the `observed` input source and is typically observations or simulations; `RIGHT` refers to data provided in the `predicted` source and is typically forecasts or simulations; and `BASELINE` refers to data provided in the `baseline` source and is typically of the same type as the `right`.
 
 | Column name | Data type | Description |
 |----|----|----|
@@ -74,8 +74,7 @@ The column names and data types are summarized below. Where helpful, a brief des
 
 The following is an example of the declaration needed to instruct the WRES to output the CSV format:
 
-```yml
-output_formats: csv2
+    output_formats: csv2
 
 The `csv2` refers to the WRES CSV output format. Other attributes impact the formatting of output written to the WRES CSV, as well as other output formats such as 'png':
 
