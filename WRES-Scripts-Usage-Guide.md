@@ -4,10 +4,12 @@ The WRES team has created Python and bash scripts that allow for easier interact
 
 Before reading the below, note the following:
 
-- Any WRES web-service must have a URL through which the service is accessed. In the instructions below, that WRES web-service URL is referred to as [web-service URL].
-- Any WRES web-service should use TLS/SSL to secure the endpoint, meaning that HTTPS should be used. A certificate to authenticate the service will need to be created. That certificate is referred to as teh [web-service CA .pem] in the instructions below.
+- Any WRES web-service must have a URL through which the service is accessed. In the instructions below, that WRES web-service URL is referred to as `[web-service URL]`.
+- Any WRES web-service should use TLS/SSL to secure the endpoint, meaning that HTTPS should be used. A certificate to authenticate the service, typically a `.pem` file, will need to be created. That certificate is referred to as the `[web-service CA .pem]` in the instructions below.
 
 ## Where can I find the scripts?
+
+In the WRES repository:
 
 -   [bash using `curl`](https://github.com/NOAA-OWP/wres/blob/master/scripts/helper/bash/wres_caller.sh)
 -   [Python using the requests library](https://github.com/NOAA-OWP/wres/blob/master/scripts/helper/python/wres_caller.py)
@@ -36,7 +38,7 @@ Before reading the below, note the following:
 | `-k`, `--keep_input` | Instruct COWRES to not remove posted data after evaluation is completed. |
 | `-s`, `--silent` | Suppresses additional logging produced by this script. |
 
-The following flag is only available in the python version of the script:
+The following flag is only available in the Python version of the script:
 
 | **Options**    | **Description**                             |
 |----|----|
