@@ -22,15 +22,15 @@ See [[Instructions for Using WRES]]. That wiki will redirect you to other wikis,
 
 Running the WRES as a command-line application may be the simplest way to execute it, but its also not as robust and requires local updates and support. If a WRES web-service instance is available, its _highly_ recommended that you use it. Still, instructions for downloading and executing are below.
 
-### Make sure you have the correct version of Java, which must be at least Java 17+.
+### 1. Make sure you have the correct version of Java, which must be at least Java 17+.
 
-### Obtain the latest distribution .zip and install the software locally.
+### 2. Obtain the latest distribution .zip and install the software locally.
 
 1. Navigate to the releases page, https://github.com/NOAA-OWP/wres/releases.
 
 1. Download the latest core zip from the assets of the most recent deployment. That .zip should follow the pattern, `wres-DATE-VERSION.zip`.
 
-### Unpackage the file and execute your evaluation project.
+### 3. Unpackage the file and execute your evaluation project.
 
 Unzip the release package and change directory to the unzipped `wres` directory. To execute a project you can run the following command:
 
@@ -40,9 +40,9 @@ Unzip the release package and change directory to the unzipped `wres` directory.
 
 Obtaining and running a locally built WRES may be important for developers, but, if you just want to run it, using a release package is recommended, as described above. Instructions for building the WRES are below.
 
-### Make sure you have the correct version of Java, which must be at least Java 17+.
+### 1. Make sure you have the correct version of Java, which must be at least Java 17+.
 
-### Obtain and build the WRES software.
+### 2. Obtain and build the WRES software.
 
 To build WRES for local use, clone the repository, and run the following commands in your preferred terminal (use `gradlew.bat` on a Windows machine):
 
@@ -50,14 +50,14 @@ To build WRES for local use, clone the repository, and run the following command
 
 This is similar to unzipping the production distribution zip locally. The WRES software will be built and installed in `build/install/wres` directory, as if unzipped.
 
-### Navigate to the built and installed software and execute your evaluation project.
+### 3. Navigate to the built and installed software and execute your evaluation project.
 
 Do the following:
 
     cd build/install/wres/
     bin/wres execute yourProject.yml
 
-### Run an example evaluation using system testing data available in the cloned repository.
+### Runing an example evaluation using system testing data available in the cloned repository.
 
 Once the software has been built and installed locally, running the following command (use `wres.bat` on a Windows machine) will execute a test project using the executable you have created (this running successfully is reliant on being in the `wres/build/install/wres` directory):
 
