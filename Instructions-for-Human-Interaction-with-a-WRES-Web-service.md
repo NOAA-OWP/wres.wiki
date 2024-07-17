@@ -76,7 +76,7 @@ _NOTE: Other tools than `curl` can be used; just be sure to access the URL, {job
 
 # 4. Close the Evaluation and Cleanup After Yourself
 
-**Only perform this step after you have downloaded all outputs needed. If you have reported a bug related to the job, do <u>NOT</u> perform this step!***
+**Only perform this step after you have downloaded all outputs needed. If you have reported a bug related to the job, do <u>NOT</u> perform this step!**
 
 To close the evaluation and cleanup after yourself, using the same `jobLocation` variable defined above, execute this `curl` command:
 
