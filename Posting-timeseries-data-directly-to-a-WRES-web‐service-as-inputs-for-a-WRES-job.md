@@ -57,8 +57,8 @@ For each timeseries document (or blob), post to the corresponding dataset under 
 
 For example, the following `curl` commands will post the file `test2_data/DRRC2QINE.xml` for the `observed` (or `left`) source and `test2_data/right_data.tgz` for the `predicted` (or `right`) source (note that the `-F` option posts the data as `multipart/form-data`):
 
-`curl -v --cacert [web-service CA .pem] -F data=`test2_data/DRRC2QINE.xml https://.../job/{jobId}/input/left`  
-`curl -v --cacert [web-service CA .pem] -F data=`test2_data/right_data.tgz https://.../job/{jobId}/input/right`
+    curl -v --cacert [web-service CA .pem] -F data=@test2_data/DRRC2QINE.xml https://.../job/{jobId}/input/left  
+    curl -v --cacert [web-service CA .pem] -F data=@test2_data/right_data.tgz https://.../job/{jobId}/input/right
 
 To post data using Python and the `requests` library, be sure to post the data using the `files` parameter to ensure it is posted as `multipart/form-data`. For example:
 
