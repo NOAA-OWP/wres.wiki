@@ -62,3 +62,7 @@ Do the following:
 Upon cloning the repository, a large number of system test scenarios are available as example evaluations. The simplest, and very small, example system test scenario with data in the repository is `scenario500`. Once the software has been built and installed locally, running the following command (use `wres.bat` on a Windows machine) will execute the `scenario500` example using the executable you have created (this running successfully is reliant on being in the `wres/build/install/wres` directory):
 
     bin/wres ../../../systests/scenario500/evaluation.yml
+
+## Disclaimer: Data Accuracy
+
+The sources of data available to WRES for automatic retrieval can vary significantly in quality. It is up to the user to verify the accuracy of data used for model evaluations. In some cases, such as USGS stage and discharge measurements, data may still be provisional. The quality of data from individual instruments can vary significantly even within the same data provider. Users are assumed to have considered the site specific details of the data before requesting an evaluation.
