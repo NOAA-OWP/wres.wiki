@@ -24,7 +24,7 @@ To understand how to declare evaluations for the WRES, we have provided the foll
 
 # Declaration Schema
 
-Additionally, the schema of the YAML in which the above examples are provided, including descriptions of various options (more descriptions will be added in the future), can be found here (for WRES version 6.14):
+Additionally, the schema of the YAML in which the above examples are provided, including descriptions of various options (more descriptions will be added in the future), can be found here:
 
 https://vlab.noaa.gov/redmine/projects/wres/repository/revisions/master/entry/wres-config/nonsrc/schema.yml
 
