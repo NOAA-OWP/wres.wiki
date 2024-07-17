@@ -2,7 +2,7 @@ This wiki describes how to use the WRES to perform an evaluation, from scoping a
 
 # Different Options for Using the WRES
 
-As discussed in the (top-level wiki)[https://github.com/NOAA-OWP/wres/wiki/Home], the WRES can be used in three different modes of operation:
+As discussed in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki/Home), the WRES can be used in three different modes of operation:
 
 - a command-line application, executing one evaluation per execution;
 - a long-running, local-server, listening for evaluation requests and performing them one at a time; and
