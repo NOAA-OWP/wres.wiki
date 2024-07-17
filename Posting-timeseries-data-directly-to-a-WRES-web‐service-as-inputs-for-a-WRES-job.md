@@ -102,7 +102,7 @@ If something went wrong in the previous step, and the job does not get worked on
 
 Yes. To do so, add the form parameter `keepInput` with the value `true` to the request when posting the declaration. By doing so, after the evaluation completes, the web-service will <u>NOT</u> remove any of the posted data locally. The user may then copy the `sources` added for the posted data from the returned declaration in order to reuse them later. For example:
 
-`curl -v --cacert [web-service CA .pem] -d "projectConfig=$(cat test2_config.yml)&postInput=true@keepInput=true” https://.../job/@
+    curl -v --cacert [web-service CA .pem] -d "projectConfig=$(cat test2_config.yml)&postInput=true@keepInput=true” https://.../job
 
 The added sources will have file names that are randomly generated and stored in a local directory. For example (where the path is partially omitted and replaced with "..."):
 
