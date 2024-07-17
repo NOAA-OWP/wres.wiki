@@ -26,9 +26,9 @@ Running the WRES as a command-line application may be the simplest way to execut
 
 ### 2. Obtain the latest distribution .zip and install the software locally.
 
-1. Navigate to the releases page, https://github.com/NOAA-OWP/wres/releases.
+a. Navigate to the releases page, https://github.com/NOAA-OWP/wres/releases.
 
-1. Download the latest core zip from the assets of the most recent deployment. That .zip should follow the pattern, `wres-DATE-VERSION.zip`.
+b. Download the latest core zip from the assets of the most recent deployment. That .zip should follow the pattern, `wres-DATE-VERSION.zip`.
 
 ### 3. Unpackage the file and execute your evaluation project.
 
