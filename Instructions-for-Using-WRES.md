@@ -2,13 +2,11 @@ This wiki describes how to use the WRES to perform an evaluation, from scoping a
 
 # Different Options for Using the WRES
 
-The WRES can be used to perform an evaluation as follows:
+As discussed in the (top-level wiki)[https://github.com/NOAA-OWP/wres/wiki/Home], the WRES can be used in three different modes of operation:
 
-- **Via a WRES web-service instance.** This mechanism of use is described in the wiki, [[WRES Web Service]] (TODO: wiki not yet written), which includes instructions for setting up such an instance. Any WRES web-service has a URL, which is noted as its `web-service URL` in the instructions, below. An example WRES web-service instance is the Central OWP WRES (COWRES) hosted at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines.
-
-- **Via a command-line application.** This mechanism of use is described in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki) and requires either downloading a release artifact and unzipping it or building the code locally. 
-
-- **Via a long-running, WRES local-server instance.** This mechanism of use is described in the wiki [[WRES Local Server]]. It, too, requires downloading a release artifact and unzipping it or building the code locally.
+- a command-line application, executing one evaluation per execution;
+- a long-running, local-server, listening for evaluation requests and performing them one at a time; and
+- a web-service, hosted on a machine and interacted with remotely through web-service request. 
 
 As appropriate, the different options, above, are referenced below, particularly when the specific instructions differ depending on the option used.
 
