@@ -30,7 +30,7 @@ Additionally, the schema of the YAML in which the above examples are provided, i
 
 https://vlab.noaa.gov/redmine/projects/wres/repository/revisions/master/entry/wres-config/nonsrc/schema.yml
 
-This can be used as guidance for identifying all of the different options available as part of a WRES evaluation project declaration. For further information, see [The WRES declaration schema.](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Declaration_language#16-Does-the-declaration-language-use-a-schema).
+This can be used as guidance for identifying all of the different options available as part of a WRES evaluation project declaration. For further information, see [[Declaration Language]].
 
 # Support
 
