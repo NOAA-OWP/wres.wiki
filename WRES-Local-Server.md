@@ -1,6 +1,6 @@
 # About
 
-The WRES evaluation engine can be run as a standalone, command-line application, as described in the top level [wiki](https://github.com/NOAA-OWP/wres/wiki), or it can be run as a local-server, an long-running instance capable of being interacted with by the user via webservice requests. A WRES web-service employs instances of the local-server, referred to as a worker-server, to process user requested evaluations. Hence, understanding the local-server approach is important to understanding and maintaining a web-service instance. 
+The WRES can be deployed as a standalone (command-line) application, as described in the top level [wiki](https://github.com/NOAA-OWP/wres/wiki), or it can be deployed as a local-server, which is a long-running instance that accepts http requests and delivers http responses, i.e., as a web server. Additionally, the WRES may be deployed as a cluster instance where additional software "wraps" two or more local server instances to support centralized evaluations for multiple users "at scale". Thus, understanding the local-server approach is important to deploying and maintaining a web-service instance of the WRES, either as a "standalone" (single instance) or as a cluster. 
 
 This wiki describes how to start the local-server instance and how to interact with that instance. 
 
