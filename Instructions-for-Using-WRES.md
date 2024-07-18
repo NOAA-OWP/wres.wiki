@@ -6,7 +6,7 @@ As discussed in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki/Home)
 
 - a command-line application, executing one evaluation per execution;
 - a long-running, local-server, listening for evaluation requests and performing them one at a time; and
-- a web-service, hosted on a machine and interacted with remotely through web-service request. The Central OWP WRES (COWRES) is an example of a WRES web-service.
+- a web-service, hosted on a machine and interacted with remotely through web-service request. The [Central OWP WRES (COWRES)](https://github.com/NOAA-OWP/wres/wiki#what-is-the-cowres) is an example of a WRES web-service.
 
 _NOTE: Any WRES web-service has a URL, which is noted as its `web-service URL` in the instructions, below._
 
