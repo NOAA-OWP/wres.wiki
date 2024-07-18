@@ -155,7 +155,7 @@ This step is particularly important for those using a WRES web-service to run th
 - A WRES web-service "forgets" about an evaluation's results and logging after 14 days. 
 - A WRES web-service removes posted evaluation input when the disk is near full. The web-service administrator may also do so at a time of their choosing.
 
-# Requesting user Support
+# Requesting User Support
 
 To request assistance in using the WRES, request a new feature related to an evaluation, or to report a bug, post a ticket through the GitHub project, https://github.com/NOAA-OWP/wres/issues/new. 
 
