@@ -6,13 +6,17 @@ The Water Resources Evaluation Service (WRES) is a comprehensive service for eva
 
 The WRES has three modes of operation:
 
-- **"Cluster mode" using a web-service instance.** This is the preferred mechanism for deploying the WRES "at scale" as a centrally-managed, multi-user or "cluster" instance on server hardware and is described in the wiki, [[WRES Web Service]] (wiki is yet to be written), which includes instructions for setting up a web service instance. An example instance is the Central OWP WRES (COWRES), which is hosted at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines.
+- **"Cluster mode" using a web-service instance.** This is the preferred mechanism for deploying the WRES "at scale" as a centrally-managed, multi-user or "cluster" instance on server hardware and is described in the wiki, [[WRES Web Service]] (wiki is yet to be written), which includes instructions for setting up a web service instance. An example instance is the COWRES described in the next section.
 
 - **"Standalone mode" using a short-running instance.** This requires no particular installation or deployment and is the preferred mechanism for a "laptop user", i.e., for performing modestly-sized evaluations on consumer hardware. This mechanism is described below and requires either downloading an official release (preferred) or cloning the source code and building the software locally.
 
 - **"Standalone mode" using a long-running, local-server instance.** This has a similar scope of application to a short-running standalone (see above). However, it benefits from reduced latency/spin-up time because the software is running continuously in the background. This mechanism is described in the wiki [[WRES Local Server]]. It, too, requires either downloading a release artifact (preferred) or cloning the source code and building the software locally.
 
 In each mode, evaluations may be executed in main memory (RAM), which generally improves performance, but is only viable for evaluations whose datasets will fit in main memory, or against a database, which is generally required for larger evaluations across many geographic features. See [[Instructions for Using WRES]] for more information.
+
+## What is the COWRES?
+
+In various places throughout these wikis, the "COWRES" is referenced. The COWRES is the Central OWP WRES, a WRES web-service hosted centrally at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines. **If the COWRES is available to a user, it is highly recommended that the user use the COWRES as opposed to the other modes of operations.** It is centrally supported, capable of handling very large evaluations since it is backed by a Postgres database server, and has access to both USGS NWIS and Water Resources Data Service (WRDS) web services. Formal support for the COWRES is provided through the WRES User Support project in NOAA's VLab webservice. 
 
 ## What are the general instructions for using the WRES to perform an evaluation?
 
