@@ -315,7 +315,7 @@ features:
 
 ## 4.4. What if I don’t know the relationship between different geographic features?
 
-If you are using datasets with different feature authorities and are either unaware of how features relate to each other across the different feature authorities or prefer not to declare them manually, then you can use the Water Resources Data Service (WRDS) feature service to establish feature correlations. The WRDS is available to those with access to Office of Water Prediction web services.
+If you are using datasets with different feature authorities and are either unaware of how features relate to each other across the different feature authorities or prefer not to declare them manually, then you can use the Water Resources Data Service (WRDS) feature service to establish feature correlations. The WRDS is available to those with access to web services hosted at the National Water Center (NWC) in Alabama. The WRDS hostname is omitted below; if you need the hostname, refer to the COWRES user support wiki or contact the WRES team.
 
 A feature service may be declared as follows:
 
@@ -351,7 +351,7 @@ In this case, the feature authority of the `observed` data is a USGS Site Code (
 
 ## 4.5. How do I declare a region to evaluate without listing all of the features within it?
 
-You may use the WRDS Feature Service to acquire a list of features for a named geographic region, such as a River Forecast Center (RFC). The WRDS is available to those with access to Office of Water Prediction web services.
+You may use the WRDS Feature Service to acquire a list of features for a named geographic region, such as a River Forecast Center (RFC). The WRDS is available to those with access to web services hosted at the National Water Center (NWC) in Alabama. The WRDS hostname is omitted below; if you need the hostname, refer to the COWRES user support wiki or contact the WRES team.
 
 For example, consider the following declaration, which requests all named features within the Arkansas-Red Basin RFC:
 
@@ -651,7 +651,7 @@ Yes. An evaluation may declare thresholds from one or both of these external sou
 
 ## 8.4. How do I declare thresholds from the Water Resources Data Service (WRDS)?
 
-For those users with access to the WRDS threshold service, the WRES will request thresholds from the WRDS when declared. Consider the following declaration:
+For those users with access to the WRDS threshold service, the WRES will request thresholds from the WRDS when declared. The WRDS is available to those with access to web services hosted at the National Water Center (NWC) in Alabama. The WRDS hostname is omitted below; if you need the hostname, refer to the COWRES user support wiki or contact the WRES team. Consider the following declaration:
 
 ``` yaml
 observed:
