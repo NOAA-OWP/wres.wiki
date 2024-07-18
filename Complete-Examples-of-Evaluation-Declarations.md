@@ -2,13 +2,15 @@ WRES performs an evaluation following instructions provided to it by a user thro
 
 ## Executing the Examples Through the Central OWP WRES Web Interface
 
-The COWRES is a WRES web service hosted at the National Water Center (NWC). For those with access to that service, any example below can be executed with paths for ```sources``` modified following guidance available in the WRES User Support VLab wiki.
+The COWRES is a WRES web service hosted at the National Water Center (NWC). For those with access to that service, any example below can be executed with paths for ```sources``` modified following guidance available in the user support wiki for the COWRES. Contact the WRES team if you need more information.
 
 ## Executing the Examples Locally
 
 Instructions for executing the examples locally, from either an installed release package or locally built software, are provided in the table, below, and in the YAML example declarations following the links. Data will need to be downloaded and the paths for ```sources``` modified to point to the downloaded location. See the table, below, for more information.
 
-_NOTE: The data supporting examples 1, 2, and 3, are currently unavailable to the public while we investigate how best to share that data._
+**NOTES:**
+- The data supporting examples 1, 2, and 3, are currently unavailable to the public while we investigate how best to share that data._
+- Example 5 can only be executed on machines on the NWC network._ 
 
 # Examples
 
