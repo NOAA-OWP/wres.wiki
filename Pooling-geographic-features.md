@@ -72,7 +72,7 @@ feature_service:
   value: AL
 ```
 
-Here (and elsewhere), the [WRDS] URL is a placeholder for the URL of a WRDS feature service, which is currently only available for NWS users. If you are unsure whether you can (or how to) access this service, please contact the WRES team. 
+Here (and elsewhere in this wiki), the `[WRDS]` host is a placeholder for the host of a WRDS feature service, which is currently only available for NWS users. If you are unsure whether you can (or how to) access this service, please contact the WRES team. 
 
 In this example, each feature is evaluated separately, i.e., separate statistics are generated for every feature that is located within AL. In order to pool all of the features in AL into a single feature group with a name of `AL`, the `pool` parameter can be used:
 
