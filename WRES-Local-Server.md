@@ -211,7 +211,7 @@ Example:
 ## Helpful info
 
 -   If you need to find the JobID of an evaluation you can use this following command:
-        find {worker_or_Tasker_dir} -type f -mtime -{bottom_range_days_ago} -mtime +{top_range_days_ago} -print0 | xargs -0 grep -A 2 {search_term}
+        `find {worker_or_Tasker_dir} -type f -mtime -{bottom_range_days_ago} -mtime +{top_range_days_ago} -print0 | xargs -0 grep -A 2 {search_term}`
 
 An example for an Evaluation that happened 2 days ago:
 
