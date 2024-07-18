@@ -1,51 +1,19 @@
 # Units of Measurement (WRES Release 5.14 and Later Versions)
 
-A change in WRES Release 5.14 to the way WRES handles units of
-measurement means that WRES can recognize and convert more units of
-measurements than in previous versions. The change also paves the way
-for more sophisticated unit conversions in the future. As of WRES
-Release 5.14, if the dimensions are the same (e.g. `[M]/[T]`) but the
-units differ (e.g. `kg/ms` to `[lb_av]/d`), WRES Release 5.14 can
-perform the conversion provided it can recognize the units. In the case
-where the syntax of the unit in the dataset is not successfully parsed
-by WRES, the declaration can tell WRES, "the unit
-`kilograms per millisecond` in the datasets should be treated as
-`kg/ms`". In other words, WRES cannot successfully parse
-`kilograms per millisecond` but it can parse and recognize `kg/ms`
-because WRES now uses a formal units of measurement library supporting
-the Unified Code for Units of Measure[<sup>1</sup>] (UCUM) and the unit `kg/ms` is
-a valid UCUM[<sup>2</sup>] unit string. Likewise, `[lb_av]/d` is also a valid
-UCUM[<sup>3</sup>] unit string. The WRES uses an internal default map of commonly
-seen hydrological vernacular unit strings to their formal UCUM unit
-strings but the caller can declare a different map to be applied for an
-evaluation to support arbitrary unit strings.
+A change in WRES Release 5.14 to the way WRES handles units of measurement means that WRES can recognize and convert more units of measurements than in previous versions. The change also paves the way for more sophisticated unit conversions in the future. As of WRES Release 5.14, if the dimensions are the same (e.g. `[M]/[T]`) but the units differ (e.g. `kg/ms` to `[lb_av]/d`), WRES Release 5.14 can perform the conversion provided it can recognize the units. In the case where the syntax of the unit in the dataset is not successfully parsed by WRES, the declaration can tell WRES, "the unit
+`kilograms per millisecond` in the datasets should be treated as `kg/ms`". In other words, WRES cannot successfully parse `kilograms per millisecond` but it can parse and recognize `kg/ms` because WRES now uses a formal units of measurement library supporting the Unified Code for Units of Measure[<sup>1</sup>] (UCUM) and the unit `kg/ms` is a valid UCUM[<sup>2</sup>] unit string. Likewise, `[lb_av]/d` is also a valid UCUM[<sup>3</sup>] unit string. The WRES uses an internal default map of commonly seen hydrological vernacular unit strings to their formal UCUM unit strings but the caller can declare a different map to be applied for an evaluation to support arbitrary unit strings.
 
-This page is largely about telling WRES how to recognize a unit of
-measurement from your datasets. Your datasets may not use the same name
-that UCUM[<sup>4</sup>] uses or WRES may make the wrong guess on your behalf in
-which case you can point WRES in the right direction for your
-evaluations.
+This page is largely about telling WRES how to recognize a unit of measurement from your datasets. Your datasets may not use the same name that UCUM[<sup>4</sup>] uses or WRES may make the wrong guess on your behalf in which case you can point WRES in the right direction for your evaluations.
 
 ## What to do with Existing Declarations
 
-**Nothing.** If the declarations worked in WRES Release 5.12/5.13, they
-should still work in WRES Release 5.14. If your declarations do not
-work, this is an error on the part of the WRES team. Please let us know
-and continue reading this page for workarounds. For example, WRES will
-automatically map the vernacular `CFS` string to the formal UCUM string
-`[ft_i]3/s` and log the same (see the section, [What is this message...](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement#what-is-this-message-info-units-treating-measurement-unit-name), below).
+**Nothing.** If the declarations worked in WRES Release 5.12/5.13, they should still work in WRES Release 5.14. If your declarations do not work, this is an error on the part of the WRES team. Please let us know and continue reading this page for workarounds. For example, WRES will automatically map the vernacular `CFS` string to the formal UCUM string `[ft_i]3/s` and log the same (see the section, [What is this message...](https://github.com/NOAA-OWP/wres/wiki/Units-of-Measurement#what-is-this-message-info-units-treating-measurement-unit-name), below).
 
 ## What to do when Units are not Recognized by WRES
 
-When a unit is not recognized an `UnrecognizedUnitException` should be
-thrown. The message should explain that a `unitAlias` declaration is
-required for WRES to recognize the unit.
+When a unit is not recognized an `UnrecognizedUnitException` should be thrown. The message should explain that a `unitAlias` declaration is required for WRES to recognize the unit.
 
-Suppose the original dataset for the `observed` and `predicted` have the unit name
-`kilograms per millisecond` and the declared desired unit for pairs is
-`[lb_av]/d` (avoirdupois pounds per day[<sup>5</sup>]), WRES can perform this
-conversion once it knows what `kilograms per millisecond` means in terms
-of UCUM[<sup>6</sup>]. Here is the declaration to help WRES along:
+Suppose the original dataset for the `observed` and `predicted` have the unit name `kilograms per millisecond` and the declared desired unit for pairs is `[lb_av]/d` (avoirdupois pounds per day[<sup>5</sup>]), WRES can perform this conversion once it knows what `kilograms per millisecond` means in terms of UCUM[<sup>6</sup>]. Here is the declaration to help WRES along:
 
 ```yml
 unit_aliases:
@@ -53,14 +21,9 @@ unit_aliases:
     unit: 'kg/ms'
 ```
 
-What the declaration says is, "Whenever you find the unit of measurement
-string `kilograms per millisecond`, consider it to be an alias for the
-UCUM[<sup>7</sup>] unit of measurement string `kg/ms`."
+What the declaration says is, "Whenever you find the unit of measurement string `kilograms per millisecond`, consider it to be an alias for the UCUM[<sup>7</sup>] unit of measurement string `kg/ms`."
 
-A demo for validation and conversion of UCUM units is available at
-https://ucum.nlm.nih.gov/ucum-lhc/demo.html (though it does not
-highlight deprecated UCUM[<sup>8</sup>] units). This site makes it easier to find
-the unit name you are looking for from plain words.
+A demo for validation and conversion of UCUM units is available at https://ucum.nlm.nih.gov/ucum-lhc/demo.html (though it does not highlight deprecated UCUM[<sup>8</sup>] units). This site makes it easier to find the unit name you are looking for from plain words.
 
 ## What is this message `INFO Units Treating measurement unit name...`?
 
@@ -70,77 +33,26 @@ You may see messages like the following in logs:
 or  
 `2021-10-20T14:30:28.829+0000 INFO Units Treating measurement unit name 'kg m-2' as UCUM unit 'kg/m2' along dimension '[M]/[L]²'`
 
-To clarify what unit is used by WRES during an evaluation, this message
-indicates the underlying formal unit as well as the dimension used. In
-the first example message, the string `CMS` is being used by WRES as the
-unit that UCUM[<sup>9</sup>] names `m3/s` and the dimension is volume (length
-cubed) over time. In the second example message, the string `kg m-2` is
-being used by WRES as the unit that the UCUM[<sup>10</sup>] names `kg/m2` and the
-dimension is mass over area (length squared). Sometimes the unit name
-and the UCUM[<sup>11</sup>] unit will be identical in this message. This can be
-important information because of the default unit aliases inside WRES
-and also because of the caller-supplied unit aliases and the
-interactions between them. When setting unit aliases (see above and
-below) this message can help discover if the intended unit is used by
-WRES. Even when not setting unit aliases it can also be helpful to see
-that the intended unit is used by WRES. The UCUM[<sup>12</sup>] unit printed in
-this message is informational but also can be used directly as the value
-in the `unit` tag of a `unitAlias` declaration. The dimension printed is
-informational to help the user judge whether this is the correct unit.
+To clarify what unit is used by WRES during an evaluation, this message indicates the underlying formal unit as well as the dimension used. In the first example message, the string `CMS` is being used by WRES as the unit that UCUM[<sup>9</sup>] names `m3/s` and the dimension is volume (length cubed) over time. In the second example message, the string `kg m-2` is being used by WRES as the unit that the UCUM[<sup>10</sup>] names `kg/m2` and the dimension is mass over area (length squared). Sometimes the unit name and the UCUM[<sup>11</sup>] unit will be identical in this message. This can be important information because of the default unit aliases inside WRES and also because of the caller-supplied unit aliases and the interactions between them. When setting unit aliases (see above and below) this message can help discover if the intended unit is used by WRES. Even when not setting unit aliases it can also be helpful to see that the intended unit is used by WRES. The UCUM[<sup>12</sup>] unit printed in this message is informational but also can be used directly as the value in the `unit` tag of a `unitAlias` declaration. The dimension printed is informational to help the user judge whether this is the correct unit.
 
-A WRES default map from common strings to formal UCUM[<sup>13</sup>] units has
-educated guesses based on experience with datasets at OWP. For many
-datasets at OWP the map will make the correct guess but your dataset may
-be different. This message makes it possible to verify that WRES appears
-to be using the correct interpretation.
+A WRES default map from common strings to formal UCUM[<sup>13</sup>] units has educated guesses based on experience with datasets at OWP. For many datasets at OWP the map will make the correct guess but your dataset may be different. This message makes it possible to verify that WRES appears to be using the correct interpretation.
 
 ## What is Meant by Recognize Units versus Convert Units
 
-To recognize a unit means the WRES software can create a formal unit of
-measurement representation using a formal unit of measurement library
-from a given unit string. In other words, to recognize a unit means that
-WRES software _knows_ that it is a length measurement or a time
-measurement or a volume measurement and its relative magnitude to other
-units along that same dimension.
+To recognize a unit means the WRES software can create a formal unit of measurement representation using a formal unit of measurement library from a given unit string. In other words, to recognize a unit means that WRES software _knows_ that it is a length measurement or a time measurement or a volume measurement and its relative magnitude to other units along that same dimension.
 
-To convert a unit means the WRES software converts from one unit to
-another. This requires WRES to recognize both units and also that it can
-perform a sensible conversion between those two already-recognized
-units.
+To convert a unit means the WRES software converts from one unit to another. This requires WRES to recognize both units and also that it can perform a sensible conversion between those two already-recognized units.
 
-Most of this page has to do with getting WRES to recognize units. Unit
-conversions are the purpose of unit recognition, so in that sense unit
-conversions are related and mentioned here. But for the most part the
-trouble is in making sure that the unit name used in a dataset is
-understood by WRES accurately. Once the units are recognized,
-conversions become possible, and conversions along the same dimension
-are going to work easily at that point.
+Most of this page has to do with getting WRES to recognize units. Unit conversions are the purpose of unit recognition, so in that sense unit conversions are related and mentioned here. But for the most part the trouble is in making sure that the unit name used in a dataset is understood by WRES accurately. Once the units are recognized, conversions become possible, and conversions along the same dimension are going to work easily at that point.
 
 ## When are No Unit Conversions Required by WRES?
 
-When all datasets in a declaration (`observe`, `predicted`, and optional `baseline`)
-have a unit of measurement, e.g. "ASDF", and the declaration declares
-the same unit of measurement, e.g. "ASDF", then WRES software treats it
-as identity and no unit conversion will be attempted. Because no unit
-conversion is attempted, no attempt is made by WRES to understand or
-recognize the unit, e.g. "ASDF", because there is no need. In this
-special case, arbitrary unit names are OK, so long as they match exactly
-(case-sensitive) between all the datasets and the declared desired unit
-of measurement. In this special case, you will see a `WARN` message such
-as, "Unknown unit '-' may cause unit conversion issues", but then no
-subsequent exceptions related to units or unit conversions.
+When all datasets in a declaration (`observe`, `predicted`, and optional `baseline`) have a unit of measurement, e.g. "ASDF", and the declaration declares the same unit of measurement, e.g. "ASDF", then WRES software treats it as identity and no unit conversion will be attempted. Because no unit conversion is attempted, no attempt is made by WRES to understand or recognize the unit, e.g. "ASDF", because there is no need. In this special case, arbitrary unit names are OK, so long as they match exactly (case-sensitive) between all the datasets and the declared desired unit of measurement. In this special case, you will see a `WARN` message such as, "Unknown unit '-' may cause unit conversion issues", but then no subsequent exceptions related to units or unit conversions.
 
 ## Table of Example Units Supported by WRES (Not Exhaustive)
 
-The WRES uses UCUM[<sup>14</sup>] unit strings that are case-sensitive (c/s). This
-table of examples is intended as an introduction to UCUM[<sup>15</sup>] for Office
-of Water Prediction personnel. In most cases this example table builds from
-simpler to more complex, with a footnote having a link to the
-newly-introduced complication. For example, the first unit shown links
-to the definition of a unit and the second unit builds on this by using
-a prefix for that unit and links to the UCUM[<sup>16</sup>] section regarding
-prefixes. UCUM[<sup>17</sup>] is normative, not this list. If there is an error
-here, correct it.
+The WRES uses UCUM[<sup>14</sup>] unit strings that are case-sensitive (c/s). This table of examples is intended as an introduction to UCUM[<sup>15</sup>] for Office of Water Prediction personnel. In most cases this example table builds from simpler to more complex, with a footnote having a link to the newly-introduced complication. For example, the first unit shown links to the definition of a unit and the second unit builds on this by using a prefix for that unit and links to the UCUM[<sup>16</sup>] section regarding prefixes. UCUM[<sup>17</sup>] is normative, not this list. If 
+there is an error here, correct it.
 
 | UCUM[<sup>18</sup>] Unit | Description |
 |---:|:---|
@@ -166,21 +78,12 @@ here, correct it.
 | `Cel` | Degrees Celsius |
 | `[degF]` | Degrees Fahrenheit |
 
-Easily find more units at https://ucum.nlm.nih.gov/ucum-lhc/demo.html
-(but then double-check in the UCUM[<sup>32</sup>] documentation that they are not
-deprecated)
+Easily find more units at https://ucum.nlm.nih.gov/ucum-lhc/demo.html (but then double-check in the UCUM[<sup>32</sup>] documentation that they are not deprecated)
 
 ## Why Does `C` Still Work? How can I make `C` mean Coulomb instead?
 
-For backward compatibility, WRES Release 5.14 has a default map[<sup>33</sup>] of
-unit aliases to corresponding UCUM[<sup>34</sup>] strings. The units that were
-available in WRES Release 5.13 and earlier should be present in 5.14 by
-the same name. For example, `C` maps to `Cel` and `F` maps to `[degF]`.
-What if you want `C` to mean `C` (Coulomb) or `F` to mean `F` (Farad)
-instead of the default WRES map to degrees Celsius and degrees
-Fahrenheit? The declared alias takes precedence over the default map,
-therefore if you want `C` to mean Coulomb instead of degrees Celsius, do
-this (yes, it is counter-intuitive):
+For backward compatibility, WRES Release 5.14 has a default map[<sup>33</sup>] of unit aliases to corresponding UCUM[<sup>34</sup>] strings. The units that were available in WRES Release 5.13 and earlier should be present in 5.14 by the same name. For example, `C` maps to `Cel` and `F` maps to `[degF]`. What if you want `C` to mean `C` (Coulomb) or `F` to mean `F` (Farad) instead of the default WRES map to degrees Celsius and degrees Fahrenheit? The 
+declared alias takes precedence over the default map, therefore if you want `C` to mean Coulomb instead of degrees Celsius, do this (yes, it is counter-intuitive):
 
 ```yml
 unit_aliases:
@@ -190,39 +93,17 @@ unit_aliases:
 
 ## Limitations or Discrepancies Between UCUM, WRES, and the NIH Demo
 
-The library that WRES uses as of 2021-10-26 does not appear to interpret
-UCUM powers of numeric literals. For example, `10^6` or `10*6` would
-typically mean one million or `1000000` in UCUM terms[<sup>35</sup>]. The
-workaround is to use the full number such as `1000000` until the library
-(and WRES in turn) supports it. The metric prefix `M` would also work
-with the library and the NIH demo at
-https://ucum.nlm.nih.gov/ucum-lhc/demo.html but is prohibited for
-non-metric units when strictly interpreting UCUM[<sup>36</sup>]. For example,
-`k[ft_i]3/s` (like `KCFS`) might work, but strictly speaking should be
-`1000.[ft_i]3/s` because `[ft_i]` is not metric[<sup>37</sup>].
+The library that WRES uses as of 2021-10-26 does not appear to interpret UCUM powers of numeric literals. For example, `10^6` or `10*6` would typically mean one million or `1000000` in UCUM terms[<sup>35</sup>]. The workaround is to use the full number such as `1000000` until the library (and WRES in turn) supports it. The metric prefix `M` would also work with the library and the NIH demo at https://ucum.nlm.nih.gov/ucum-lhc/demo.html but is prohibited for non-metric units when strictly interpreting UCUM[<sup>36</sup>]. For example, `k[ft_i]3/s` (like `KCFS`) might work, but strictly speaking should be `1000.[ft_i]3/s` because `[ft_i]` is not metric[<sup>37</sup>].
 
 ## Can I Chain Aliases or Alias Aliases?
 
-No. Aliases are flat across the whole evaluation. Conceptually there is
-only a one-level deep map from arbitrary unit names to formal UCUM[<sup>38</sup>]
-units per evaluation. This map is prepared with a set of default entries
-(educated guesses), but specifying a unit alias with the same unit name
-as present in the default map in the declaration overrides the key-value
-pair in the map. The same map from arbitrary unit names to formal
-UCUM[<sup>39</sup>] units applies in the same way to the units found in datasets
-on the left, right, baseline as well as to desired units and threshold
-units.
+No. Aliases are flat across the whole evaluation. Conceptually there is only a one-level deep map from arbitrary unit names to formal UCUM[<sup>38</sup>] units per evaluation. This map is prepared with a set of default entries (educated guesses), but specifying a unit alias with the same unit name as present in the default map in the declaration overrides the key-value pair in the map. The same map from arbitrary unit names to formal UCUM[<sup>39</sup>] units applies in the same way to the units found in datasets on the left, right, baseline as well as to desired units and threshold units.
 
 ## Can I Declare Multiple Unit Aliases?
 
-Yes. You can declare zero, one, or many unit aliases, but you may not
-declare the same alias name twice. You may declare multiple aliases to
-mean the same target UCUM[<sup>40</sup>] unit, however.
+Yes. You can declare zero, one, or many unit aliases, but you may not declare the same alias name twice. You may declare multiple aliases to mean the same target UCUM[<sup>40</sup>] unit, however.
 
-Example valid declaration, supposing that some data in the evaluation
-uses the string "metres" to denote meters while other data in the
-evaluation uses the string "meters" to denote meters, and other data in
-the evaluation uses the string "feet" to denote feet:
+Example valid declaration, supposing that some data in the evaluation uses the string "metres" to denote meters while other data in the evaluation uses the string "meters" to denote meters, and other data in the evaluation uses the string "feet" to denote feet:
 
 ```yml
 # Example valid unit alias declaration set
@@ -235,8 +116,7 @@ unit_aliases:
     unit: '[ft_i]'
 ```
 
-Example invalid declaration supposing some data in the evaluation uses
-the string "cubic meters" to denote cubic meters:
+Example invalid declaration supposing some data in the evaluation uses the string "cubic meters" to denote cubic meters:
 
 ```yml
 # Example INVALID unit alias declaration set
@@ -247,12 +127,7 @@ unit_aliases:
     unit: '35315.ft3/1000'
 ```
 
-The reason the above is invalid is it defines the same alias twice. The
-unit alias applies across all the datasets and it can only have one
-interpretation, not more than one. The only sense in which is is
-acceptable to have two aliases is when overriding an internal-to-WRES
-default convenience alias name using a declared unit alias. Still, this
-results in only one `unitAlias` declaration per alias.
+The reason the above is invalid is it defines the same alias twice. The unit alias applies across all the datasets and it can only have one interpretation, not more than one. The only sense in which is is acceptable to have two aliases is when overriding an internal-to-WRES default convenience alias name using a declared unit alias. Still, this results in only one `unitAlias` declaration per alias.
 
 ***
 
