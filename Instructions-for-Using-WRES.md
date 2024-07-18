@@ -6,15 +6,11 @@ As discussed in the [top-level wiki](https://github.com/NOAA-OWP/wres/wiki/Home)
 
 - a command-line application, executing one evaluation per execution;
 - a long-running, local-server, listening for evaluation requests and performing them one at a time; and
-- a web-service, hosted on a machine and interacted with remotely through web-service request. 
+- a web-service, hosted on a machine and interacted with remotely through web-service request. The Central OWP WRES (COWRES) is an example of a WRES web-service.
 
 _NOTE: Any WRES web-service has a URL, which is noted as its `web-service URL` in the instructions, below._
 
 As appropriate, the different options, above, are referenced below, particularly when the specific instructions differ depending on the option used.
-
-## What is the COWRES?
-
-In various places throughout these instructions, or wikis linked to herein, the "COWRES" is referenced. The COWRES is the Central OWP WRES, a WRES web-service hosted centrally at the National Water Center (NWC) in Tuscaloosa, Alabama, and available for use from National Weather Service (NWS) River Forecast Center (RFC) and Office of Water Prediction (OWP) machines. **If the COWRES is available to a user, it is highly recommended that the user use the COWRES as opposed to the other modes of operations.** It is centrally supported, capable of handling very large evaluations since it is backed by a Postgres database server, and has access to both USGS NWIS and WRDS services. Formal support for the COWRES is provided through the WRES User Support project in NOAA's VLab. 
 
 # 1. Scope the Evaluation to be Performed
 
@@ -46,10 +42,7 @@ One important aspect of that evaluation plan is identifying the sources of data 
 The following web services may be accessible options for obtaining input data:
 
 - **USGS Observations**:  The WRES can pull observations directly from the USGS National Water Information System (NWIS) where such observations are available.  Instructions for configuration are provided via Example 5 within [[Complete Examples of Evaluation Declarations]]. Not only is WRES not responsible for the accuracy of data, but also not responsible for availability of data services nor data availability within those services. One may subscribe to NWIS service announcements at https://listserv.usgs.gov/mailman/listinfo/nwisweb-notification
-- **Recent National Water Model (NWM) data via WRDS Services**: If you have access to WRDS services (see note, below), the WRES can read recent (generally, 90 days) NWM data directly from services developed by the OWP Water Resources Data Services (WRDS) team. 
-- **RFC AHPS forecasts and observations via WRDS services**: If you have access to WRDS services (see note, below), a decades long archive of AHPS forecast data and observations is available to support a WRES evaluation.
-
-_NOTE: WRDS services are only accessible from within the NWC network. If the WRES is running in that network OR you are using the COWRES, then you should have access to those services to support your evaluations. Declaration instructions can be found at the VLab project WRES User Support wiki._
+- **Water Resources Data Services (WRDS)**: WRDS web services, which can be used as a source observations, River Forecast Center (RFC) AHPS forecasts, and National Water Model (NWM) forecasts and simulations, are only accessible from within the National Water Center (NWC) network. See the user support wiki for the COWRES for more information.
 
 Files provided to the WRES must be in one of the following formats:
    
