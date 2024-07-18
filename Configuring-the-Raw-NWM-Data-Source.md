@@ -18,13 +18,9 @@ Short-range, medium-range deterministic, medium-range ensemble, long-range, and 
 
 Below are examples of declaring the use of raw NWM data in a netCDF format.
 
-## Examples
+All of the examples below are written assuming NWM data is to be obtained from an on-line source. To read from a local disk, change "https://" to "file://" and modify the path that follows accordingly. Furthermore, NWM 3.0 data is being read, in most cases, with the directory structure assumed below that point. Lastly, only the CONUS data is evaluated in the examples that follow. However, `interface` options are also available for **Puerto Rico**, **Hawaii**, and **Alaska**. Please review the schema at the link provided above for a complete listing. 
 
-All of the examples before are written assuming NWM data is to be obtained from an on-line source. To read from a local disk, change "https://" to "file://" and modify the path that follows accordingly. In the examples below NWM 3.0 data is being read with the directory structure assumed below that point.
-
-In the examples below, only the CONUS data is evaluated. However, `interface` options are also available for **Puerto Rico**, **Hawaii**, and **Alaska**. Please review the schema at the link provided above for a complete listing. 
-
-#### Example declaration for NWM short-range forecasts
+## Example declaration for NWM short-range forecasts
 
 ```yml
     predicted:
@@ -35,7 +31,7 @@ In the examples below, only the CONUS data is evaluated. However, `interface` op
       variable: streamflow
 ```
 
-#### Example declaration for NWM single-valued, medium-range forecasts
+## Example declaration for NWM single-valued, medium-range forecasts
 
 ```yml
 predicted:
@@ -48,7 +44,7 @@ predicted:
 
 _NOTE: To use the NWM Medium Range Deterministic v2.1 and later *hourly* data, use interface `nwm medium range deterministic channel rt conus hourly`. Use of `nwm medium range deterministic channel rt conus`, designed for NWM v1.2 and earlier data, will result in every third hour being evaluated (NWM forecasts were for every three hours with NWM v1.2 and earlier)._
 
-#### Example declaration for NWM ensemble, medium-range forecasts using the legacy NWM Medium Range Ensemble
+## Example declaration for NWM ensemble, medium-range forecasts using the legacy NWM Medium Range Ensemble
 
 ```yml
 predicted:
@@ -61,7 +57,7 @@ predicted:
 
 _NOTE: To use the NWM Medium Range Deterministic v2.1 and later hourly data, use interface `nwm medium range ensemble channel rt conus hourly`. Use of `nwm medium range ensemble channel rt conus`, designed for NWM v1.2 and earlier data, will result in every third hour being evaluated (NWM forecasts were for every three hours with NWM v2.0 and earlier)._
 
-#### Example for another variable, such as `qSfcLatRunoff`:
+## Example for another variable, such as `qSfcLatRunoff`:
 
 ```yml
 predicted:
@@ -72,7 +68,7 @@ predicted:
   variable: qSfcLatRunoff
 ```
 
-#### Example combining the NWM medium-range ensemble forecasts for NWM v2.1 and v2.2 into a single evaluation (since the model was unchanged between those versions):
+## Example combining the NWM medium-range ensemble forecasts for NWM v2.1 and v2.2 into a single evaluation (since the model was unchanged between those versions):
 
 ```yml
 predicted:
