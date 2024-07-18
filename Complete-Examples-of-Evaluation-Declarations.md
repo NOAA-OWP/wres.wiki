@@ -9,8 +9,8 @@ The COWRES is a WRES web service hosted at the National Water Center (NWC). For 
 Instructions for executing the examples locally, from either an installed release package or locally built software, are provided in the table, below, and in the YAML example declarations following the links. Data will need to be downloaded and the paths for ```sources``` modified to point to the downloaded location. See the table, below, for more information.
 
 **NOTES:**
-- The data supporting examples 1, 2, and 3, are currently unavailable to the public while we investigate how best to share that data._
-- Example 5 can only be executed on machines on the NWC network._ 
+- The data supporting examples 1, 2, and 3, are currently unavailable to the public while we investigate how best to share that data.
+- Example 5 can only be executed on machines on the NWC network.
 
 # Examples
 
