@@ -2,7 +2,7 @@
 
 The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of model predictions, such as hydrometeorological forecasts. The WRES encapsulates a data-to-statistics evaluation pipeline, including reading data from files or web services, rescaling data, changing measurement units, filtering data, pairing predictions and observations, allocating pairs to pools based on pooling criteria (e.g., common forecast lead times), computing statistics and writing statistics formats.
 
-## What are the modes of operation provided by the WRES?
+## What are the options for deploying and operating WRES?
 
 The WRES has three modes of operation:
 
