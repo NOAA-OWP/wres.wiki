@@ -2,7 +2,7 @@
 
 [[Home]]
 - [[Instructions for Using WRES]]
-  - [[Configuring the Raw NWM Data Source]]
+  - [[Declaring the Raw NWM Data Source]]
   - [[Format Requirements for CSV Files]]
   - [[Format Requirements for NetCDF Files]]
   - [[Introductory Resources on Forecast Verification]]
