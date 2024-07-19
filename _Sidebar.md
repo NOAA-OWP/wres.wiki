@@ -1,8 +1,23 @@
 **The WRES Wiki**
 
 [[Home]]
+
+- Installing the WRES
+  - Command line application, described in [[Home]]
+  - [[WRES Local Server]]
+  - [[WRES Web Service]] (under construction)
+
+
+- WRES Capabilities
+  - [[Evaluation summary statistics]]
+  - [[List of metrics available]]
+  - [[Pooling geographic features]]
+  - [[Sampling uncertainty assessment]]
+  - [[Time Scale and Rescaling Time Series]]
+  - [[Units of measurement]]
+  - [[Using covariates as filters]]
+
 - [[Instructions for Using WRES]]
-  - [[Declaring the Raw NWM Data Source]]
   - [[Format Requirements for CSV Files]]
   - [[Format Requirements for NetCDF Files]]
   - [[Introductory Resources on Forecast Verification]]
@@ -11,6 +26,7 @@
   - [[Output Format Description for CSV2]]
   - [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job]]
   - [[WRES Scripts Usage Guide]]
+
 - [[Declaration Language]]
   - [[Complete Examples of Evaluation Declarations]]
     - [[Evaluation Declaration Example 1]]
@@ -18,13 +34,6 @@
     - [[Evaluation Declaration Example 3]]
     - [[Evaluation Declaration Example 4]]
     - [[Evaluation Declaration Example 5]]
-  - [[Evaluation summary statistics]]
-  - [[List of metrics available]]
-  - [[Pooling geographic features]]
-  - [[Sampling uncertainty assessment]]
-  - [[Time Scale and Rescaling Time Series]]
-  - [[Units of measurement]]
-  - [[Using covariates as filters]]
-- [[WRES Local Server]]
-- [[WRES Web Service]] (under construction)
+  - [[Declaring the Raw NWM Data Source]]
+
 
