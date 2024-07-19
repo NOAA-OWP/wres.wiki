@@ -24,4 +24,4 @@
   - [[Units of measurement]]
   - [[Using covariates as filters]]
 - [[WRES Local Server]]
-- [[WRES Web Server]]
+- [[WRES Web Service]] (under construction)
