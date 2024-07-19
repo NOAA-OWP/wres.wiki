@@ -16,6 +16,7 @@
     - [[WRES Project Declaration Example 3]]
     - [[WRES Project Declaration Example 4]]
     - [[WRES Project Declaration Example 5]]
+  - [[Evaluation summary statistics]]
   - [[List of metrics available]]
   - [[Pooling geographic features]]
   - [[Sampling uncertainty assessment]]
