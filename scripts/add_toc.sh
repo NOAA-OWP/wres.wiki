@@ -1,10 +1,6 @@
+#!/bin/bash
 
-
-# Grep lines that start with #.
-#grep '^#' ../Declaration-Language.md
-
-# Grep line numbers for the above
-#grep -n '^#' ../Declaration-Language.md | cut -f1 -d:
+# Takes a single argument: the markdown file to which to add a table of contents.  
 
 filename=$1
 tmpfile=/tmp/temporary_file.txt
@@ -25,7 +21,7 @@ then
     then
         echo "There are at least two headings, proving that the table of contents is meaningful. Now running:"
 
-        # Get the line number for the end of ToC marker. 
+        # Get the line number for the end of ToC marker and the last line of the file.
         number=$( grep -n "$END_OF_TOC_MARKER" $filename | cut -f1 -d: )
         if [ $? -ne 0 ] 
         then
@@ -33,6 +29,9 @@ then
             echo "I'm not sure how to process this. Aborting."
             exit 1
         fi
+
+        # Increment the line number by two to jump over the end marker and blank line
+        # added in echo statements, below.
         number=$((number+2))
         lastline=$(wc -l < $filename)
 
