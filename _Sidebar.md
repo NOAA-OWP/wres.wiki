@@ -26,7 +26,7 @@
     - [[Evaluation Declaration Example 5]]
   - [[Declaring the Raw NWM Data Source]]
 
-- WRES Capabilities
+- [[Miscellaneous Capabilities]]
   - [[Evaluation summary statistics]]
   - [[List of metrics available]]
   - [[Pooling geographic features]]
