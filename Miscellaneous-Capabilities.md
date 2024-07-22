@@ -6,6 +6,8 @@ As a comprehensive, pairs-based, time series evaluation service, the WRES suppor
 - computing statistics for those pools, with metrics available listed in [[List of metrics available]]; and
 - writing the results to output files of various formats, as described in [[Instructions for Using WRES#5. Examine the WRES Output Verification Statistics]].
 
+But there are other capabilities of the WRES to support evaluations that go beyond just those basics.
+
 # What are the other capabilities of the WRES?
 
 The following wikis describe those other capabilities in detail:
