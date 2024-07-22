@@ -7,16 +7,6 @@
   - [[WRES Local Server]]
   - [[WRES Web Service]] (under construction)
 
-
-- WRES Capabilities
-  - [[Evaluation summary statistics]]
-  - [[List of metrics available]]
-  - [[Pooling geographic features]]
-  - [[Sampling uncertainty assessment]]
-  - [[Time Scale and Rescaling Time Series]]
-  - [[Units of measurement]]
-  - [[Using covariates as filters]]
-
 - [[Instructions for Using WRES]]
   - [[Format Requirements for CSV Files]]
   - [[Format Requirements for NetCDF Files]]
@@ -36,4 +26,11 @@
     - [[Evaluation Declaration Example 5]]
   - [[Declaring the Raw NWM Data Source]]
 
-
+- WRES Capabilities
+  - [[Evaluation summary statistics]]
+  - [[List of metrics available]]
+  - [[Pooling geographic features]]
+  - [[Sampling uncertainty assessment]]
+  - [[Time Scale and Rescaling Time Series]]
+  - [[Units of measurement]]
+  - [[Using covariates as filters]]
