@@ -86,7 +86,7 @@ The WRES uses UCUM unit strings that are case-sensitive (c/s). This table of exa
 <sup>12</sup>: https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=13 (USGS conversions on page 13 imply international foot)<br>
 <sup>13</sup>: https://ucum.org/ucum.html#para-7 (UCUM §7 algebraic unit terms)<br>
 
-Easily find more units at https://ucum.nlm.nih.gov/ucum-lhc/demo.html (but then double-check in the UCUM[<sup>32</sup>] documentation that they are not deprecated)
+Easily find more units at https://ucum.nlm.nih.gov/ucum-lhc/demo.html (but then double-check in the UCUM documentation that they are not deprecated)
 
 # Why Does `C` Still Work? How can I make `C` mean Coulomb instead?
 
