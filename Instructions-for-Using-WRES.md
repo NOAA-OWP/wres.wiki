@@ -1,3 +1,25 @@
+# Table of Contents
+
+- [Different Options for Using the WRES](#different-options-for-using-the-wres)
+- [1. Scope the Evaluation to be Performed](#1-scope-the-evaluation-to-be-performed)
+  - [Planning the Evaluation](#planning-the-evaluation)
+  - [Available Evaluation Data](#available-evaluation-data)
+  - [Identify Other Aspects of the Evaluation](#identify-other-aspects-of-the-evaluation)
+- [2. Prepare the Data](#2-prepare-the-data)
+  - [Posting data directly to a WRES web-service](#posting-data-directly-to-a-wres-web-service)
+- [3. Prepare the WRES Project Declaration](#3-prepare-the-wres-project-declaration)
+  - [Checking a declaration before use](#checking-a-declaration-before-use)
+- [4. Execute the WRES Project and Gather the Results](#4-execute-the-wres-project-and-gather-the-results)
+  - [Using a WRES command-line application](#using-a-wres-command-line-application)
+  - [Using command-line interaction with a WRES local-server](#using-command-line-interaction-with-a-wres-local-server)
+  - [Using programmatic interaction with a WRES web-service, from the command-line or using scripts](#using-programmatic-interaction-with-a-wres-web-service-from-the-command-line-or-using-scripts)
+  - [Using direct interaction with a WRES Web-service Landing Page](#using-direct-interaction-with-a-wres-web-service-landing-page)
+- [5. Examine the WRES Output Verification Statistics](#5-examine-the-wres-output-verification-statistics)
+- [6. Repeat Previous Steps as Needed](#6-repeat-previous-steps-as-needed)
+- [7. Final Clean Up](#7-final-clean-up)
+- [Requesting User Support](#requesting-user-support)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 This wiki describes how to use the WRES to perform an evaluation, from scoping and planning the evaluation through examining the results. 
 
 # Different Options for Using the WRES
