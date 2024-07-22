@@ -52,7 +52,7 @@ else
     cp $filename $tmpfile
 fi
 
-# Generate the ToC in a temporary file
+# Generate the ToC in a temporary file. The GitHub script does not include the ToC in the ToC.
 ./generate_toc_from_md.sh $filename > $tmptoc
 
 cat $tmptoc > $filename.new
