@@ -84,7 +84,7 @@ As you can see, YAML tends to be cleaner and more human readable than JSON, but 
 If you are curious, the following resources provide some more information about YAML:
 
 -   <https://en.wikipedia.org/wiki/YAML> \[comprehensive description and examples\]
--   <https://www.yamllint.com/> \[this will tell you whether you declaration is valid YAML\]
+-   <https://www.yamllint.com/> \[this will tell you whether your declaration is valid YAML\]
 
 # 3. How do I declare the datasets to evaluate?
 
