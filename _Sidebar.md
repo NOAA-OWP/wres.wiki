@@ -2,7 +2,7 @@
 
 [[Home]]
 
-- Installing the WRES
+- [Options for Deploying and Operating the WRES](https://github.com/NOAA-OWP/wres/wiki#what-are-the-options-for-deploying-and-operating-wres)
   - Command line application, described in [[Home]]
   - [[WRES Local Server]]
   - [[WRES Web Service]] (under construction)
