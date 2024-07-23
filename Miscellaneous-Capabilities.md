@@ -9,7 +9,7 @@ As a comprehensive, pairs-based, time series evaluation service, the WRES suppor
 But there are other capabilities of the WRES to support evaluations that go beyond just those basics.
 
 <a name="What are the other capabilities of the WRES?"></a>
-# What are the other capabilities of the WRES?
+# 1.1 What are the other capabilities of the WRES?
 
 The following wikis describe those other capabilities in detail:
 
