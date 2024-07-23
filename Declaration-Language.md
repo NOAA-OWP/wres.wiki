@@ -86,8 +86,8 @@ As you can see, YAML tends to be cleaner and more human readable than JSON, but 
 
 If you are curious, the following resources provide some more information about YAML:
 
--   <https://en.wikipedia.org/wiki/YAML> \[comprehensive description and examples\]
--   <https://www.yamllint.com/> \[this will tell you whether your declaration is valid YAML\]
+-   <https://en.wikipedia.org/wiki/YAML> [comprehensive description and examples]
+-   <https://www.yamllint.com/> [this will tell you whether your declaration is valid YAML]
 
 <a name="how-do-i-declare-the-datasets-to-evaluate"></a>
 # 3. How do I declare the datasets to evaluate?
@@ -115,7 +115,7 @@ For example, when computing a `mean square error skill score`, the `mean square 
 <a name="how-do-i-declare-covariate-datasets"></a>
 ## 3.2. How do I declare covariate datasets?
 
-As of v6.22, covariate datasets can be used to filter evaluation pairs. For example, precipitation forecasts may be evaluated conditionally upon observed temperatures (a covariate) being at or below freezing. Further information about covariates is available here: \[\[Using covariates as filters\]\].
+As of v6.22, covariate datasets can be used to filter evaluation pairs. For example, precipitation forecasts may be evaluated conditionally upon observed temperatures (a covariate) being at or below freezing. Further information about covariates is available here: [[Using covariates as filters]].
 
 In the simplest case, involving a single covariate dataset without additional parameters, the covariate may be declared in the same way as other datasets (note the plural form, `covariates`, because there may be one or more):
 
@@ -243,7 +243,7 @@ The following table contains the options that may be used to clarify either an `
 |------------------------|------------------------|------------------------|
 | `sources` | To clarify the list of sources to evaluate when other options are present for the dataset as a whole. | <pre>observed:<br> sources: some_observations.csv<br> variable: streamflow<br>predicted: some_predictions.csv<br></pre> |
 | `uri` | To clarify the URI associated with a dataset when other options are present for the dataset associated with that URI. | <pre>observed:<br> - uri: some_observations.csv<br> missing_value: -999.0<br>predicted: some_predictions.csv<br></pre> |
-| `variable` | To clarify the variable to evaluate when a data source contains multiple variables. Optionally, one or more variable `aliases` may be included, which will be treated as equivalent to the named variable. | <pre>observed:<br> sources: some_observations.csv<br> variable: streamflow<br>predicted: some_predictions.csv<br></pre> <pre>observed:<br> sources: some_observations.csv<br> variable:<br> name: HG<br> aliases: \[HT,HP\]<br> label: streamflow<br>predicted: some_predictions.csv<br></pre> |
+| `variable` | To clarify the variable to evaluate when a data source contains multiple variables. Optionally, one or more variable `aliases` may be included, which will be treated as equivalent to the named variable. | <pre>observed:<br> sources: some_observations.csv<br> variable: streamflow<br>predicted: some_predictions.csv<br></pre> <pre>observed:<br> sources: some_observations.csv<br> variable:<br> name: HG<br> aliases: [HT,HP]<br> label: streamflow<br>predicted: some_predictions.csv<br></pre> |
 | `feature_authority` | To clarify the feature authority used to name features. This may be required when correlating feature names across datasets. For example, to correlate a USGS Site Code of `06893000` with a National Weather Service "Hankbook 5" feature name of `KCDM7`, it is either necessary to explicitly correlate these two names in the declaration or it is necessary to use one of the names and to resolve the correlated feature with a feature service request. For this request to succeed, the feature service will need to know that `06893000` is a `usgs site code` or, equivalently, that the `KCDM7` is an `nws lid`. The supported values for the `feature_authority` are:<br>- `nws lid`,<br>- `usgs site code`,<br>- `nwm feature id`; and<br>- `custom`, which is the default. | <pre>observed:<br> sources: some_observations.csv<br> feature_authority: usgs site code<br>predicted: some_predictions.csv<br></pre> |
 | `type` | In rare cases, it may be necessary to clarify the `type` of dataset. For example, when requesting time-series datasets from web services that support multiple types of data, it may be necessary to clarify the type of data required. The supported values for the `type` are:<br>- `ensemble forecasts`,<br>- `single valued forecasts`,<br>- `observations`,<br>-`simulations`, and<br>- `analyses`. | <pre>observed: some_observations.csv<br>predicted: <br> sources: some_predictions.csv<br> type: single valued forecasts<br></pre> |
 | `label` | A user-friendly label for the dataset, which will appear in the statistics formats, where appropriate. | <pre>observed: some_observations.csv<br>predicted:<br> label: a very special dataset<br> sources: some_predictions.csv<br></pre> |
@@ -581,7 +581,7 @@ unit: m3/s
 
 The unit may be any valid Unified Code for Units of Measure ([UCUM](https://ucum.org/ucum)). In addition, the WRES will accept several informal measurement units that are widely used in hydrology, such as CFS (cubic feet per second, formal UCUM unit `[ft_i]3/s`), CMS (cubic meters per second, formal UCUM unit `m3/s`) and IN (inches, formal UCUM unit `[in_i]`).
 
-Further details on units of measurement can be found in a separate wiki, \[\[Units of measurement\]\].
+Further details on units of measurement can be found in a separate wiki, [[Units of measurement]].
 
 <a name="what-happens-if-wres-does-not-understand-a-unit-supplied-in-a-data-source"></a>
 ## 6.2. What happens if WRES does not understand a unit supplied in a data source?
@@ -599,7 +599,7 @@ unit_aliases:
 
 In this example, `°F` and `°C` are informal measurement units whose corresponding UCUM units are `[degF]` and `[cel]`, respectively. The desired measurement unit is, `K` or kelvin. By declaring `unit_aliases`, the WRES will understand that any references to `°F` should be interpreted as formal unit, `[degF]` and any references to `°C` should be interpreted as formal unit, `[cel]`. This will allow the software to convert the informal units of `°F` and `°C`, on the one hand, to the formal unit of `K`, on the other.
 
-Further information about units of measurement and aliases can be found in a separate wiki, \[\[Units of measurement\]\].
+Further information about units of measurement and aliases can be found in a separate wiki, [[Units of measurement]].
 
 <a name="how-do-i-filter-the-time-series-data-to-consider-only-values-within-a-range"></a>
 # 7. How do I filter the time-series data to consider only values within a range?
@@ -637,8 +637,8 @@ In this example, values that are less than 0.25mm will be assigned a value of 0m
 There are three flavors of thresholds that may be declared:
 
 1.  Ordinary thresholds (`thresholds`), which are real-valued. If not otherwise declared, the thresholds values are assumed to be in the same measurement units as the evaluation;
-2.  Probability thresholds (`probability_thresholds`) whose values must fall within the interval \[0,1\]. These are converted into real-valued thresholds by finding the corresponding quantile of the `observed` dataset; and
-3.  Classifier thresholds (`classifier_thresholds`) whose values must fall within the interval \[0,1\]. These are used to convert probability forecasts into dichotomous (yes/no) forecasts.
+2.  Probability thresholds (`probability_thresholds`) whose values must fall within the interval [0,1]. These are converted into real-valued thresholds by finding the corresponding quantile of the `observed` dataset; and
+3.  Classifier thresholds (`classifier_thresholds`) whose values must fall within the interval [0,1]. These are used to convert probability forecasts into dichotomous (yes/no) forecasts.
 
 The simplest use of thresholds may look like this, in context:
 
@@ -834,11 +834,11 @@ reference_date_pools:
 
 In this example, there is a regular sequence of reference time pools. The sequence begins at `2023-03-17T00:00:00Z` and ends at `2023-03-19T19:00:00Z`, inclusive. Each pool is 13 hours wide and a new pool begins every 13 hours. In other words, the pools are not overlapping, by default. Using interval notation, the above declaration would produce the following sequence of pools where `(` means that the lower boundary is *excluded* and `]` means that the upper boundary is *included*:
 
--   Pool `rp1`: (2023-03-17T00:00:00Z, 2023-03-17T13:00:00Z\]
--   Pool `rp2`: (2023-03-17T13:00:00Z, 2023-03-18T02:00:00Z\]
--   Pool `rp3`: (2023-03-18T02:00:00Z, 2023-03-18T15:00:00Z\]
--   Pool `rp4`: (2023-03-18T15:00:00Z, 2023-03-19T04:00:00Z\]
--   Pool `rp5`: (2023-03-19T04:00:00Z, 2023-03-19T17:00:00Z\]
+-   Pool `rp1`: (2023-03-17T00:00:00Z, 2023-03-17T13:00:00Z]
+-   Pool `rp2`: (2023-03-17T13:00:00Z, 2023-03-18T02:00:00Z]
+-   Pool `rp3`: (2023-03-18T02:00:00Z, 2023-03-18T15:00:00Z]
+-   Pool `rp4`: (2023-03-18T15:00:00Z, 2023-03-19T04:00:00Z]
+-   Pool `rp5`: (2023-03-19T04:00:00Z, 2023-03-19T17:00:00Z]
 
 Note that there is no “Pool 6” because a pool cannot partially overlap the `minimum` or `maximum` dates on the timeline.
 
@@ -935,12 +935,12 @@ Here, pools `rp1` through `rp7` each contain one forecast and pool `rp8` contain
 
 An evaluation answers a question (e.g., about forecast quality). When that question is concerned with a geographic area or region, it may be appropriate to gather and pool together data from several geographic features. However, there will be cases where pooling over geographic features is inappropriate, such as if evaluation land surface variables where evaluation results may vary significantly between features.
 
-The why and how of pooling over geographic features is described in \[\[Pooling geographic features\]\].
+The why and how of pooling over geographic features is described in [[Pooling geographic features]].
 
 <a name="how-do-i-declare-the-desired-timescale-eg-accumulation-period"></a>
 # 10. How do I declare the desired timescale (e.g., accumulation period)?
 
-The desired timescale associated with the evaluation is declarative, which means that it may be different than the timescale of the existing datasets. However, the WRES currently only supports limited forms of “upscaling” (increasing the timescale of existing datasets) and does not support “downscaling” (reducing the timescale of existing datasets). More information about the timescale and rescaling can be found here: \[\[Time Scale and Rescaling Time Series\]\].
+The desired timescale associated with the evaluation is declarative, which means that it may be different than the timescale of the existing datasets. However, the WRES currently only supports limited forms of “upscaling” (increasing the timescale of existing datasets) and does not support “downscaling” (reducing the timescale of existing datasets). More information about the timescale and rescaling can be found here: [[Time Scale and Rescaling Time Series]].
 
 <a name="how-do-i-declare-a-fixed-timescale"></a>
 ## 10.1. How do I declare a fixed timescale?
@@ -982,7 +982,7 @@ time_scale:
   maximum_month: 7
 ```
 
-More information and examples can be found here: \[\[Time Scale and Rescaling Time Series\]\].
+More information and examples can be found here: [[Time Scale and Rescaling Time Series]].
 
 <a name="how-do-i-declare-the-metrics-to-evaluate"></a>
 # 11. How do I declare the metrics to evaluate?
@@ -1011,7 +1011,7 @@ metrics:
   - mean square error
 ```
 
-The list of supported metrics is provided here: \[\[List of metrics available\]\].
+The list of supported metrics is provided here: [[List of metrics available]].
 
 <a name="do-any-of-the-metrics-have-parameters-that-i-can-declare"></a>
 ## 11.3. Do any of the metrics have parameters that I can declare?
@@ -1036,16 +1036,16 @@ The list of currently supported parameter values are tabulated below.
 |------------------|------------------|------------------|------------------|
 | `png` | All. | A flag that allows for Portable Network Graphics (PNG) to be turned on (`true`) or off (`false`). | <pre>metrics:<br> - name: ensemble quantile quantile diagram<br> png: false<br></pre> |
 | `svg` | All. | A flag that allows for Scalable Vector Graphics (SVG) to be turned on (`true`) or off (`false`). | <pre>metrics:<br> - name: ensemble quantile quantile diagram<br> svg: false<br></pre> |
-| `thresholds` | All. | Allows `thresholds` to be declared for a specific metric (rather than all metrics). To ensure that the metric is computed for the superset of pairs or "all data" only, and not for any other declared thresholds, you may use thresholds: all data. | <pre>metrics:<br> - name: mean error<br> thresholds: \[10.0,20.0,30.0\]<br></pre> |
-| `probability_thresholds` | All. | Allows `probability_thresholds` to be declared for a specific metric (rather than all metrics). | <pre>metrics:<br> - name: mean error<br> probability_thresholds: \[0.1,0.2,0.3\]<br></pre> |
-| `classifier_thresholds` | All dichotomous metrics (e.g., `probability of detection`). | Allows `classifier_thresholds` to be declared for a specific, dichotomous metric (rather than all dichotomous metrics). | <pre>metrics:<br> - name: probability of detection<br> classifier_thresholds: \[0.1,0.2,0.3\]<br></pre> |
+| `thresholds` | All. | Allows `thresholds` to be declared for a specific metric (rather than all metrics). To ensure that the metric is computed for the superset of pairs or "all data" only, and not for any other declared thresholds, you may use thresholds: all data. | <pre>metrics:<br> - name: mean error<br> thresholds: [10.0,20.0,30.0]<br></pre> |
+| `probability_thresholds` | All. | Allows `probability_thresholds` to be declared for a specific metric (rather than all metrics). | <pre>metrics:<br> - name: mean error<br> probability_thresholds: [0.1,0.2,0.3]<br></pre> |
+| `classifier_thresholds` | All dichotomous metrics (e.g., `probability of detection`). | Allows `classifier_thresholds` to be declared for a specific, dichotomous metric (rather than all dichotomous metrics). | <pre>metrics:<br> - name: probability of detection<br> classifier_thresholds: [0.1,0.2,0.3]<br></pre> |
 | `ensemble_average` | All single-valued metrics as they relate to ensemble forecasts (e.g., `mean error`). | A function to use when deriving a single value from an ensemble of values. For example, to calculate the ensemble mean, the `ensemble_average` should be `mean`. The supported values are:<br>- `mean`<br>- `median` | <pre>metrics:<br> - name: mean error<br> ensemble_average: mean<br></pre> |
 | `summary_statistics` | All time-series metrics (e.g., `time to peak error`). | A collection of summary statistics to calculate from the distribution of time-series errors. For example, when calculating the `time to peak error`, there is one error value for each forecast and hence a distribution of errors across all forecasts. When declaring the `median` in this context, the median time to peak error will be reported alongside the distribution of errors. The supported values are:<br>- `mean`<br>- `median`<br>- `minimum`<br>- `maximum`<br>- `mean absolute`<br>- `standard deviation` | <pre>metrics:<br> - name: time to peak error<br> summary_statistics:<br> - median<br> - minimum<br> - maximum<br> - mean absolute<br> - mean<br> - standard deviation<br></pre> |
 
 <a name="how-do-i-declare-summary-statistics"></a>
 # 12. How do I declare summary statistics?
 
-Summary statistics can be used to describe or summarize a broader collection of evaluation statistics, such as the statistics associated with all geographic features in an evaluation. Further information about summary statistics is available here: \[\[Evaluation summary statistics\]\].
+Summary statistics can be used to describe or summarize a broader collection of evaluation statistics, such as the statistics associated with all geographic features in an evaluation. Further information about summary statistics is available here: [[Evaluation summary statistics]].
 
 Summary statistics are declared as a list of `summary_statistics`. For example:
 
@@ -1122,7 +1122,7 @@ The supported statistics formats include:
 
 -   `png`: Portable Network Graphics (PNG);
 -   `svg`: Scalable Vector Graphics (SVG);
--   `csv2`: Comma separated values with a single file per evaluation (see \[\[Output Format Description for CSV2\]\] for more information);
+-   `csv2`: Comma separated values with a single file per evaluation (see [[Output Format Description for CSV2]] for more information);
 -   `netcdf2`: Network Common Data Form (NetCDF);
 -   `protobuf`: Protocol buffers. An efficient binary format that produces one file per evaluation.
 
@@ -1158,7 +1158,7 @@ Yes, there several additional other options for filtering or transforming data o
 <a name="do-you-have-some-examples-of-complete-declarations"></a>
 # 16. Do you have some examples of complete declarations?
 
-Yes, examples of complete declarations can be found in a separate wiki, \[\[Complete Examples of Evaluation Declarations\]\] **TODO**.
+Yes, examples of complete declarations can be found in a separate wiki, [[Complete Examples of Evaluation Declarations]] **TODO**.
 
 <a name="does-the-declaration-language-use-a-schema"></a>
 # 17. Does the declaration language use a schema?
@@ -1192,7 +1192,7 @@ Will produce an error like this, because the `foo` key is not part of the schema
 You will sometimes encounter warnings or errors that relate to your declaration. For example, if an error is wrapped in a `DeclarationException`, the problem will originate from your declaration. These errors arise because the declaration is invalid for some reason. There are three main reasons why a declaration could be invalid:
 
 1.  The declaration is not a valid YAML document. You can test whether your declaration is a valid YAML document using an online tool, such as: <https://www.yamllint.com/>
-2.  The declaration contains options that are not understood or allowed by WRES (specifically, they are not consistent with the declaration schema, as described in [Does the declaration language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#17-does-the-declaration-language-use-a-schema)). For example, if you include options that are misspelled or options that fall outside valid bounds, such as probabilities that fall outside \[0,1\], you can expect an error; or
+2.  The declaration contains options that are not understood or allowed by WRES (specifically, they are not consistent with the declaration schema, as described in [Does the declaration language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#17-does-the-declaration-language-use-a-schema)). For example, if you include options that are misspelled or options that fall outside valid bounds, such as probabilities that fall outside [0,1], you can expect an error; or
 3.  The declaration contains options that are disallowed by WRES in combination with other options. For example, if you add an ensemble-like metric and declare that none of the data types are ensemble-like, then you can expect an error.
 
 In general, any warning or error messages should be straightforward and intuitive, indicating what you should do to fix them (or, in the case of warnings, what you should consider about the options you chose). Furthermore, if there are multiple warnings or errors, they should all be listed at once. For example, consider the following invalid declaration:
@@ -1231,4 +1231,4 @@ Since `some metric` is not an expected metric, this declaration will produce an 
         - $.metrics[0]: string found, object expected
         - $.metrics[0]: does not have a value in the enumeration [time to peak relative error, time to peak error]
 
-This cascade of errors is somewhat unintuitive but, at the time of writing, it cannot be improved easily. As suggested in the `Hint`, you should look for the most precise and informative error among the cascade. In this case, it should be reasonably clear that the metric in position “\[0\]” (meaning the first metric) is not a name that occurs within any known enumeration. As the schema includes several metric groups, each with a separate enumeration, this error is reported with respect to each group.
+This cascade of errors is somewhat unintuitive but, at the time of writing, it cannot be improved easily. As suggested in the `Hint`, you should look for the most precise and informative error among the cascade. In this case, it should be reasonably clear that the metric in position “[0]” (meaning the first metric) is not a name that occurs within any known enumeration. As the schema includes several metric groups, each with a separate enumeration, this error is reported with respect to each group.
