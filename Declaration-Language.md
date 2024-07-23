@@ -184,7 +184,7 @@ time_scale:
 
 In this case, the subject of the evaluation is daily mean streamflow and the streamflow pairs will include only those valid times when the daily total precipitation exceeds 0.25mm and the minimum daily temperature is below freezing.
 
-Otherwise, all of the parameters that can be used to clarify an `observed` or `predicted` dataset can be used to clarify a covariate dataset (see [How do I clarify the datasets to evaluate, such as the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#34-how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
+Otherwise, all of the parameters that can be used to clarify an `observed` or `predicted` dataset can be used to clarify a covariate dataset (see [How do I clarify the datasets to evaluate, such as the variable to use?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#how-do-i-clarify-the-datasets-to-evaluate-such-as-the-variable-to-use)).
 
 <a name="how-do-i-declare-a-dataset-that-composes-multiple-data-sources-or-uris"></a>
 ## 3.3. How do I declare a dataset that composes multiple data sources or URIs?
@@ -237,7 +237,7 @@ observed:
 predicted: some_predictions.csv
 ```
 
-The following table contains the options that may be used to clarify either an `observed` or `predicted` dataset as of v6.14, with examples in context. You can also examine the schema, [Does the declaration language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#17-does-the-declaration-language-use-a-schema), which defines the superset of all possible evaluations supported by WRES.
+The following table contains the options that may be used to clarify either an `observed` or `predicted` dataset as of v6.14, with examples in context. You can also examine the schema, [Does the declaration language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#does-the-declaration-language-use-a-schema), which defines the superset of all possible evaluations supported by WRES.
 
 | Option | Purpose | Examples in context |
 |------------------------|------------------------|------------------------|
@@ -274,7 +274,7 @@ The following table contains the additional options that may be used to clarify 
 <a name="when-do-i-need-to-declare-geographic-features"></a>
 ## 4.1. When do I need to declare geographic features?
 
-Geographic features may be declared explicitly by listing each feature to evaluate ([How do I declare a list of geographic features to evaluate?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#42-how-do-i-declare-a-list-of-geographic-features-to-evaluate)). Alternatively, they may be declared implicitly, either by declaring a named region to evaluate ([How do I declare a region to evaluate without listing all of the features within it?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#45-how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it)) or by declaring a geospatial mask ([How do I declare a spatial mask to evaluate only a subset of features?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#46-how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)).
+Geographic features may be declared explicitly by listing each feature to evaluate ([How do I declare a list of geographic features to evaluate?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#how-do-i-declare-a-list-of-geographic-features-to-evaluate)). Alternatively, they may be declared implicitly, either by declaring a named region to evaluate ([How do I declare a region to evaluate without listing all of the features within it?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it)) or by declaring a geospatial mask ([How do I declare a spatial mask to evaluate only a subset of features?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)).
 
 There are three scenarios in which you should declare the geographic features to evaluate, namely:
 
@@ -815,13 +815,13 @@ Pooling can be done temporally (over time) or spatially (over features), both of
 <a name="how-do-i-declare-a-regular-sequence-of-temporal-pools"></a>
 ## 9.1. How do I declare a regular sequence of temporal pools?
 
-In general, an evaluation will require a regular sequence of pools along one or more of the timelines described in [What timelines are understood by WRES and how do I constrain them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them), namely:
+In general, an evaluation will require a regular sequence of pools along one or more of the timelines described in [What timelines are understood by WRES and how do I constrain them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#what-timelines-are-understood-by-wres-and-how-do-i-constrain-them), namely:
 
 1.  Valid times;
 2.  Reference times (of forecasts); and
 3.  Lead times (of forecasts).
 
-There is a consistent grammar for declaring a regular sequence of pools along each of these timelines. In each case, the sequence begins at the `minimum` value and ends at the `maximum` value associated with the corresponding timeline described in [What timelines are understood by WRES and how do I constrain them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them). For the same reason, a sequence of pools requires both a constraint on the timeline and the pool sequence itself. For example:
+There is a consistent grammar for declaring a regular sequence of pools along each of these timelines. In each case, the sequence begins at the `minimum` value and ends at the `maximum` value associated with the corresponding timeline described in [What timelines are understood by WRES and how do I constrain them?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#what-timelines-are-understood-by-wres-and-how-do-i-constrain-them). For the same reason, a sequence of pools requires both a constraint on the timeline and the pool sequence itself. For example:
 
 ``` yaml
 reference_dates:
@@ -990,7 +990,7 @@ More information and examples can be found here: [[Time Scale and Rescaling Time
 <a name="why-do-i-need-to-declare-the-metrics-to-evaluate"></a>
 ## 11.1. Why do I need to declare the metrics to evaluate?
 
-In principle, you don’t. Recall the simplest possible evaluation described in [What is the simplest possible evaluation I can declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#1-what-is-the-simplest-possible-evaluation-i-can-declare):
+In principle, you don’t. Recall the simplest possible evaluation described in [What is the simplest possible evaluation I can declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#what-is-the-simplest-possible-evaluation-i-can-declare):
 
 ``` yaml
 observed: observations.csv
@@ -1116,7 +1116,7 @@ output_formats:
   - png
 ```
 
-When no `output_formats` are declared, the software will write the `csv2` format, by default. For example, when considering the simplest possible evaluation described in [What is the simplest possible evaluation I can declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#1-what-is-the-simplest-possible-evaluation-i-can-declare), no `output_formats` are declared and `csv2` will be written.
+When no `output_formats` are declared, the software will write the `csv2` format, by default. For example, when considering the simplest possible evaluation described in [What is the simplest possible evaluation I can declare?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#what-is-the-simplest-possible-evaluation-i-can-declare), no `output_formats` are declared and `csv2` will be written.
 
 The supported statistics formats include:
 
@@ -1192,7 +1192,7 @@ Will produce an error like this, because the `foo` key is not part of the schema
 You will sometimes encounter warnings or errors that relate to your declaration. For example, if an error is wrapped in a `DeclarationException`, the problem will originate from your declaration. These errors arise because the declaration is invalid for some reason. There are three main reasons why a declaration could be invalid:
 
 1.  The declaration is not a valid YAML document. You can test whether your declaration is a valid YAML document using an online tool, such as: <https://www.yamllint.com/>
-2.  The declaration contains options that are not understood or allowed by WRES (specifically, they are not consistent with the declaration schema, as described in [Does the declaration language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#17-does-the-declaration-language-use-a-schema)). For example, if you include options that are misspelled or options that fall outside valid bounds, such as probabilities that fall outside [0,1], you can expect an error; or
+2.  The declaration contains options that are not understood or allowed by WRES (specifically, they are not consistent with the declaration schema, as described in [Does the declaration language use a schema?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#does-the-declaration-language-use-a-schema)). For example, if you include options that are misspelled or options that fall outside valid bounds, such as probabilities that fall outside [0,1], you can expect an error; or
 3.  The declaration contains options that are disallowed by WRES in combination with other options. For example, if you add an ensemble-like metric and declare that none of the data types are ensemble-like, then you can expect an error.
 
 In general, any warning or error messages should be straightforward and intuitive, indicating what you should do to fix them (or, in the case of warnings, what you should consider about the options you chose). Furthermore, if there are multiple warnings or errors, they should all be listed at once. For example, consider the following invalid declaration:
