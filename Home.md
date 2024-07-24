@@ -28,7 +28,7 @@ Running the WRES as a command-line application may be the simplest way to execut
 
 ### 1. Make sure you have the correct version of Java, which must be Java 17 or higher.
 
-### 2. Obtain the latest distribution .zip and install the software locally.
+### 2. Obtain the latest distribution .zip.
 
 a. Navigate to the releases page, https://github.com/NOAA-OWP/wres/releases.
 
