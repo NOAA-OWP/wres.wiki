@@ -63,7 +63,7 @@ Do the following:
 
 ### Running an example evaluation using system testing data available in the cloned repository.
 
-Upon cloning the repository, a large number of system test scenarios are available as example evaluations. The simplest, and very small, example system test scenario with data in the repository is `scenario500`. Once the software has been installed locally, running the following command (use `wres.bat` on a Windows machine) will execute the `scenario500` example using the executable you have created (this assumes you are running from the `wres/build/install/wres` directory):
+Upon cloning the repository, a large number of system test scenarios are available as example evaluations. The simplest, and very small, example system test scenario with data in the repository is `scenario500`. Once the software has been installed locally, running the following command (use `wres.bat` on a Windows machine) will execute the `scenario500` example using the executable you have created (this assumes you are running from the `[WRES clone]/build/install/wres` directory):
 
     bin/wres ../../../systests/scenario500/evaluation.yml
 
