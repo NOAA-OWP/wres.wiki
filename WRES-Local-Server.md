@@ -78,11 +78,10 @@ The WRES local-server is employed as worker-servers in a WRES web-service. Using
 
 To run a local-server, do the following:
 
+
 1. **Ensure that your machine has at least Java JDK 17 installed.** The WRES local server must be run with at least that version of Java.
 
-1. **Obtain the WRES release package .zip file.** Release packages are made available via GitHub at https://github.com/NOAA-OWP/wres/releases. Download the latest core zip from the assets of the most recent deploy; it should appear as, `wres-DATE-VERSION.zip`.
-
-1. **Unzip the release package.** It is a .zip file, so use the appropriate tool for your system.
+1. **Follow the instructions in [[Obtaining and using the WRES as a standalone application]] to obtain the standalone, validate the download, and unpackage the release.**
 
 1. **Start the server.** From the directory created by unzipping the package, `cd` into `bin` and run this command:
 
