@@ -24,7 +24,7 @@ See [[Instructions for Using WRES]]. This wiki will redirect you to other wikis,
 
 ## What if I just want to download a release and run the WRES as a command-line application?
 
-Running the WRES as a command-line application may be the simplest way to execute the software. However, this is less efficient than a central (cluster) deployment because each instance must be deployed, managed, updated and supported separately. If a web-service instance is available, it is _highly_ recommended that you use it. Still, instructions for downloading and executing the standalone are below.
+Running the WRES as a command-line application, described in [[Obtaining and using the WRES as a standalone application]], may be the simplest way to execute the software. Instructions are summarized below. However, this is less efficient than a central (cluster) deployment because each instance must be deployed, managed, updated and supported separately. **If a web-service instance is available, it is _highly_ recommended that you use it.** 
 
 ### 1. Make sure you have the correct version of Java, which must be Java 17 or higher.
 
@@ -42,30 +42,7 @@ Unzip the release package and change directory to the unzipped `wres` directory.
 
 ## What if I want to obtain and build the software myself?
 
-Building the software locally will be necessary for developers/contributors, but, if you just want to execute evaluations locally, downloading a released version is recommended, as described above. Instructions for building the WRES are below.
-
-### 1. Make sure you have the correct version of Java, which must be at Java 17 or higher.
-
-### 2. Obtain and build the WRES software.
-
-To build WRES for local use, clone the repository, and run the following commands in your preferred terminal (use `gradlew.bat` on a Windows machine):
-
-    ./gradlew check javadoc installDist
-
-This is similar to unzipping the production distribution zip locally. The WRES software will be installed in `build/install/wres` directory, as if unzipped.
-
-### 3. Navigate to the installed software and execute your evaluation project.
-
-Do the following:
-
-    cd build/install/wres/
-    bin/wres execute yourProject.yml
-
-### Running an example evaluation using system testing data available in the cloned repository.
-
-Upon cloning the repository, a large number of system test scenarios are available as example evaluations. The simplest, and very small, example system test scenario with data in the repository is `scenario500`. Once the software has been installed locally, running the following command (use `wres.bat` on a Windows machine) will execute the `scenario500` example using the executable you have created (this assumes you are running from the `[WRES clone]/build/install/wres` directory):
-
-    bin/wres ../../../systests/scenario500/evaluation.yml
+To obtain and build the software yourself, see [What if I want to clone the repository and build the WRES for local use?](https://github.com/NOAA-OWP/wres/wiki/Obtaining-and-using-the-WRES-as-a-standalone-application#what-if-i-want-to-clone-the-repository-and-build-the-wres-for-local-use)  in [[Obtaining and using the WRES as a standalone application]].
 
 ## Disclaimer: Data Accuracy
 
