@@ -77,7 +77,7 @@ No. However, the COWRES is available from RFC AWIPS machines; it has been whitel
 
 # How do I start the WRES?
 
-**A WRES standalone can be used to execute the WRES from the command-line, for a one-and-done evaluation, or to standup a `WRES local server`. The instructions here are for a one-and-done evaluation. See [[WRES Local Server]] for how to run it as a local server.**
+**A WRES standalone can be used to execute the WRES from the command-line, for a one-and-done evaluation, or to standup a long-running `WRES local server`. The instructions here are for a one-and-done evaluation. See [[WRES Local Server]] for how to run it as a local server.**
 
 From a command prompt, navigate inside the `bin` directory and, using the file appropriate to your operating system, simply type:
 
