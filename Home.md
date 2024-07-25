@@ -1,3 +1,17 @@
+# Table of Contents
+
+- [The Water Resources Evaluation Service](#the-water-resources-evaluation-service)
+  - [What are the options for deploying and operating WRES?](#what-are-the-options-for-deploying-and-operating-wres)
+  - [What is the COWRES?](#what-is-the-cowres)
+  - [What are the general instructions for using the WRES to perform an evaluation?](#what-are-the-general-instructions-for-using-the-wres-to-perform-an-evaluation)
+  - [What if I just want to download a release and run the WRES as a command-line application?](#what-if-i-just-want-to-download-a-release-and-run-the-wres-as-a-command-line-application)
+    - [1. Make sure you have the correct version of Java, which must be Java 17 or higher.](#1-make-sure-you-have-the-correct-version-of-java-which-must-be-java-17-or-higher)
+    - [2. Obtain the latest distribution .zip.](#2-obtain-the-latest-distribution-zip)
+    - [3. Unpackage the file and execute your evaluation.](#3-unpackage-the-file-and-execute-your-evaluation)
+  - [What if I want to obtain and build the software myself?](#what-if-i-want-to-obtain-and-build-the-software-myself)
+  - [Disclaimer: Data Accuracy](#disclaimer-data-accuracy)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 # The Water Resources Evaluation Service
 
 The Water Resources Evaluation Service (WRES) is a comprehensive service for evaluating the quality of model predictions, such as hydrometeorological forecasts. The WRES encapsulates a data-to-statistics evaluation pipeline, including reading data from files or web services, rescaling data, changing measurement units, filtering data, pairing predictions and observations, allocating pairs to pools based on pooling criteria (e.g., common forecast lead times), computing statistics and writing statistics formats.

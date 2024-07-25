@@ -1,3 +1,16 @@
+# Table of Contents
+
+- [What evaluation declaration is required to read raw NWM data?](#what-evaluation-declaration-is-required-to-read-raw-nwm-data)
+- [Are there example declarations available?](#are-there-example-declarations-available)
+  - [Example declaration for NWM short-range forecasts](#example-declaration-for-nwm-short-range-forecasts)
+  - [Example declaration for NWM single-valued, medium-range forecasts](#example-declaration-for-nwm-single-valued-medium-range-forecasts)
+  - [Example declaration for NWM ensemble, medium-range forecasts using the legacy NWM Medium Range Ensemble](#example-declaration-for-nwm-ensemble-medium-range-forecasts-using-the-legacy-nwm-medium-range-ensemble)
+  - [Example for another variable, such as `qSfcLatRunoff`:](#example-for-another-variable-such-as-qsfclatrunoff)
+  - [Example combining the NWM medium-range ensemble forecasts for NWM v2.1 and v2.2 into a single evaluation (since the model was unchanged between those versions):](#example-combining-the-nwm-medium-range-ensemble-forecasts-for-nwm-v21-and-v22-into-a-single-evaluation-since-the-model-was-unchanged-between-those-versions)
+  - [Example use of nomads](#example-use-of-nomads)
+  - [Example use of Amazon S3](#example-use-of-amazon-s3)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 Raw NWM data is available in a netCDF format, with the files organized in a specific directory structure and file names following a specific convention.
 
 # What evaluation declaration is required to read raw NWM data?

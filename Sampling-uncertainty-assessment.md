@@ -1,4 +1,17 @@
-# 1. What is sampling uncertainty?
+# Table of Contents
+
+- [What is sampling uncertainty?](#what-is-sampling-uncertainty)
+- [What is sampling uncertainty “not”?](#what-is-sampling-uncertainty-not)
+- [Do I really need to calculate the sampling uncertainty?](#do-i-really-need-to-calculate-the-sampling-uncertainty)
+- [Can WRES help me to calculate the sampling uncertainties?](#can-wres-help-me-to-calculate-the-sampling-uncertainties)
+- [Is sampling uncertainty expensive to calculate?](#is-sampling-uncertainty-expensive-to-calculate)
+- [Can I calculate sampling uncertainties for summary statistics?](#can-i-calculate-sampling-uncertainties-for-summary-statistics)
+- [Are there any limitations of the estimates?](#are-there-any-limitations-of-the-estimates)
+- [How does the stationary bootstrap work?](#how-does-the-stationary-bootstrap-work)
+- [Where can I learn more about the stationary bootstrap?](#where-can-i-learn-more-about-the-stationary-bootstrap)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
+# What is sampling uncertainty?
 
 The sampling uncertainty of a statistic is the amount of uncertainty
 associated with a statistic when it is calculated from a limited sample.
@@ -19,7 +32,7 @@ under-forecast streamflow by 5.0 cubic meters per second (CMS), on
 average, it’s possible that a limited sample would indicate a bias of
 4.0 CMS or 2.7 CMS or even –23.8 CMS.
 
-# 2. What is sampling uncertainty “not”?
+# What is sampling uncertainty “not”?
 
 Evaluation statistics can be uninformative or misleading for a variety
 of reasons. An inadequate sample size is one of the most important
@@ -44,7 +57,7 @@ evaluating model predictions and, crucially, it is a tractable problem,
 i.e., there are practical ways to assess it. However, it is one of
 several considerations when designing evaluations that are informative.
 
-# 3. Do I really need to calculate the sampling uncertainty?
+# Do I really need to calculate the sampling uncertainty?
 
 Put simply, if the sampling uncertainties are large, your evaluations
 may be uninformative or, worse, misleading.
@@ -112,7 +125,7 @@ There are several other factors that influence the amount of sampling
 uncertainty and, in general, it is safer to rely on explicit
 calculations than experience.
 
-# 4. Can WRES help me to calculate the sampling uncertainties?
+# Can WRES help me to calculate the sampling uncertainties?
 
 Yes. As of v6.16, the WRES has a feature that will calculate the
 sampling uncertainties for evaluation statistics using a “resampling”
@@ -167,7 +180,7 @@ the WRES will always draw the outermost quantiles). For example:
 
 [[images/sampling_uncertainty_assessment/DRRC2HSF_DRRC2HSF_HEFS_BIAS_FRACTION.png]]
 
-# 5. Is sampling uncertainty expensive to calculate?
+# Is sampling uncertainty expensive to calculate?
 
 Yes, it is expensive to calculate and the cost increases proportionally
 with the `sample_size` or accuracy of the estimate. However, the problem
@@ -199,7 +212,7 @@ above flood stage or other extreme events. Thus, a larger value of the
 `sample_size` (but probably not much larger than 5000) may be justified
 when considering extreme events.
 
-# 6. Can I calculate sampling uncertainties for summary statistics?
+# Can I calculate sampling uncertainties for summary statistics?
 
 No. Further information about summary statistics is available here:
 [Evaluation summary statistics](https://github.com/NOAA-OWP/wres/wiki/Evaluation-summary-statistics).
@@ -233,7 +246,7 @@ likely related to each other. A future version of the software may allow
 for these relationships to be quantified and hence the sampling
 uncertainties calculated.
 
-# 7. Are there any limitations of the estimates?
+# Are there any limitations of the estimates?
 
 The sampling uncertainties are estimated with a resampling technique,
 known as the stationary bootstrap, [How does the stationary bootstrap
@@ -325,12 +338,12 @@ simplicity:
     those locations are far apart, the sampling uncertainties may be
     unreliable (overestimated).
 
-# 8. How does the stationary bootstrap work?
+# How does the stationary bootstrap work?
 
 The technique implemented in WRES is adapted from
 `Politis, D. N. and Romano, J. P. (1994)` (see [Where can I learn more
 about the stationary
-bootstrap?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#8-where-can-i-learn-more-about-the-stationary-bootstrap).
+bootstrap?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#where-can-i-learn-more-about-the-stationary-bootstrap).
 
 Consider a time-series, with valid times, `v=1,...,V`, and lead
 durations, `w=1,...,W`. The time-series values always contain pairs of
@@ -427,7 +440,7 @@ longer correlated or “statistically dependent” on each other, where
 function using the procedure described in `Politis and White (2004)` and
 `Patton et al., (2008)` (see [Where can I learn more about the
 stationary
-bootstrap?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Sampling_uncertainty_assessment#8-Where-can-I-learn-more-about-the-stationary-bootstrap)).
+bootstrap?](https://vlab.noaa.gov/redmine/projects/wres-user-support/wiki/Sampling_uncertainty_assessment#Where-can-I-learn-more-about-the-stationary-bootstrap)).
 The resampling procedure assumes regular time-series or, more
 specifically, time-series with a fixed time-step between adjacent valid
 times. However, the offset between issued times (or between the first
@@ -439,7 +452,7 @@ locations are sampled with perfect statistical dependence across
 locations, i.e., the time index sampled for one location is the time
 index from which all other locations are sampled, deterministically.
 
-# 8. Where can I learn more about the stationary bootstrap?
+# Where can I learn more about the stationary bootstrap?
 
 -   Politis, D. N. and Romano, J. P. (1994). The Stationary Bootstrap.
     *Journal of the American Statistical Association*, **89:428**,

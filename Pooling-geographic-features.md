@@ -1,4 +1,15 @@
-## 1. Why might I want to pool geographic features?
+# Table of Contents
+
+  - [Why might I want to pool geographic features?](#why-might-i-want-to-pool-geographic-features)
+  - [How does the WRES combine information from different geographic features?](#how-does-the-wres-combine-information-from-different-geographic-features)
+  - [How can I declare that pools should be composed of several geographic features?](#how-can-i-declare-that-pools-should-be-composed-of-several-geographic-features)
+  - [Can I declare features from a much larger group or region without listing each feature separately? Isn’t there a simpler way to do this?](#can-i-declare-features-from-a-much-larger-group-or-region-without-listing-each-feature-separately-isnt-there-a-simpler-way-to-do-this)
+  - [Declaring a feature correlation or “tuple” of names is a bit cumbersome. Is there a simpler way to do this?](#declaring-a-feature-correlation-or-tuple-of-names-is-a-bit-cumbersome-is-there-a-simpler-way-to-do-this)
+  - [How are thresholds handled when pooling time-series data from several features?](#how-are-thresholds-handled-when-pooling-time-series-data-from-several-features)
+  - [What does a complete declaration that contains a feature group look like?](#what-does-a-complete-declaration-that-contains-a-feature-group-look-like)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
+## Why might I want to pool geographic features?
 
 An evaluation answers a question (e.g., about forecast quality). When that question is concerned with a geographic area or region, it may be appropriate to gather and pool together data from several geographic features. One advantage of pooling data from several geographic features is an increased sample size, which in turn leads to reduced sampling uncertainty or increased confidence that the evaluation statistics are “meaningful”.
 
@@ -6,11 +17,11 @@ Of course, when the answer to a question depends heavily on a particular geograp
 
 In summary, pooling across geographic features requires careful thought about the evaluation question posed and whether the advantages (e.g., increased sample size) outweigh the disadvantages (e.g., potential to conflate different evaluation behaviors, such as biases operating in different directions).
 
-## 2. How does the WRES combine information from different geographic features?
+## How does the WRES combine information from different geographic features?
 
 It is possible to nominate a group of features whose evaluation pairs will be pooled together and used to compute a single set of statistics. Pooling time-series data should not be confused with pooling statistics, which is an alternative approach to combining information from several geographic features, and is described in [[Evaluation Summary Statistics]]. These two approaches have different strengths and weaknesses, a discussion of which is beyond the scope of this wiki. Again, in this context, the approach to pooling information across geographic features is to pool the time-series data. For example, if geographic feature `X` is associated with a set of verification pairs, `A`, and geographic feature, `Y`, is associated with a set of verification pairs `B`, then combining these pairs into an overall pool involves nothing more than collecting them together or forming the union, `A∪B`.
 
-## 3. How can I declare that pools should be composed of several geographic features?
+## How can I declare that pools should be composed of several geographic features?
 
 First, consider the following example declaration of a single geographic feature, which is supported in WRES 6.14 and later:
 
@@ -57,7 +68,7 @@ feature_groups:
         predicted: DOLC2
 ```
 
-## 4. Can I declare features from a much larger group or region without listing each feature separately? Isn’t there a simpler way to do this?
+## Can I declare features from a much larger group or region without listing each feature separately? Isn’t there a simpler way to do this?
 
 Yes, if you have access to the Water Resources Data Service (WRDS) geographic feature service, which is a web service hosted by the National Water Center, AL. This service provides an interface (or HTTP API) that allows other software, such as the WRES, to form requests about geographic features, including how to correlate features that are named by different feature authorities, such as the USGS and NWS. In general, a feature correlation may contain any pair of geographic features. For example, it is not necessary for the two features to be collocated or correspond to the same geographic entity in the real world. However, the WRDS feature service focuses on geographically related features. These feature correlations generally correspond to the same geographic entity (e.g., a streamflow gage) in two different hydrofabrics, rather than arbitrary feature correlations.
 
@@ -84,7 +95,7 @@ feature_service:
   pool: true
 ```
 
-## 5. Declaring a feature correlation or “tuple” of names is a bit cumbersome. Is there a simpler way to do this?
+## Declaring a feature correlation or “tuple” of names is a bit cumbersome. Is there a simpler way to do this?
 
 Yes, if you have access to the WRDS feature service. In this case, feature correlations can be determined by the WRDS feature service using partial information about each feature. For example, in order to correlate the USGS feature `09165000` with the NWS feature `DRRC2`, the following declaration is supported:
 
@@ -105,7 +116,7 @@ feature_groups:
 feature_service: https://[WRDS]/api/location/v3.0/metadata/
 ```
 
-## 6. How are thresholds handled when pooling time-series data from several features?
+## How are thresholds handled when pooling time-series data from several features?
 
 When pooling pairs from several features, an attempt is made to correlate thresholds in order to compute statistics from comparable thresholds. The following attributes of thresholds are considered when forming these correlations (any one is sufficient to create a correlation, and they are considered in this order):
 
@@ -113,7 +124,7 @@ When pooling pairs from several features, an attempt is made to correlate thresh
 -   For probability thresholds (e.g., quantiles), the threshold probabilities. For example, a threshold of `> Pr=0.9` for N separate features will be considered the same threshold; and
 -   For value thresholds that do not have probabilities associated with them (i.e., are not quantiles), the threshold values. For example, a threshold of `> 5 millimeters` for N separate features will be considered the same threshold.
 
-## 7. What does a complete declaration that contains a feature group look like?
+## What does a complete declaration that contains a feature group look like?
 
 The declaration below is valid in WRES 6.14 and later. This declaration evaluates single-valued streamflow forecasts from the National Water Model (NWM) against streamflow observations from the USGS NWIS for a feature group of 11 features from the U.S. state of New Mexico (labelled, `NM`). The `observed` feature names are USGS gage identifiers and the `predicted` feature names are NWM feature identifiers.
 

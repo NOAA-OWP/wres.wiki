@@ -1,3 +1,16 @@
+# Table of Contents
+
+- [What do I do when the units are not recognized by the WRES?](#what-do-i-do-when-the-units-are-not-recognized-by-the-wres)
+- [What does the message `INFO Units Treating measurement unit name...` mean?](#what-does-the-message-info-units-treating-measurement-unit-name-mean)
+- [What is meant by recognize units versus convert units?](#what-is-meant-by-recognize-units-versus-convert-units)
+- [When are no unit conversions required by WRES?](#when-are-no-unit-conversions-required-by-wres)
+- [Are there some examples of UCUM unit strings?](#are-there-some-examples-of-ucum-unit-strings)
+- [Why Does `C` Still Work? How can I make `C` mean Coulomb instead?](#why-does-c-still-work-how-can-i-make-c-mean-coulomb-instead)
+- [Limitations or Discrepancies Between UCUM, WRES, and the NIH Demo](#limitations-or-discrepancies-between-ucum-wres-and-the-nih-demo)
+- [Can I Chain Aliases or Alias Aliases?](#can-i-chain-aliases-or-alias-aliases)
+- [Can I Declare Multiple Unit Aliases?](#can-i-declare-multiple-unit-aliases)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 The WRES uses a formal units of measurement library supporting the Unified Code for Units of Measure (UCUM), described at https://ucum.org/ucum.html. So long as the units of measurement are compatible with UCUM, the WRES will be able to parse the units, recognize the units and dimensions, and convert the units where appropriate. So, if the dimensions are the same for two units (e.g. `[M]/[T]`, or mass/time) but the units differ (e.g. `kg/ms` to `[lb_av]/d`), then WRES can perform the conversion provided it can recognize the units. Furthermore, in the case where the syntax of the unit in the provided evaluation data is not successfully parsed and recognized by WRES (i.e., it does not follow UCUM standards), the declaration can "alias" the measurement unit with a UCUM standard unit allowing for it to be understood. So, for example, declaration can let the WRES know, "the unit `kilograms per millisecond` in the evaluation data should be treated as `kg/ms`", where `kg/ms` _is_ recognized by the WRES because it follows the UCUM standards. Finally, for some units commonly seen in hydrological vernacular, the WRES has an internal aliasing map allowing them to be understood without explicit declaration; this includes, among others, `CFS`, `CMS`, `FT`, `KCFS', and others. 
 
 More details are provided below, along with a description of how to "alias" units in the evaluation data to units meeting UCUM standards so that the WRES recognize the units and dimensions.

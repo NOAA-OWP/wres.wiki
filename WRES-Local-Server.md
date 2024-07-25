@@ -1,3 +1,20 @@
+# Table of Contents
+
+- [About](#about)
+- [Architecture](#architecture)
+  - [What were the key design decisions?](#what-were-the-key-design-decisions)
+  - [What is the evaluation workflow for a WRES web-service implementation?](#what-is-the-evaluation-workflow-for-a-wres-web-service-implementation)
+- [How do I start my own standalone server?](#how-do-i-start-my-own-standalone-server)
+  - [Are there any additional server parameters?](#are-there-any-additional-server-parameters)
+- [How do I interact with my server?](#how-do-i-interact-with-my-server)
+  - [How do I execute an evaluation?](#how-do-i-execute-an-evaluation)
+  - [How do I obtain a list of the outputs generated?](#how-do-i-obtain-a-list-of-the-outputs-generated)
+  - [How do I obtain an output file?](#how-do-i-obtain-an-output-file)
+  - [How do I view evaluation logs?](#how-do-i-view-evaluation-logs)
+  - [How do I clean a database?](#how-do-i-clean-a-database)
+  - [Helpful info](#helpful-info)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 # About
 
 The WRES can be deployed as a standalone (command-line) application, as described in the top level [wiki](https://github.com/NOAA-OWP/wres/wiki), or it can be deployed as a local-server, which is a long-running instance that accepts http requests and delivers http responses, i.e., as a web server. Additionally, the WRES may be deployed as a cluster instance where additional software "wraps" two or more local server instances to support centralized evaluations for multiple users "at scale". Thus, understanding the local-server approach is important to deploying and maintaining a web-service instance of the WRES, either as a "standalone" (single instance) or as a cluster. 

@@ -1,3 +1,11 @@
+# Table of Contents
+
+  - [What are the two output files?](#what-are-the-two-output-files)
+  - [What are the columns of the CSV file?](#what-are-the-columns-of-the-csv-file)
+  - [Declaration](#declaration)
+  - [Example:](#example)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 The WRES CSV is designed to facilitate use by machines. It emphasizes the use of a predictable set of columns, named appropriately (see below), to describe the output evaluation results, including metadata about the features (i.e., locations), variables, pooling windows for the pairs (statistics are computed for each pool), the metric and the statistic. Below, the expected output files are explained (two output files are generated), columns within the CSV file are defined, an example declaration is provided, and, finally, a partial example of an expected CSV is shown. The new CSV format contains all of the statistics for all declared metrics and, in that sense, is a “complete” format.
 
 There is one CSV file per evaluation, which adopts a `.csv.gz` extension. Additionally, there is a `.csvt` file, which contains the data types of each column in the `csv` file. The `.csvt` file is used by GDAL-enabled software, such as QGIS to import the `.csv` file with the correct column classes. For example, when expanding the `.csv.gz` into a `.csv` and placing alongside the `.csvt`, you may drag-and-drop the `.csv` file into the QGIS “Layers” dialog and the CSV file will import (version tried: QGIS 3.10.2 Long-Term Release). If the CSV file contains a Well Known Text (WKT) representations of each evaluated geometry (e.g., if the evaluation requested data from the USGS National Water Information System, which reports the location of each river gauge), then the geometries should be imported directly and displayed as a map.

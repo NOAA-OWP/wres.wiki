@@ -1,3 +1,18 @@
+# Table of Contents
+
+- [Using the fully functional `bash` and `Python` scripts, above, is recommended](#using-the-fully-functional-bash-and-python-scripts-above-is-recommended)
+- [What if I want to post data directly to the WRES web-service to support my evaluation?](#what-if-i-want-to-post-data-directly-to-the-wres-web-service-to-support-my-evaluation)
+- [In general, how do I interact programmatically with a WRES web-service?](#in-general-how-do-i-interact-programmatically-with-a-wres-web-service)
+  - [1. Prepare the evaluation project declaration.](#1-prepare-the-evaluation-project-declaration)
+  - [2. Obtain the latest TLS/SSL certificate authority .pem for authenticating WRES web-service.](#2-obtain-the-latest-tlsssl-certificate-authority-pem-for-authenticating-wres-web-service)
+  - [3. “POST” the evaluation project declaration to the web-service using the web-service CA .pem file and record the server’s response.](#3-post-the-evaluation-project-declaration-to-the-web-service-using-the-web-service-ca-pem-file-and-record-the-servers-response)
+  - [4. Check whether the POST was successful by looking for HTTP code 200 or 201. If not, then the POST command failed.](#4-check-whether-the-post-was-successful-by-looking-for-http-code-200-or-201-if-not-then-the-post-command-failed)
+  - [5. Identify the job location URL.](#5-identify-the-job-location-url)
+  - [6. Monitor the status of the job.](#6-monitor-the-status-of-the-job)
+  - [7. Immediately after the evaluation, obtain the evaluation outputs.](#7-immediately-after-the-evaluation-obtain-the-evaluation-outputs)
+  - [8. Clean up after yourself by deleting the output from the COWRES.](#8-clean-up-after-yourself-by-deleting-the-output-from-the-cowres)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 Calls to a WRES web-service instance can be made from the command-line, using `curl` for example, and by “machine” users, such as scripts, other software, and so on. General instructions are provided below for how to interact with a WRES web-service in order to post an evaluation, monitor for success, and get the outputs afterwards. Examples of such interactions are provided in the following scripts:
 
 -   [bash using `curl`](https://github.com/NOAA-OWP/wres/blob/master/scripts/helper/bash/wres_caller.sh)

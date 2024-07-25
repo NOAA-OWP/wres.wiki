@@ -1,3 +1,18 @@
+# Table of Contents
+
+- [When should I use the WRES standalone application?](#when-should-i-use-the-wres-standalone-application)
+- [Where can I download the WRES standalone application?](#where-can-i-download-the-wres-standalone-application)
+- [How can I validate the download?](#how-can-i-validate-the-download)
+- [How do I install the WRES locally?](#how-do-i-install-the-wres-locally)
+- [What if I want to clone the repository and build the WRES for local use?](#what-if-i-want-to-clone-the-repository-and-build-the-wres-for-local-use)
+  - [Running an example evaluation using system testing data available in the cloned repository.](#running-an-example-evaluation-using-system-testing-data-available-in-the-cloned-repository)
+- [Can I use the WRES standalone on an AWIPS machine?](#can-i-use-the-wres-standalone-on-an-awips-machine)
+- [How do I start the WRES?](#how-do-i-start-the-wres)
+- [How do I increase the memory or change other settings?](#how-do-i-increase-the-memory-or-change-other-settings)
+- [Can I run large evaluations in the WRES standalone application?](#can-i-run-large-evaluations-in-the-wres-standalone-application)
+- [Can I get support for the WRES standalone application?](#can-i-get-support-for-the-wres-standalone-application)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 # When should I use the WRES standalone application?
 
 If you have access to the Central OWP WRES (COWRES), almost never. There are many advantages of web services over locally installed programs. For example, new versions of the WRES will be distributed seamlessly and transparently to users of the COWRES without any interventions on their part (such as downloading the new version and installing it). Similarly, it is easier for us to support your use of the COWRES because we have access to all of the same information that you do and more (e.g., logs). In general, you will receive quicker and more accurate support when using the COWRES. Furthermore, the COWRES can retrieve time-series data from the Water Resources Data Service (WRDS), which cannot be used with the standalone application.

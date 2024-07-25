@@ -1,3 +1,9 @@
+# Table of Contents
+
+- [Metric listed by output type against input type](#metric-listed-by-output-type-against-input-type)
+- [Metric listed by input type against output type](#metric-listed-by-input-type-against-output-type)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 The metrics available within WRES are listed below. They are organized by input data type and output data type. The metric names should be declared without any leading hyphens, '-', or any of the qualifying information contained in brackets.			
 
 # Metric listed by output type against input type

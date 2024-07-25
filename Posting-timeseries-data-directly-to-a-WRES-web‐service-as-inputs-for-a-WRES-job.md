@@ -1,3 +1,22 @@
+# Table of Contents
+
+- [Which steps of [[Instructions for Programmatic Interaction with a WRES web-service]] are modified?](#which-steps-of-instructions-for-programmatic-interaction-with-a-wres-web-service-are-modified)
+  - [1. Prepare the evaluation project declaration.](#1-prepare-the-evaluation-project-declaration)
+  - [3. “POST” the evaluation project declaration to the web-service using the web-service CA .pem file and record the server’s response.](#3-post-the-evaluation-project-declaration-to-the-web-service-using-the-web-service-ca-pem-file-and-record-the-servers-response)
+- [Using fully functional `bash` and `Python` scripts, provided in [[WRES Scripts Usage Guide]], is recommended](#using-fully-functional-bash-and-python-scripts-provided-in-wres-scripts-usage-guide-is-recommended)
+- [Prepare the declaration by omitting the `sources` for data to be sent directly](#prepare-the-declaration-by-omitting-the-sources-for-data-to-be-sent-directly)
+  - [Can I include non-posted data when using this capability?](#can-i-include-non-posted-data-when-using-this-capability)
+- [Post the declaration to `https://.../job` as usual, but add the form parameter `postInput=true`](#post-the-declaration-to-httpsjob-as-usual-but-add-the-form-parameter-postinputtrue)
+  - [Post data to `.../job/{jobId}/input/left`, `.../job/{jobId}/input/right`, and/or `.../job/{jobId}/input/baseline`](#post-data-to-jobjobidinputleft-jobjobidinputright-andor-jobjobidinputbaseline)
+  - [What formats can I post?](#what-formats-can-i-post)
+  - [Does order of each post matter?](#does-order-of-each-post-matter)
+  - [Can I post concurrently?](#can-i-post-concurrently)
+- [Post to `.../job/{jobId}/input` with form parameter `postInputDone=true`](#post-to-jobjobidinput-with-form-parameter-postinputdonetrue)
+- [Monitor the job as usual, get output as usual, clean up as usual](#monitor-the-job-as-usual-get-output-as-usual-clean-up-as-usual)
+- [Is it possible to post the data so that it is kept after the evaluation completes successfully?](#is-it-possible-to-post-the-data-so-that-it-is-kept-after-the-evaluation-completes-successfully)
+- [Job state diagram for status shown at `.../job/{jobId}/status`](#job-state-diagram-for-status-shown-at-jobjobidstatus)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 A WRES web-service instance supports posting timeseries (evaluation inputs) directly to the service. This capability is only available when executing an evaluation from the command-line or programmatically (e.g., via a script or other software), as described in [[Instructions for Programmatic Interaction with a WRES web-service]]. 
 
 _NOTE: In all of the examples below, the WRES web-service URL is omitted and replaced with "...". To apply the example to your use case, replace the "..." in the examples with the appropriate web-service URL._

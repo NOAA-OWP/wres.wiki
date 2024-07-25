@@ -1,3 +1,23 @@
+# Table of Contents
+
+- [Time Scale and Rescaling Time Series](#time-scale-and-rescaling-time-series)
+  - [What is a time scale?](#what-is-a-time-scale)
+  - [What is rescaling?](#what-is-rescaling)
+  - [How does the WRES represent a time scale?](#how-does-the-wres-represent-a-time-scale)
+  - [How do I declare time scale information?](#how-do-i-declare-time-scale-information)
+    - [How do I declare an instantaneous time scale?](#how-do-i-declare-an-instantaneous-time-scale)
+    - [How do I declare an evaluation time scale that spans a fixed interval?](#how-do-i-declare-an-evaluation-time-scale-that-spans-a-fixed-interval)
+  - [When do I need to declare a time scale for a dataset?](#when-do-i-need-to-declare-a-time-scale-for-a-dataset)
+  - [When do I need to declare an evaluation `time_scale`?](#when-do-i-need-to-declare-an-evaluation-time_scale)
+  - [Can I control how values overlap when declaring an evaluation `time_scale`?](#can-i-control-how-values-overlap-when-declaring-an-evaluation-time_scale)
+  - [Can I use rescaling to convert from flow to volume?](#can-i-use-rescaling-to-convert-from-flow-to-volume)
+  - [Which time-series data formats support time scale information?](#which-time-series-data-formats-support-time-scale-information)
+  - [Does the WRES make any simplifying assumptions about time scale?](#does-the-wres-make-any-simplifying-assumptions-about-time-scale)
+  - [What assumptions and limitations apply when rescaling?](#what-assumptions-and-limitations-apply-when-rescaling)
+  - [Can I relax any of the assumptions imposed on rescaling (e.g., to allow for missing data)?](#can-i-relax-any-of-the-assumptions-imposed-on-rescaling-eg-to-allow-for-missing-data)
+  - [What does this error message actually mean?!](#what-does-this-error-message-actually-mean)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 # Time Scale and Rescaling Time Series
 
 ## What is a time scale?

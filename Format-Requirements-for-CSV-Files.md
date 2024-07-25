@@ -1,3 +1,15 @@
+# Table of Contents
+
+- [Format Requirements for Comma Separated Values (CSV) Files](#format-requirements-for-comma-separated-values-csv-files)
+  - [Single-valued Forecasts](#single-valued-forecasts)
+  - [Ensemble Forecasts](#ensemble-forecasts)
+  - [Observations and Simulations](#observations-and-simulations)
+  - [Order and Grouping of Rows](#order-and-grouping-of-rows)
+  - [Geometry metadata](#geometry-metadata)
+  - [Encoding and end-of-line characters](#encoding-and-end-of-line-characters)
+  - [Time scale metadata](#time-scale-metadata)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 # Format Requirements for Comma Separated Values (CSV) Files
 
 The WRES can read WRES-compliant CSV files for input data for an evaluation. For how to declare the use of a .csv file, see [[Declaration Language]]. In describing the file format, below, note that <u>all datetimes within a CSV must be in GMT</u> (also known as Zulu time or `Z`).

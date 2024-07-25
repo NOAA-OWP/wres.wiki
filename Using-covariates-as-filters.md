@@ -1,5 +1,14 @@
+# Table of Contents
+
+- [What is a covariate?](#what-is-a-covariate)
+- [What covariates can I declare?](#what-covariates-can-i-declare)
+- [How are covariate datasets cross-referenced with the evaluation pairs?](#how-are-covariate-datasets-cross-referenced-with-the-evaluation-pairs)
+- [What filters can I impose on covariates?](#what-filters-can-i-impose-on-covariates)
+- [How do I declare covariates?](#how-do-i-declare-covariates)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 <a name="what-is-a-covariate"></a>
-# 1. What is a covariate?
+# What is a covariate?
 
 A covariate is a separate dataset that varies alongside the main
 evaluation datasets (`observed`, `predicted` and `baseline`) and is used
@@ -12,7 +21,7 @@ locations and timescale as the temperature forecasts. In this example,
 the “covariate” dataset is the observed precipitation.
 
 <a name="what-covariates-can-i-declare"></a>
-# 2. What covariates can I declare?
+# What covariates can I declare?
 
 As of WRES v6.23, covariate datasets may be declared for:
 
@@ -34,7 +43,7 @@ The `name` of each `variable` is required when:
 Otherwise, the variable name can be inferred from the data.
 
 <a name="how-are-covariate-datasets-cross-referenced-with-the-evaluation-pairs"></a>
-# 3. How are covariate datasets cross-referenced with the evaluation pairs?
+# How are covariate datasets cross-referenced with the evaluation pairs?
 
 When cross-referencing the covariate datasets with the evaluation pairs
 by location or geographic feature, it is required that each covariate
@@ -64,7 +73,7 @@ precipitation covariate is properly rescaled when required (e.g., if the
 time-series data of observed precipitation contains 6-hourly totals).
 
 <a name="what-filters-can-i-impose-on-covariates"></a>
-# 4. What filters can I impose on covariates?
+# What filters can I impose on covariates?
 
 Covariates are used to filter the evaluation pairs, including the pairs
 of `observed` and `predicted` values and, where applicable, the pairs of
@@ -94,7 +103,7 @@ not possible to declare a `minimum` or `maximum` value that varies with
 location. Future iterations of the software may relax these constraints.
 
 <a name="how-do-i-declare-covariates"></a>
-# 5. How do I declare covariates?
+# How do I declare covariates?
 
 See [How do I declare covariate
 datasets?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#52-how-do-i-declare-covariate-datasets) on the [Declaration Language](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language) page.

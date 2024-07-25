@@ -1,3 +1,20 @@
+# Table of Contents
+
+- [1. POST the Evaluation Job](#1-post-the-evaluation-job)
+  - [Import the appropriate WRES web-service certificate authority .pem file into the web client to be used to run WRES.](#import-the-appropriate-wres-web-service-certificate-authority-pem-file-into-the-web-client-to-be-used-to-run-wres)
+  - [a) Use a browser to navigate to the WRES web-service landing page.](#a-use-a-browser-to-navigate-to-the-wres-web-service-landing-page)
+  - [b) Fill in the fields of the web interface.](#b-fill-in-the-fields-of-the-web-interface)
+  - [c) Click **Submit**.](#c-click-submit)
+- [2. Monitor the Evaluation Job Status](#2-monitor-the-evaluation-job-status)
+- [3. Obtain the WRES Output Verification Statistics](#3-obtain-the-wres-output-verification-statistics)
+  - [a) On your local system, create a directory to contain the output that will be gathered.](#a-on-your-local-system-create-a-directory-to-contain-the-output-that-will-be-gathered)
+  - [b) Download the latest WRES web-service certificate authority .pem file to the output directory or identify where the file already exists on your system.](#b-download-the-latest-wres-web-service-certificate-authority-pem-file-to-the-output-directory-or-identify-where-the-file-already-exists-on-your-system)
+  - [c) Download the output files.](#c-download-the-output-files)
+    - [Example of Programmatic Download Using `curl`](#example-of-programmatic-download-using-curl)
+- [4. Close the Evaluation and Cleanup After Yourself](#4-close-the-evaluation-and-cleanup-after-yourself)
+- [What if I need to report an issue related to a particular WRES web-service evaluation?](#what-if-i-need-to-report-an-issue-related-to-a-particular-wres-web-service-evaluation)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 For instructions on interacting with a WRES web-service through the command-line or via scripts or software, see [[Instructions for Programmatic Interaction with a WRES web-service]]. These instructions are for a human user to interact with the WRES web-service mostly through a browser.
 
 # 1. POST the Evaluation Job

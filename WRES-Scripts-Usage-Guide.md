@@ -1,3 +1,16 @@
+# Table of Contents
+
+- [Overview](#overview)
+  - [Where can I find the scripts?](#where-can-i-find-the-scripts)
+  - [What are the general usage instructions?](#what-are-the-general-usage-instructions)
+    - [Flags](#flags)
+    - [Required information](#required-information)
+    - [Examples (using bash)](#examples-using-bash)
+      - [If posting custom evaluation data sets to the WRES web-service, be sure to prepare the YAML declaration accordingly](#if-posting-custom-evaluation-data-sets-to-the-wres-web-service-be-sure-to-prepare-the-yaml-declaration-accordingly)
+- [Troubleshooting](#troubleshooting)
+  - [Missing Python packages](#missing-python-packages)
+<!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
+
 # Overview
 
 The WRES team has created Python and bash scripts that allow for easier interaction with a WRES wres-service implementation, such as the Central OWP WRES (COWRES) hosted at the National Water Center in Alabama. Both scripts employ the same command-line options. 
