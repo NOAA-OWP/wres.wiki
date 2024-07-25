@@ -57,6 +57,20 @@ While the WRES does not require installation, it does have one dependency. Speci
 
 If the command is not found or the major version is lower than 17, as illustrated above, you will need to ask your system administrator to install the JRE 17 or higher.
 
+# What if I want to clone the repository and build the WRES for local use?
+
+To build WRES for local use, clone the repository, and run the following commands in your preferred terminal from the root directory of the clone (use `gradlew.bat` on a Windows machine):
+
+    ./gradlew check javadoc installDist
+
+This is similar to unzipping the production distribution zip locally. The WRES software will be installed in `build/install/wres` directory, as if unzipped; specifically the same @wres@ and @wres.bat@ files will be found in the `bin` subdirectory.
+
+## Running an example evaluation using system testing data available in the cloned repository.
+
+One advantage of using a clone is that a large number of system test scenarios are available as example evaluations. The simplest, and very small, example system test scenario with data in the repository is `scenario500`. Once the software has been installed locally, running the following command (use `wres.bat` on a Windows machine) will execute the `scenario500` example using the executable you have created (this assumes you are running from the `[WRES clone]/build/install/wres` directory):
+
+    bin/wres ../../../systests/scenario500/evaluation.yml
+
 # Can I use the WRES standalone on an AWIPS machine?
 
 No. However, the COWRES is available from RFC AWIPS machines; it has been whitelisted through the AWIPS Firewall. Hence, you should have no need to run the WRES as a standalone application within AWIPS; just use the COWRES.
