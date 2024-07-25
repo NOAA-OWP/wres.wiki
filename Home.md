@@ -24,7 +24,9 @@ See [[Instructions for Using WRES]]. This wiki will redirect you to other wikis,
 
 ## What if I just want to download a release and run the WRES as a command-line application?
 
-Running the WRES as a command-line application, described in [[Obtaining and using the WRES as a standalone application]], may be the simplest way to execute the software. Instructions are summarized below. However, this is less efficient than a central (cluster) deployment because each instance must be deployed, managed, updated and supported separately. **If a web-service instance is available, it is _highly_ recommended that you use it.** 
+Running the WRES as a command-line application, described in [[Obtaining and using the WRES as a standalone application]], may be the simplest way to execute the software. Instructions are summarized below. However, this is less efficient than a central (cluster) deployment because each instance must be deployed, managed, updated and supported separately. 
+
+**If a web-service instance is available, such as the COWRES, it is _highly_ recommended that you use it.** 
 
 ### 1. Make sure you have the correct version of Java, which must be Java 17 or higher.
 
