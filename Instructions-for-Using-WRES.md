@@ -34,6 +34,7 @@ _NOTE: Any WRES web-service has a URL, which is noted as its `web-service URL` i
 
 As appropriate, the different options, above, are referenced below, particularly when the specific instructions differ depending on the option used.
 
+<a name="scope-the-evaluation-to-be-performed"></a>
 # 1. Scope the Evaluation to be Performed
 
 The user must begin by identifying and designing the evaluation to perform. For introductory resources on forecast verification, see [[Introductory Resources on Forecast Verification]].
@@ -96,6 +97,7 @@ Those other aspects include:
 -   **Whether the results are to be summarized over features or features groups.** For further details, see [[Evaluation summary statistics]].
 -   **The outputs desired.** Outputs can include ASCII Comma Separated Value (CSV) files; 2-D chart PNG files; pairs CSV files; and NetCDF files. See [[Instructions for Using WRES#5 Examine the WRES Output Verification Statistics]].
 
+<a name="prepare-the-data"></a>
 # 2. Prepare the Data
 
 The user must identify the data necessary for their evaluation. There are four types of data that can be supplied to WRES for an evaluation:
@@ -117,6 +119,7 @@ The data for all sources can either be,
 
 Custom `observed`, `predicted`, and `baseline` data (<u>not</u> `covariates` data) can be posted directly to a WRES web-service; see below. However, for "other" data, such as thresholds, the WRES web-service does not yet support posting. In those cases, the only option is to place the data local to the web-service or make it accessible online. For the COWRES, that will require WRES team assistance; please contact the WRES team through an appropriate ticket.
 
+<a name="prepare-the-wres-project-declaration"></a>
 # 3. Prepare the WRES Project Declaration
 
 Declaration of an evaluation project is described in the wiki, [[Declaration language]]. 
@@ -133,6 +136,7 @@ Posting a declaration to be checked can be done using a tool such as `curl` or s
 
 Replace "..." with the wres-service URL and make sure to employ an appropriate certificate authority .pem file for authenticating the web-service.
 
+<a name="execute-the-wres-project-and-gather-the-results"></a>
 # 4. Execute the WRES Project and Gather the Results
 
 An evaluation can be executed using a downloaded WRES command-line application, a long-running local-server, or through a WRES web-service for those who have access to one. Each is described below.
@@ -153,6 +157,7 @@ Fully functional Python and bash scripts are available to support programmatic i
 
 Instructions for a human to conduct an evaluation through interactions with a WRES web-service landing page and using command-line tools, such as `curl`, to obtain the output statistics are provided in [[Instructions for Human Interaction with a WRES Web-service]].
 
+<a name="examine-the-wres-output-verification-statistics"></a>
 # 5. Examine the WRES Output Verification Statistics
 
 With the output gathered, it must then be interpreted. The user should also identify if different or additional outputs are required; in other words, if another execution of WRES is needed.
@@ -165,10 +170,12 @@ To support this examination, the WRES includes a variety of graphical and numeri
 -   Scalable Vector Graphics (SVG; declaration `svg`; file extension: `.svg`)
 -   Protocol Buffers (Protobuf; declaration `protobuf`; file extension: `.pb3`)
 
+<a name="repeat-previous-steps-as-needed"></a>
 # 6. Repeat Previous Steps as Needed
 
 If another execution of WRES is required, then return to Step 3, as appropriate. If additional data is required, return to Step 2.
 
+<a name="final-clean-up"></a>
 # 7. Final Clean Up
 
 This step is particularly important for those using a WRES web-service to run the evaluation. While a command-line application or local-server run on the user's machine, so that the user has control over disk usage and system resources, the web-service is typically remote and not available for the user to directly interact with. The WRES web-service, therefore, has mechanisms to control use of system resources. Specifically:
