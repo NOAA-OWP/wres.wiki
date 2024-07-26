@@ -28,11 +28,11 @@ Put simply, if the sampling uncertainties are large, your evaluations may be uni
 
 For example, consider the following evaluation of ensemble streamflow forecasts from the Hydrologic Ensemble Forecast Service (HEFS). The forecasts were evaluated for a 15-year period from 1985-1999 and for each of five, 3-year, sub-periods, in order to examine the variation in skill for different sub-samples of the overall dataset. As shown below, there is significant variation in skill within the overall period. To illustrate the practical significance of these variations, a further evaluation was conducted with a much older (c. 15-year) version of the meteorological forecast model used to force the HEFS. As indicated below, the improvement in skill from ~15-years of meteorological model development, which is represented by the red shaded area, is easily exceeded by the sampling variation between the 5-year sub-periods for the most recent model, which is represented by the blue area. In short, when using small datasets, the decision-making power of those datasets may be substantially weakened, to the extent that improvements from several years of model upgrades cannot be reliably detected, let alone a single model upgrade.
 
-\[\[images/sampling_uncertainty_assessment/s1.png\]\]
+[[images/sampling_uncertainty_assessment/s1.png]]
 
 However, when using a large reforecast dataset (in this case, 1985-1999) and explicitly assessing the sampling uncertainties, there is a greater opportunity to show that the improvements in skill are statistically significant or that the model upgrades are providing value-for-money. As indicated below, when calculating the sampling uncertainties explicitly, it can be shown that a more recent version of the HEFS significantly outperforms a much older version. This improvement in skill generally accrues at later forecast lead times because the hydrologic response to meteorological forcing is lagged, i.e., takes some time to “wash through”, depending on basin characteristics (e.g., fast vs. slow responding).
 
-\[\[images/sampling_uncertainty_assessment/s2.png\]\]
+[[images/sampling_uncertainty_assessment/s2.png]]
 
 Unless you calculate the sampling uncertainties explicitly, you are relying on experience to know when your statistics are informative. Can you rely on experience alone? Perhaps, if you have a lot of experience, but there are several factors that influence the amount of sampling uncertainty in a statistic, which can make it difficult to predict. In particular, the amount of sampling uncertainty will depend on the relationship between adjacent samples, assuming those samples are collected at adjacent times or locations. Consider a slow-responding river, where many samples of river stage are taken over a short period, say a few hours. Most likely, these samples will show very similar values. In general, adjacent samples have less unique insight or “statistical power” than samples taken far apart.
 
@@ -42,7 +42,7 @@ There are several other factors that influence the amount of sampling uncertaint
 
 # Can WRES help me to calculate the sampling uncertainties?
 
-Yes. As of v6.16, the WRES has a feature that will calculate the sampling uncertainties for evaluation statistics using a “resampling” technique, known as the “stationary bootstrap”, [How does the stationary bootstrap work?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#8-how-does-the-stationary-bootstrap-work). The sampling uncertainties will be calculated on request. Here is an example of the declaration to use:
+Yes. As of v6.16, the WRES has a feature that will calculate the sampling uncertainties for evaluation statistics using a “resampling” technique, known as the “stationary bootstrap”, [[How-does-the-stationary-bootstrap-work?]]. The sampling uncertainties will be calculated on request. Here is an example of the declaration to use:
 
 ``` yml
 sampling_uncertainty:
@@ -52,11 +52,11 @@ sampling_uncertainty:
 
 As noted above, every sample statistic has a “sampling distribution”. The sampling distribution identifies every possible value the statistic could take and the probabilities associated with them (or, strictly speaking, the probabilities associated with intervals of values). Consider a probability distribution curve, such as the normal distribution curve. When attempting to reproduce this distribution with a sample, you might draw a histogram of the sample, which approximates this curve. As the sample size increases, the approximation will improve and the histogram will become closer to the bell-shaped curve of the normal distribution. In this context, the `sample_size` represents the accuracy with which the sampling uncertainty is calculated. This is simply a parameter of the technique used to calculate the sampling uncertainty and should not be confused with the number of paired values in your dataset (which is also a “sample size” and partly determines the amount of sampling uncertainty).
 
-As the `sample_size` increases, the quality of the estimate (of the sampling uncertainty) will improve, but this comes with a cost too. Each extra sample requires that your pairs of predictions and observations are resampled and the statistic computed afresh. Thus, when asking for a `sample_size` of 1000, this is akin to asking for the evaluation to be repeated 1000 times (not the portion concerned with gathering and reading data, but the metric calculations). In short, this number should be chosen carefully and guidance is provided in [Is sampling uncertainty expensive to calculate?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#5-is-sampling-uncertainty-expensive-to-calculate).
+As the `sample_size` increases, the quality of the estimate (of the sampling uncertainty) will improve, but this comes with a cost too. Each extra sample requires that your pairs of predictions and observations are resampled and the statistic computed afresh. Thus, when asking for a `sample_size` of 1000, this is akin to asking for the evaluation to be repeated 1000 times (not the portion concerned with gathering and reading data, but the metric calculations). In short, this number should be chosen carefully and guidance is provided in [[Is sampling uncertainty expensive to calculate?]].
 
 The `quantiles` is simply a list of values that are greater than zero and less than one. Each value corresponds to a position within the sampling distribution and can be used to declare the width of the error bars you’d like to calculate. For example, `[0.05,0.95]` will calculate the 0.05 and 0.95 quantile positions or 5th and 95th percentiles of the sampling distribution of each statistic. When choosing two or more quantiles and declaring graphics formats, these quantiles will be drawn as error bars in the graphics (when you declare more than two quantiles, the WRES will always draw the outermost quantiles). For example:
 
-\[\[images/sampling_uncertainty_assessment/DRRC2HSF_DRRC2HSF_HEFS_BIAS_FRACTION.png\]\]
+[[images/sampling_uncertainty_assessment/DRRC2HSF_DRRC2HSF_HEFS_BIAS_FRACTION.png]]
 
 # Is sampling uncertainty expensive to calculate?
 
@@ -68,7 +68,7 @@ Based on theory and some experience, we recommend a sample size of **around 1000
 
 # Can I calculate sampling uncertainties for summary statistics?
 
-No. Further information about summary statistics is available here: [Evaluation summary statistics](https://github.com/NOAA-OWP/wres/wiki/Evaluation-summary-statistics).
+No. Further information about summary statistics is available here: [[Evaluation summary statistics]].
 
 First, summary statistics are generally descriptive. In other words, they are not intended to make inferences about a broader population, they are simply describing a population. For example, an administrative region, such as a River Forecast Center (RFC), is composed of many hydrologic basins. When the evaluation statistics are summarized across all basins within an RFC, there is no uncertainty related to the sampling of basins because no basins are sampled (rather, the population of basins is being described).
 
@@ -78,7 +78,7 @@ In practice, these sampling uncertainties are difficult to quantify because they
 
 # Are there any limitations of the estimates?
 
-The sampling uncertainties are estimated with a resampling technique, known as the stationary bootstrap, [How does the stationary bootstrap work?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#8-how-does-the-stationary-bootstrap-work). The technique itself makes several assumptions and its implementation within the WRES introduces several further assumptions for practicality. In general, the estimates should be reliable when the `sample_size` is adequately large and the assumptions are met. Equally, if the assumptions are not met, the estimates will be less reliable.
+The sampling uncertainties are estimated with a resampling technique, known as the stationary bootstrap, [[How does the stationary bootstrap work?]]. The technique itself makes several assumptions and its implementation within the WRES introduces several further assumptions for practicality. In general, the estimates should be reliable when the `sample_size` is adequately large and the assumptions are met. Equally, if the assumptions are not met, the estimates will be less reliable.
 
 First, resampling a dataset cannot generate any more variability than the variability contained within the original dataset. Specifically, each resampled dataset is generated by resampling *with replacement*, which means that every original value is eligible to be resampled each time. This will not generate any new paired values, it will simply resample from the existing paired values. A particular resample may not contain every value from the original dataset (indeed, there would be no sampling uncertainty if it reproduced the original dataset each time). However, it is impossible for a resampled dataset to contain any values that are not in the original dataset. The most extreme observations and predictions in the original dataset will remain the most extreme observations and predictions in each resampled dataset (and they may not be contained in several of the resampled datasets). Consequently, when the sample sizes are very small (e.g., a few tens of samples or smaller), the statistics may have very large sampling uncertainties and, furthermore, the sampling uncertainties will be harder to estimate reliably. By definition, if a dataset contains a single sample, that dataset will contain zero sampling uncertainty according to resampling, which is clearly untrue. To mitigate this, you may choose to only calculate statistics when a `minimum_sample_size` is met. For example:
 
@@ -101,7 +101,7 @@ Third, when resampling the paired data, the WRES invokes several “special” a
 
 # How does the stationary bootstrap work?
 
-The technique implemented in WRES is adapted from `Politis, D. N. and Romano, J. P. (1994)` (see [Where can I learn more about the stationary bootstrap?](https://github.com/NOAA-OWP/wres/wiki/Sampling-uncertainty-assessment#where-can-i-learn-more-about-the-stationary-bootstrap).
+The technique implemented in WRES is adapted from `Politis, D. N. and Romano, J. P. (1994)` (see [[Where can I learn more about the stationary bootstrap?]].
 
 Consider a time-series, with valid times, `v=1,...,V`, and lead durations, `w=1,...,W`. The time-series values always contain pairs of predictions and verifying observations, which are omitted from this notation. Each time-series contains a reference time or issued time (we assume one, for simplicity) and the difference between the issued time and each valid time is a lead duration. When the predicted values are observations, simulations or analyses, each lead duration is zero: t <sub>1,0</sub>,…,t <sub>V,0</sub> because the issued times and valid times are identical. When the predicted values are forecasts, each lead duration increments in a regular sequence: t <sub>1,1</sub>,…,t <sub>V,W</sub>.
 
