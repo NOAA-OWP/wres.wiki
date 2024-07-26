@@ -85,6 +85,6 @@ Upon “COMPLETED_REPORTED_SUCCESS”, the output will be available underneath o
 
 Immediately after the evaluation, download all files within that folder.
 
-## 8. Clean up after yourself by deleting the output from the COWRES.
+## 8. Clean up after yourself by deleting the output from the web service.
 
 All files beneath the output folder must be removed to free up those resources. This is done by posting a "DELETE" request to the output endpoint in the above step.
