@@ -42,7 +42,7 @@ There are several other factors that influence the amount of sampling uncertaint
 
 # Can WRES help me to calculate the sampling uncertainties?
 
-Yes. As of v6.16, the WRES has a feature that will calculate the sampling uncertainties for evaluation statistics using a “resampling” technique, known as the “stationary bootstrap”, [LINK](#How-does-the-stationary-bootstrap-work?). The sampling uncertainties will be calculated on request. Here is an example of the declaration to use:
+Yes. As of v6.16, the WRES has a feature that will calculate the sampling uncertainties for evaluation statistics using a “resampling” technique, known as the “stationary bootstrap”, [How does the stationary bootstrap work?](#how-does-the-stationary-bootstrap-work). The sampling uncertainties will be calculated on request. Here is an example of the declaration to use:
 
 ``` yml
 sampling_uncertainty:
