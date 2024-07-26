@@ -10,7 +10,7 @@
   - [5. Identify the job location URL.](#5-identify-the-job-location-url)
   - [6. Monitor the status of the job.](#6-monitor-the-status-of-the-job)
   - [7. Immediately after the evaluation, obtain the evaluation outputs.](#7-immediately-after-the-evaluation-obtain-the-evaluation-outputs)
-  - [8. Clean up after yourself by deleting the output from the COWRES.](#8-clean-up-after-yourself-by-deleting-the-output-from-the-cowres)
+  - [8. Clean up after yourself by deleting the output from the web service.](#8-clean-up-after-yourself-by-deleting-the-output-from-the-cowres)
 <!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
 
 Calls to a WRES web-service instance can be made from the command-line, using `curl` for example, and by “machine” users, such as scripts, other software, and so on. General instructions are provided below for how to interact with a WRES web-service in order to post an evaluation, monitor for success, and get the outputs afterwards. Examples of such interactions are provided in the following scripts:
