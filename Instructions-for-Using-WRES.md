@@ -95,7 +95,7 @@ Those other aspects include:
 -   **The metrics desired.** For a list of available metrics, see the [[List of Metrics Available]].
 -   **Whether to calculate the sampling uncertainties**. For further details see [[Sampling uncertainty assessment]].
 -   **Whether the results are to be summarized over features or features groups.** For further details, see [[Evaluation summary statistics]].
--   **The outputs desired.** Outputs can include ASCII Comma Separated Value (CSV) files; 2-D chart PNG files; pairs CSV files; and NetCDF files. See [[Instructions for Using WRES#5 Examine the WRES Output Verification Statistics]].
+-   **The outputs desired.** Outputs can include ASCII Comma Separated Value (CSV) files; 2-D chart PNG files; pairs CSV files; and NetCDF files. See [[Instructions for Using WRES#Examine the WRES Output Verification Statistics]].
 
 <a name="prepare-the-data"></a>
 # 2. Prepare the Data
