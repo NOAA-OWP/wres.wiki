@@ -137,7 +137,7 @@ The metrics available within WRES are listed below. They are organized by input 
 
 # Metric listed by input type against output type
 
-\* Difference metric is available for this metric.
+\* Difference metric is available for this metric when a `baseline` dataset is present (simply add the word `difference` to the metric name).
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
