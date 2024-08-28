@@ -164,9 +164,9 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="2047196827R1" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">2</div>
             </th>
-            <td class="s1" dir="ltr" rowspan="16">SINGLE VALUED</td>
+            <td class="s1" dir="ltr" rowspan="18">SINGLE VALUED</td>
             <td class="s2" dir="ltr">Bias Fraction*</td>
-            <td class="s3" dir="ltr" rowspan="17">SCORE</td>
+            <td class="s3" dir="ltr" rowspan="15">SCORE</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R2" style="height: 19px;" class="row-headers-background">
@@ -257,21 +257,19 @@ The metrics available within WRES are listed below. They are organized by input 
                <div class="row-header-wrapper" style="line-height: 19px">17</div>
             </th>
             <td class="s4" dir="ltr">Quantile-Quantile Diagram</td>
-            <td class="s5" dir="ltr">DIAGRAM</td>
+            <td class="s5" dir="ltr" rowspan="3">DIAGRAM</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R14" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">18</div>
             </th>
             <td class="s4" dir="ltr">Box Plot of Errors</td>
-            <td class="s5" dir="ltr">DIAGRAM</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R15" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">19</div>
             </th>
             <td class="s4" dir="ltr">Box Plot of Percentage Errors</td>
-            <td class="s5" dir="ltr">DIAGRAM</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R16" style="height: 19px;" class="row-headers-background">
@@ -383,15 +381,9 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="2047196827R32" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">36</div>
             </th>
-            <td class="s1" dir="ltr" rowspan="3">MULTICATEGORY</td>
+            <td class="s1" dir="ltr" rowspan="2">MULTICATEGORY</td>
             <td class="s2" dir="ltr">Contingency Table (2x2)</td>
-            <td class="s9" dir="ltr" rowspan="2">TABLE</td>
-         </tr>
-         <tr style="height: 19px">
-            <th id="2047196827R33" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">37</div>
-            </th>
-            <td class="s2" dir="ltr">Contingency Table (NxN)</td>
+            <td class="s9" dir="ltr" rowspan="1">TABLE</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R34" style="height: 19px;" class="row-headers-background">
