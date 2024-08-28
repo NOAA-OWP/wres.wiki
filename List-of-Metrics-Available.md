@@ -129,7 +129,6 @@ The metrics available within WRES are listed below. They are organized by input 
 
 **NOTES:**
 
-- When configuring "all valid" metrics, the valid metrics depend on whether the inputs are single-valued pairs or ensemble pairs and whether thresholds have been defined, as follows (for populated boxes):
 - Valid categories for ensemble pairs with thresholds defined: B3, D3, G3, B5, D5, G5, G7
 - Valid categories for ensemble pairs with no thresholds defined: B3, G3, B5, G5, G7
 - Valid categories for single-valued pairs with thresholds defined: B3, E3, F6
