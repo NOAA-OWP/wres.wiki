@@ -54,12 +54,12 @@ The metrics available within WRES are listed below. They are organized by input 
                <div class="row-header-wrapper" style="line-height: 19px">3</div>
             </th>
             <td class="s8" dir="ltr">SCORE (NUMBER)</td>
-            <td class="s9" dir="ltr">- bias fraction<br>- coefficient of determination<br>- pearson correlation coefficient<br>- index of agreement<br>- mean absolute error<br>- mean absolute error skill score<br>-mean error<br>- median error<br>-root mean square error<br>- root mean square error normalized<br>-volumetric efficiency<br>- sample size<br>- kling gupta efficiency<br>- mean square error<br>- mean square error skill score<span style="font-weight:normal;"> (Nash-Sutcliffe model efficiency coefficient)</span><br>- mean square error skill score normalized<br>minimum <span style="font-weight:normal;">(for each side of pairs)</span><br>- maximum<span style="font-weight:normal;"> (for each side of pairs)</span><br>- mean <span style="font-weight:normal;">(for each side of pairs)</span><br>- standard deviation <span style="font-weight:normal;">(for each side of pairs)</span></td>
+            <td class="s9" dir="ltr">- bias fraction<br>- bias fraction difference<br>- coefficient of determination<br>- coefficient of determination difference<br>- pearson correlation coefficient<br>-pearson correlation coefficient difference<br>- index of agreement<br>- index of agreement difference<br>- mean absolute error<br>- mean absolute error difference<br>- mean absolute error skill score<br>-mean error<br>- mean error difference<br>- median error<br>-median error difference<br>-root mean square error<br>- root mean square error difference<br>- root mean square error normalized<br>- root mean square error normalized difference<br>- sum of square error<br>- sum of square error difference<br>-volumetric efficiency<br>- volumetric efficiency difference<br>- sample size<br>- sample size difference<br>- kling gupta efficiency<br>- kling gupta efficiency difference<br>- mean square error<br>- mean square error difference<br>- mean square error skill score<span style="font-weight:normal;"> (Nash-Sutcliffe model efficiency coefficient)</span><br>- mean square error skill score normalized<br>minimum <span style="font-weight:normal;">(for each side of pairs)</span><br>- maximum<span style="font-weight:normal;"> (for each side of pairs)</span><br>- mean <span style="font-weight:normal;">(for each side of pairs)</span><br>- standard deviation <span style="font-weight:normal;">(for each side of pairs)</span></td>
             <td class="s10"></td>
-            <td class="s9" dir="ltr">- brier score<br>- brier skill score<br>- relative operating characteristic score</td>
-            <td class="s9" dir="ltr">- threat score <span style="font-weight:normal;">(a.k.a, critical success index)</span><br>- equitable threat score<br>- false alarm ratio<br>- frequency bias<br>- peirce skill score<br>- probability of detection<br>- probability of false detection<br></td>
+            <td class="s9" dir="ltr">- brier score<br>- brier score difference<br>- brier skill score<br>- relative operating characteristic score<br>- relative operating characteristic score difference</td>
+            <td class="s9" dir="ltr">- threat score <span style="font-weight:normal;">(a.k.a, critical success index)</span><br>- threat score difference<br>- equitable threat score<br>- equitable threat score difference<br>- false alarm ratio<br>- false alarm ratio difference<br>- frequency bias<br>- frequency bias difference<br>- peirce skill score<br>- peirce skill score difference<br>- probability of detection<br>- probability of detection difference<br>- probability of false detection<br>- probability of false detection difference</td>
             <td class="s9" dir="ltr">- peirce skill score</td>
-            <td class="s9" dir="ltr">- sample size<br>- continuous ranked probability score<br>- continuous ranked probability skill score</td>
+            <td class="s9" dir="ltr">- sample size<br>- sample size difference<br>- continuous ranked probability score<br>- continuous ranked probability score difference<br>- continuous ranked probability skill score</td>
          </tr>
          <tr style="height: 19px">
             <th id="836335295R5" style="height: 19px;" class="row-headers-background">
@@ -138,6 +138,8 @@ The metrics available within WRES are listed below. They are organized by input 
 
 # Metric listed by input type against output type
 
+\* Difference metric is available for this metric.
+
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
 <div class="ritz grid-container" dir="ltr">
@@ -163,69 +165,87 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="2047196827R1" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">2</div>
             </th>
-            <td class="s1" dir="ltr" rowspan="13">SINGLE VALUED</td>
-            <td class="s2" dir="ltr">Bias Fraction</td>
-            <td class="s3" dir="ltr" rowspan="12">SCORE</td>
+            <td class="s1" dir="ltr" rowspan="16">SINGLE VALUED</td>
+            <td class="s2" dir="ltr">Bias Fraction*</td>
+            <td class="s3" dir="ltr" rowspan="15">SCORE</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R2" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">3</div>
             </th>
-            <td class="s2" dir="ltr">Coefficient of Determination</td>
+            <td class="s2" dir="ltr">Coefficient of Determination*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R3" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">4</div>
             </th>
-            <td class="s2" dir="ltr">Pearson Correlation Coefficient</td>
+            <td class="s2" dir="ltr">Pearson Correlation Coefficient*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R4" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">5</div>
             </th>
-            <td class="s2" dir="ltr">Index of Agreement</td>
+            <td class="s2" dir="ltr">Index of Agreement*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R5" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">6</div>
             </th>
-            <td class="s2" dir="ltr">Mean Absolute Error</td>
+            <td class="s2" dir="ltr">Mean Absolute Error*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R6" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">7</div>
             </th>
-            <td class="s2" dir="ltr">Mean Error</td>
+            <td class="s2" dir="ltr">Mean Error*</td>
+         </tr>
+         <tr style="height: 19px">
+            <th id="2047196827R6" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">7</div>
+            </th>
+            <td class="s2" dir="ltr">Median Error*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R7" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">8</div>
             </th>
-            <td class="s2" dir="ltr">Root Mean Square Error</td>
+            <td class="s2" dir="ltr">Root Mean Square Error*</td>
+         </tr>
+         <tr style="height: 19px">
+            <th id="2047196827R7" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">8</div>
+            </th>
+            <td class="s2" dir="ltr">Root Mean Square Error Normalized*</td>
+         </tr>
+         <tr style="height: 19px">
+            <th id="2047196827R7" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">8</div>
+            </th>
+            <td class="s2" dir="ltr">Sum Square Error*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R8" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">9</div>
             </th>
-            <td class="s2" dir="ltr">Volumetric Efficiency</td>
+            <td class="s2" dir="ltr">Volumetric Efficiency*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R9" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">10</div>
             </th>
-            <td class="s2" dir="ltr">Sample Size</td>
+            <td class="s2" dir="ltr">Sample Size*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R10" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">11</div>
             </th>
-            <td class="s2" dir="ltr">Kling Gupta Efficiency</td>
+            <td class="s2" dir="ltr">Kling Gupta Efficiency*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R11" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">12</div>
             </th>
-            <td class="s2" dir="ltr">Mean Square Error</td>
+            <td class="s2" dir="ltr">Mean Square Error*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R12" style="height: 19px;" class="row-headers-background">
@@ -274,7 +294,7 @@ The metrics available within WRES are listed below. They are organized by input 
                <div class="row-header-wrapper" style="line-height: 19px">19</div>
             </th>
             <td class="s1" dir="ltr" rowspan="5">DISCRETE PROBABILITY</td>
-            <td class="s2" dir="ltr">Brier Score</td>
+            <td class="s2" dir="ltr">Brier Score*</td>
             <td class="s3" dir="ltr" rowspan="3">SCORE</td>
          </tr>
          <tr style="height: 19px">
@@ -287,7 +307,7 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="2047196827R20" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">21</div>
             </th>
-            <td class="s2" dir="ltr">Relative Operating Characteristic Score</td>
+            <td class="s2" dir="ltr">Relative Operating Characteristic Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R21" style="height: 19px;" class="row-headers-background">
@@ -306,39 +326,45 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="2047196827R23" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">24</div>
             </th>
-            <td class="s1" dir="ltr" rowspan="6">DICHOTOMOUS</td>
-            <td class="s2" dir="ltr">Critical Success Index</td>
-            <td class="s8" dir="ltr" rowspan="6">SCORE</td>
+            <td class="s1" dir="ltr" rowspan="7">DICHOTOMOUS</td>
+            <td class="s2" dir="ltr">Critical Success Index*</td>
+            <td class="s8" dir="ltr" rowspan="7">SCORE</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R24" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">25</div>
             </th>
-            <td class="s2" dir="ltr">Equitable Threat Score</td>
+            <td class="s2" dir="ltr">Threat Score*</td>
+         </tr>
+         <tr style="height: 19px">
+            <th id="2047196827R24" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">25</div>
+            </th>
+            <td class="s2" dir="ltr">Equitable Threat Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R25" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">26</div>
             </th>
-            <td class="s2" dir="ltr">Frequency Bias</td>
+            <td class="s2" dir="ltr">Frequency Bias*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R26" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">27</div>
             </th>
-            <td class="s2" dir="ltr">Peirce Skill Score</td>
+            <td class="s2" dir="ltr">Peirce Skill Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R27" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">28</div>
             </th>
-            <td class="s2" dir="ltr">Probability of Detection</td>
+            <td class="s2" dir="ltr">Probability of Detection*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R28" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">29</div>
             </th>
-            <td class="s4" dir="ltr">Probability of False Detection</td>
+            <td class="s4" dir="ltr">Probability of False Detection*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R29" style="height: 19px;" class="row-headers-background">
@@ -373,7 +399,7 @@ The metrics available within WRES are listed below. They are organized by input 
             <th id="2047196827R33" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">34</div>
             </th>
-            <td class="s2" dir="ltr">Continuous Ranked Probability Score</td>
+            <td class="s2" dir="ltr">Continuous Ranked Probability Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R34" style="height: 19px;" class="row-headers-background">
