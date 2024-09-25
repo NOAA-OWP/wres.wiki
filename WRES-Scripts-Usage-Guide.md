@@ -59,9 +59,9 @@ The following flag is only available in the Python version of the script:
 
 ### Required information
 
--   `-f`, `--filename`: All executions are tied to a evaluation declaration
--   `-u`, `--host`: The URL of the WRES web-service you want to leverage (defaults to `WRES_HOST_NAME` environment variable if not defined)
--   `-c`, `--cert`: The TLS certificate authority .pem used for authenticating that web-service (defaults to `WRES_CA_FILE` environment variable)
+-   `-f`, `--filename`: All executions are tied to a evaluation declaration.
+-   `-u`, `--host`: The URL of the WRES web-service you want to leverage (defaults to `WRES_HOST_NAME` environment variable if not defined).
+-   `-c`, `--cert`: The TLS certificate authority .pem used for authenticating that web-service (defaults to `WRES_CA_FILE` environment variable). For example, `cowres_dod_ca_chain.pem` is the certificate file used for accessing the COWRES, and that is available through the WRES User Support VLab project.
 
 ### Examples (using bash)
 
