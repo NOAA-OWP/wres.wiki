@@ -45,9 +45,9 @@ In the WRES repository:
 | `-u`, `--host` | The web-service URL (without the http/https prefix); defaults to the `WRES_HOST_NAME` environment variable. |
 | `-c`, `--cert` | The web-service CA .pem file to authenticate the WRES instance; defaults to `WRES_CA_FILE` environment variable. |
 | `-o`, `--output` | Directory where output is to be written in relation to directory calling the script from. |
-| `-l`, `--observed` | Data to post for the `observed` sources either one file or a directory. |
-| `-p`, `--predicted` | Data to post for the `predicted` sources either one file or a directory. |
-| `-b`, `--baseline` | Data to post for the `baseline` sources either one file or a directory. |
+| `-l`, `--observed` | Data to post for the `observed` sources either one file or a directory. Gzip compression is recommended. |
+| `-p`, `--predicted` | Data to post for the `predicted` sources either one file or a directory. Gzip compression is recommended. |
+| `-b`, `--baseline` | Data to post for the `baseline` sources either one file or a directory. Gzip compression is recommended. |
 | `-k`, `--keep_input` | Instruct COWRES to not remove posted data after evaluation is completed. |
 | `-s`, `--silent` | Suppresses additional logging produced by this script. |
 
@@ -73,11 +73,11 @@ The following flag is only available in the Python version of the script:
 
     `./wres_caller.sh --cert [web-service CA .pem] --host [web-service URL] -f testEvaluation.yml --observed path/to/observed_data_directory --predicted path/to/predicted_file.csv --baseline path/to/baseline_file_tarred_and_gzipped.tgz --output directory/to/store/output`
 
-#### If posting custom evaluation data sets to the WRES web-service, be sure gzip the files prior to posting
+### If posting custom evaluation data sets to the WRES web-service, be sure gzip the files prior to posting
 
 The WRES is able to read gzipped files and gzipped tarballs. Any file to be posted to the COWRES should be gzipped prior to posting in order to save bandwidth and save time waiting for the data to be sent and processed. Furthermore, it is recommended that groups of files be tarred, and then gzipped, prior to sending so that only one file needs to be posted. The WRES can parse through a tarball in order to read individual files appropriately.   
 
-#### If posting custom evaluation data sets to the WRES web-service, be sure to prepare the YAML declaration accordingly
+### If posting custom evaluation data sets to the WRES web-service, be sure to prepare the YAML declaration accordingly
 
 The `sources` entries for data to be posted must be omitted. For more information, see [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job#Prepare the declaration by omitting the sources for data to be sent directly]].
 
