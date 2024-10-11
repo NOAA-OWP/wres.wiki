@@ -73,6 +73,10 @@ The following flag is only available in the Python version of the script:
 
     `./wres_caller.sh --cert [web-service CA .pem] --host [web-service URL] -f testEvaluation.yml --observed path/to/observed_data_directory --predicted path/to/predicted_file.csv --baseline path/to/baseline_file_tarred_and_gzipped.tgz --output directory/to/store/output`
 
+#### If posting custom evaluation data sets to the WRES web-service, be sure gzip the files prior to posting
+
+The WRES is able to read gzipped files and gzipped tarballs. Any file to be posted to the COWRES should be gzipped prior to posting in order to save bandwidth and save time waiting for the data to be sent and processed. Furthermore, it is recommended that groups of files be tarred, and then gzipped, prior to sending so that only one file needs to be posted. The WRES can parse through a tarball in order to read individual files appropriately.   
+
 #### If posting custom evaluation data sets to the WRES web-service, be sure to prepare the YAML declaration accordingly
 
 The `sources` entries for data to be posted must be omitted. For more information, see [[Posting timeseries data directly to a WRES web‐service as inputs for a WRES job#Prepare the declaration by omitting the sources for data to be sent directly]].
