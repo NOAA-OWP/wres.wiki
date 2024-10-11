@@ -68,21 +68,23 @@ While the job status is `AWAITING_POSTS_OF_DATA`, the web-service will successfu
 
 ## Post data to `.../job/{jobId}/input/left`, `.../job/{jobId}/input/right`, and/or `.../job/{jobId}/input/baseline`
 
+**It is _highly_ recommend that files of data be gzipped prior to posting to save bandwidth and time during the posting process.**
+
 For each timeseries document (or blob), post to the corresponding dataset under the job’s `input` URL <u>as `multipart/form-data`</u>, with the data in the `data` variable.
 
 -   For `observed` data, use `.../job/{jobId}/input/left`
 -   For `predicted` data, use `.../job/{jobId}/input/right`
 -   For (optional) `baseline` data, use `.../job/{jobId}/input/baseline`
 
-For example, the following `curl` commands will post the file `test2_data/DRRC2QINE.xml` for the `observed` (or `left`) source and `test2_data/right_data.tgz` for the `predicted` (or `right`) source (note that the `-F` option posts the data as `multipart/form-data`):
+For example, the following `curl` commands will post the file `test2_data/DRRC2QINE.xml.gz (gzipped XML)` for the `observed` (or `left`) source and `test2_data/right_data.tgz` (a gzipped tarball) for the `predicted` (or `right`) source (note that the `-F` option posts the data as `multipart/form-data`):
 
-    curl -v --cacert [web-service CA .pem] -F data=@test2_data/DRRC2QINE.xml https://.../job/{jobId}/input/left  
+    curl -v --cacert [web-service CA .pem] -F data=@test2_data/DRRC2QINE.xml.gz https://.../job/{jobId}/input/left  
     curl -v --cacert [web-service CA .pem] -F data=@test2_data/right_data.tgz https://.../job/{jobId}/input/right
 
 To post data using Python and the `requests` library, be sure to post the data using the `files` parameter to ensure it is posted as `multipart/form-data`. For example:
 
 ```python
-    input_file = "input_data.csv" 
+    input_file = "input_data.csv.gz" 
     right = open(input_file, "rb")
     data_post_response = requests.post( url=job_location + "/input/right",
                                         verify = wres_ca_file,
@@ -91,7 +93,9 @@ To post data using Python and the `requests` library, be sure to post the data u
 
 ## What formats can I post?
 
-Any simple formats supported by core WRES as described in [[Instructions for Using WRES#Available-Evaluation-Data]]. A simple format for the purpose of this guide has one or more timeseries per document (or blob). The data can also be gzipped or tarred and then gzipped.
+Any simple formats supported by core WRES as described in [[Instructions for Using WRES#Available-Evaluation-Data]]. A simple format for the purpose of this guide has one or more timeseries per document (or blob). 
+
+As stated above, any posted data should be gzipped prior to sending. The WRES is able to read individually gzipped files and gzipped tarballs when ingesting data. Using gzip will reduce the amount of data sent "over the wire", sometimes dramatically if its plain ASCII such as with XML files, and that in turn could reduce time waiting for data to be posted.
 
 ## Does order of each post matter?
 
