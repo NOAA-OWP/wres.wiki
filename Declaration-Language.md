@@ -949,7 +949,7 @@ Here, pools `rp1` through `rp7` each contain one forecast and pool `rp8` contain
 <a name="can-i-declare-an-irregular-sequence-of-temporal-pools"></a>
 ## 9.3 Can I declare an irregular sequence of temporal pools?
 
-Yes, an explicit or irregular sequence of pools may be declared using `time_pools`. These pools can be declared instead of, or in addition to, a regular sequence. For example, the following declaration contains a regular sequence of `lead_time_pools` than span 0 to 120 hours, every 6 hours, as well as an explicit pool that spans 0 to 5 days.
+Yes, an explicit or irregular sequence of pools may be declared using `time_pools`. These pools can be declared instead of, or in addition to, a regular sequence. For example, the following declaration contains a regular sequence of `lead_time_pools` that span 0 to 120 hours, every 6 hours, as well as an explicit pool that spans 0 to 5 days.
 
 ```yaml
 lead_time_pools:
@@ -982,7 +982,7 @@ time_pools:
       maximum: 1995-03-29T06:00:00Z
 ```
 
-For consistency with pools that are declared in a regular sequence, the `minimum` is always _exclusive_, whereas the `maximum` is inclusive.
+For consistency with pools that are declared in a regular sequence, the `minimum` is always _exclusive_, whereas the `maximum` is inclusive. This allows for pools to overlap on a common boundary, which is more intuitive to declare, without the same time-series events falling into two separate pools, which is generally unintended/undesirable. However, in all contexts other than `time_pools`, the `minimum` and `maximum` values are inclusive.
 
 <a name="how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation"></a>
 ## 9.4 How can I pool spatially, over the geographic features of an evaluation?
