@@ -14,6 +14,7 @@
   - [4.4. What if I don’t know the relationship between different geographic features?](#44-what-if-i-dont-know-the-relationship-between-different-geographic-features)
   - [4.5. How do I declare a region to evaluate without listing all of the features within it?](#45-how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it)
   - [4.6. How do I declare a spatial mask to evaluate only a subset of features?](#46-how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)
+  - [4.7. How do I declare a datum offset for each feature?](#47-how-do-i-declare-a-datum-offset-for-each-feature)
 - [5. How do I filter the time-series data to consider only specific dates or times?](#5-how-do-i-filter-the-time-series-data-to-consider-only-specific-dates-or-times)
   - [5.1. When should I filter the time-series data?](#51-when-should-i-filter-the-time-series-data)
   - [5.2. What timelines are understood by WRES and how do I constrain them?](#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them)
@@ -468,6 +469,20 @@ spatial_mask:
   name: Region south of Ellicott City, MD
   wkt: 'POLYGON ((-76.825 39.225, -76.825 39.275, -76.775 39.275, -76.775 39.225, -76.825 39.225))'
   srid: 4326
+```
+
+<a name="how-do-i-declare-a-datum-offset-for-each-feature"></a>
+## 4.7. How do I declare a datum offset for each feature?
+
+When evaluating an elevation variable, such as river stage, one or more of the declared datasets may be referenced to a different elevation datum than the remaining datasets. For example, the `observed` river stage may be referenced to a local gauge datum and the `predicted` river stage may be referenced to mean sea level. To reconcile these measurements to a common datum for comparison and evaluation, a datum `offset` may be declared for the relevant dataset associated with each geographic `feature`. The datum `offset` is then added to the existing elevation before pairs and statistics are computed. The datum `offset` is declared in evaluation `units`. In the following example, a datum offset of 975 `feet` is added to the elevation data associated with feature `15478000`, while no offset is applied to the corresponding feature, `BGDA2`:
+
+``` yaml
+unit: [ft_i]
+features:
+- observed: 
+    name: '15478000'
+    offset: -975
+  predicted: BGDA2 
 ```
 
 <a name="how-do-i-filter-the-time-series-data-to-consider-only-specific-dates-or-times"></a>
