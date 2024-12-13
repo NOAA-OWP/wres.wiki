@@ -36,7 +36,7 @@ observed:
 predicted:
   label: WRDS NWM MRF Single Valued Streamflow Forecasts
   sources:
-    uri: http://[WRDS]/api/prod/nwm/ops/medium_range
+    uri: https://[WRDS]/api/nwm3.0/v3.0/ops/medium_range
     interface: wrds nwm
   variable: streamflow
   feature_authority: nwm feature id
