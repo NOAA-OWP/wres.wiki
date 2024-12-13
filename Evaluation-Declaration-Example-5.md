@@ -52,7 +52,7 @@ predicted:
 baseline:
   label: AHPS Single Valued Flow Forecasts
   sources:
-    uri: http://[WRDS]/api/prod/forecasts/streamflow/ahps
+    uri: http://[WRDS]/api/rfc_forecast/v2.0/forecast/streamflow
     interface: wrds ahps
   variable: QR
   feature_authority: nws lid
