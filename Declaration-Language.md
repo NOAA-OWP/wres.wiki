@@ -33,7 +33,8 @@
 - [9. How do I declare the pools of data that should be evaluated separately?](#9-how-do-i-declare-the-pools-of-data-that-should-be-evaluated-separately)
   - [9.1. How do I declare a regular sequence of temporal pools?](#91-how-do-i-declare-a-regular-sequence-of-temporal-pools)
   - [9.2. Can I declare a regular sequence of temporal pools that overlap each other?](#92-can-i-declare-a-regular-sequence-of-temporal-pools-that-overlap-each-other)
-  - [9.3 How can I pool spatially, over the geographic features of an evaluation?](#93-how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation)
+  - [9.3. Can I declare an irregular sequence of temporal pools?](#93-can-i-declare-an-irregular-sequence-of-temporal-pools)
+  - [9.4 How can I pool spatially, over the geographic features of an evaluation?](#94-how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation)
 - [10. How do I declare the desired timescale (e.g., accumulation period)?](#10-how-do-i-declare-the-desired-timescale-eg-accumulation-period)
   - [10.1. How do I declare a fixed timescale?](#101-how-do-i-declare-a-fixed-timescale)
   - [10.2. Can I declare a timescale that spans certain dates?](#102-can-i-declare-a-timescale-that-spans-certain-dates)
@@ -945,8 +946,46 @@ In this case, a new reference time pool will begin every 7 hours and each pool w
 
 Here, pools `rp1` through `rp7` each contain one forecast and pool `rp8` contains no forecasts.
 
+<a name="can-i-declare-an-irregular-sequence-of-temporal-pools"></a>
+## 9.3 Can I declare an irregular sequence of temporal pools?
+
+Yes, an explicit or irregular sequence of pools may be declared using `time_pools`. These pools can be declared instead of, or in addition to, a regular sequence. For example, the following declaration contains a regular sequence of `lead_time_pools` than span 0 to 120 hours, every 6 hours, as well as an explicit pool that spans 0 to 5 days.
+
+```yaml
+lead_time_pools:
+  period: 6
+  unit: hours
+lead_times:
+  minimum: 0
+  maximum: 120
+  unit: hours
+time_pools:
+  - lead_times:
+      minimum: 0
+      maximum: 5
+      unit: days
+```
+
+When declaring explicit `time_pools`, any of the `lead_times`, `valid_dates` or `reference_dates` may be declared. In the following example, there are two explicit time pools. The first pool considers `valid_dates` between `1995-03-18T00:00:00Z` and `1995-03-21T00:00:00Z` and the second pool considers 
+`valid_dates` between `1995-03-21T00:00:00Z` and `1995-03-27T00:00:00Z`, as well as `reference_dates` between `1995-03-21T06:00:00Z` and `1995-03-29T06:00:00Z`. Each list item, denoted by a `-`, begins a new pool and each pool may contain up to three time dimensions, as noted above.
+
+```yaml
+time_pools:
+  - valid_dates:
+      minimum: 1995-03-18T00:00:00Z
+      maximum: 1995-03-21T00:00:00Z
+  - valid_dates:
+      minimum: 1995-03-21T00:00:00Z
+      maximum: 1995-03-27T00:00:00Z
+    reference_dates:
+      minimum: 1995-03-21T06:00:00Z
+      maximum: 1995-03-29T06:00:00Z
+```
+
+For consistency with pools that are declared in a regular sequence, the `minimum` is always _exclusive_, whereas the `maximum` is inclusive.
+
 <a name="how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation"></a>
-## 9.3 How can I pool spatially, over the geographic features of an evaluation?
+## 9.4 How can I pool spatially, over the geographic features of an evaluation?
 
 An evaluation answers a question (e.g., about forecast quality). When that question is concerned with a geographic area or region, it may be appropriate to gather and pool together data from several geographic features. However, there will be cases where pooling over geographic features is inappropriate, such as if evaluation land surface variables where evaluation results may vary significantly between features.
 
