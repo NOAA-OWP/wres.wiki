@@ -59,14 +59,19 @@ baseline:
   type: single valued forecasts
   separate_metrics: true
 
+# NOTE: Feature declaration examples are provided below for individual features
+# and features obtained from a feature service. It is highly recommended you only 
+# run this evaluation for either the individual feature or one of the two groups
+# to keep the evaluation small. Comment out the features you do not want to use.
+
 # The features to evaluate with each name originating from the feature authority 
-# of the corresponding dataset orientation.
+# of the corresponding dataset orientation. See NOTE, above.
 features:
   - {observed: "01631000", predicted: "5907079", baseline: FROV2}
 
 # A feature service can be defined to declare groups of features to include
 # in an evaluation, or to "crosswalk" identifiers with known but different 
-# "feature authority".
+# "feature authority". See NOTE, above.
 feature_service:
   uri: https://[WRDS]/api/location/v3.0/metadata
   groups:
@@ -82,17 +87,21 @@ feature_service:
 # The measurement unit.
 unit: CFS
 
+# NOTE: The WRDS NWM forecast service only serves recent NWM forecast data. Adjust
+# the dates below to be for a week within the past month to ensure that data is 
+# available. 
+
 # The reference dates restrict forecasts included in evaluation to those with 
 # issued date/times within the specified range. This is required for ingesting
 # data from the WRDS AHPS and NWM forecast services and dictates the range of those
-# forecasts acquired.
+# forecasts acquired. See NOTE, above.
 reference_dates:
   minimum: 2020-03-19T00:00:00Z
   maximum: 2020-03-26T00:00:00Z
 
 # The dates restricts the data evaluated (i.e., the pairs constructed) to that 
 # with valid times within the specified range. This is required for ingesting data
-# from USGS NWIS and dictates the range of that data acquired.
+# from USGS NWIS and dictates the range of that data acquired. See NOTE, above.
 valid_dates:
   minimum: 2020-03-19T00:00:00Z
   maximum: 2020-03-29T00:00:00Z
