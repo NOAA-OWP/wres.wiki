@@ -20,6 +20,7 @@
   - [5.2. What timelines are understood by WRES and how do I constrain them?](#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them)
   - [5.3. How do I constrain analysis times?](#53-how-do-i-constrain-analysis-times)
   - [5.4. How do I declare a seasonal evaluation?](#54-how-do-i-declare-a-seasonal-evaluation)
+  - [5.5. How do I perform event detection?](#55-how-do-i-perform-event-detection)
 - [6. How do I declare the measurement units for the evaluation?](#6-how-do-i-declare-the-measurement-units-for-the-evaluation)
   - [6.1. What units does WRES accept and how do I declare them?](#61-what-units-does-wres-accept-and-how-do-i-declare-them)
   - [6.2. What happens if WRES does not understand a unit supplied in a data source?](#62-what-happens-if-wres-does-not-understand-a-unit-supplied-in-a-data-source)
@@ -582,6 +583,11 @@ season:
 ```
 
 In this example, the evaluation will consider only those pairs whose valid times (non-forecast sources) or reference times (forecast sources) fall between 0Z on 1 April and an instant before 0Z on 1 August (i.e., the very last time on 31 July).
+
+<a name="how-do-i-perform_event_detection"></a>
+## 5.5. How do I perform event detection?
+
+Event detection allows for the automatic detection and evaluation of periods of interest or "events" within time-series datasets. The concept and declaration of event detection is described here: [[Event detection]].
 
 <a name="how-do-i-declare-the-measurement-units-for-the-evaluation"></a>
 # 6. How do I declare the measurement units for the evaluation?
