@@ -10,8 +10,7 @@ In principle, event detection may be applied to arbitrary time-series variables,
 
 Currently, the WRES offers a single event detection method, which is described here:
 
-Regina, J.A., and Ogden, F.L. (2021). Automated correction of systematic errors in high-frequency depth measurements above V-notch weirs using 
-    time series decomposition. Hydrological Processes, 35(12), doi: https://doi.org/10.1002/hyp.14405.
+> Regina, J.A., and Ogden, F.L. (2021). Automated correction of systematic errors in high-frequency depth measurements above V-notch weirs using time series decomposition. _Hydrological Processes_, **35**(12), doi: https://doi.org/10.1002/hyp.14405.
 
 The technique was developed for time-series of streamflow or river stage and decomposes the time-series "signal" into several additive parts, namely:
 
