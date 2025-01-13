@@ -587,7 +587,7 @@ In this example, the evaluation will consider only those pairs whose valid times
 <a name="how-do-i-perform_event_detection"></a>
 ## 5.5. How do I perform event detection?
 
-Event detection allows for the automatic detection and evaluation of periods of interest or "events" within time-series datasets. The concept and declaration of event detection is described here: [[Event detection]].
+Event detection allows for the automated detection of periods of interest or "events" within time-series datasets for subsequent evaluation. The concept and declaration of event detection is described here: [[Event detection]].
 
 <a name="how-do-i-declare-the-measurement-units-for-the-evaluation"></a>
 # 6. How do I declare the measurement units for the evaluation?
