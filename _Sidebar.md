@@ -34,5 +34,6 @@
   - [[Time Scale and Rescaling Time Series]]
   - [[Units of measurement]]
   - [[Using covariates as filters]]
+  - [[Event detection]]
 
 - [[Instructions for Developers]]
