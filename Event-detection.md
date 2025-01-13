@@ -12,7 +12,7 @@ Currently, the WRES offers a single event detection method, which is described h
 
 > Regina, J.A., and Ogden, F.L. (2021). Automated correction of systematic errors in high-frequency depth measurements above V-notch weirs using time series decomposition. _Hydrological Processes_, **35**(12), doi: https://doi.org/10.1002/hyp.14405.
 
-The technique was developed for time-series of streamflow or river stage and decomposes the time-series "signal" into several additive parts, namely:
+The technique was developed for time-series of streamflow or river stage and decomposes the time-series "signal" into several additive contributions, namely:
 
 1. A trend or low-frequency periodic component (e.g., in the context of streamflow, a baseflow, seasonal scale variation);
 2. A high-frequency periodic component (e.g., daily scale variation, such as evapotranspiration);
