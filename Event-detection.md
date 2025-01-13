@@ -41,7 +41,7 @@ Yes, event detection can be applied to an arbitrary number of time-series across
 * The intersection of events, i.e., selecting only those events across the various data sources that _overlap_ on the timeline or intersect.
 2. Aggregating events that intersect, using various aggregation policies, notably:
 * The maximum duration spanned by all of the intersecting events (i.e., the outermost datetimes of all the intersecting events);
-* The minimum duration spanned by all of the intersecting events (i.e., only those datetimes where all events have intersecting values);
+* The minimum duration spanned by all of the intersecting events (i.e., only those datetimes where all events have intersecting values); and
 * The average duration spanned by all of the intersecting events (i.e., the average of the start datetimes and, separately, the end datetimes of the intersecting events).
 
 For example, to conduct an evaluation for those periods where a "flood peak" was detected in both an `observed` and `predicted` time-series and to evaluate the paired values where either the observed or predicted time-series registered a "flood event", then an "intersection" operation may be appropriate, together with a "maximum" duration for the aggregation policy. Alternatively, to conduct an evaluation for those periods where a "flood peak" was detected in either the `observed` or `predicted` time-series, a "union" operation would be appropriate.
