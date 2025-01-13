@@ -24,7 +24,7 @@ The technique aims to model each of these components separately in order to fina
 The technique affords several user-defined parameters, which are all declared in duration units (e.g., hours or days):
 
 1. A "window size", which represents the size of the window used to detect and remove the trend component of the time-series. Larger durations will detect more slowly varying trends.
-2. A "half-life", which is used to perform exponential weighted smoothing of the time-series to eliminate noise and reduce the detection of normal instrument fluctuations as events. More specifically, it is the time lag at which the exponential weights decay by one half. Longer durations lead to greater smoothing.
+2. A "half-life", which is used to perform exponential weighted averaging of the time-series to eliminate noise and reduce the detection of normal instrument fluctuations as events. More specifically, it is the time lag at which the exponential weights decay by one half. Longer durations lead to greater smoothing.
 3. A "minimum event duration", which is the shortest event period that will be admitted for evaluation. This may be used to eliminate shorter or "noisier" events from consideration.
 4. A "start radius", which is the period relative to the event start datetime to look for a local minimum or "better" start datetime for an event, following smoothing (i.e., a datetime whose value is smaller than the initially selected event start datetime). A longer "start radius" provides greater scope to impart a larger a phase shift on the initially selected start datetimes of the events (i.e., to advance or delay the events).
 
