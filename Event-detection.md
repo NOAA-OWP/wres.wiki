@@ -58,7 +58,7 @@ event_detection: observed
 
 In this example, event detection will be conducted with the `observed` data source using some default parameter values. All other options (e.g., metrics to calculate, formats to write) will be chosen by the software.
 
-In other cases, an evaluation may request event detection for multiple data sources and may prefer to define some or all of the available parameter values:
+In other cases, an evaluation may request event detection for multiple data sources and may prefer to define some or all of the available parameter values. For example:
 
 ```
 observed: observed.csv
