@@ -4,7 +4,7 @@ An event is a discrete period on the timeline that captures a notable feature wi
 
 More philosophically, event detection is an inherently subjective or parameterized analysis of a time-series. In other words, the precise number of events and the precise start and end datetimes of the individual events is rarely obvious. Event detection is merely an attempt to automate the selection of interesting periods for further analysis and evaluation and, in practice, it can require a significant amount of experimentation and iteration to identify what a user might consider to be reasonable event boundaries or interesting periods.
 
-In principle, event detection may be applied to arbitrary time-series variables, such as precipitation, temperature or streamflow. In practice, however, the WRES currently offers only a single method for event detection, which was developed for streamflow time-series and may not work effectively for a other variables.
+In principle, event detection may be applied to arbitrary time-series variables, such as precipitation, temperature or streamflow. In practice, however, the WRES currently offers only a single method for event detection, which was developed for streamflow time-series and may not work effectively for other variables.
 
 # How are events detected with the WRES?
 
