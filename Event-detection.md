@@ -133,7 +133,7 @@ This results in the following detected events (shaded):
 
 Note that only one of the partially complete cycles contained sufficient data for event detection, at least with the default parameter values, which leads to seven detected events.
 
-The timing errors are written to a PNG image, as declared (note that an arbitrary location identifier and variable name was assigned to each time-series):
+The timing errors are written to a PNG image, as declared (an arbitrary location identifier and variable name was assigned to each time-series in the CSV source datasets):
 
 ![FAKE1_FAKE1_TIME_TO_PEAK_ERROR](https://github.com/user-attachments/assets/b08bea18-123d-441c-9b3a-955e285be764)
 
