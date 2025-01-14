@@ -131,7 +131,7 @@ This results in the following detected events (shaded):
 
 ![example3](https://github.com/user-attachments/assets/9827f03b-dd8b-4256-8395-638c82ab56f5)
 
-Note that only one of the partially complete cycles contained sufficient data for event detection, leading to seven detected events.
+Note that only one of the partially complete cycles contained sufficient data for event detection, at least with the default parameter values, which leads to seven detected events.
 
 The timing errors are written to a PNG image, as declared (note that an arbitrary location identifier and variable name was assigned to each time-series):
 
