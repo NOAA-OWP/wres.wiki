@@ -135,13 +135,13 @@ Note that only one of the partially complete cycles contained sufficient data fo
 
 The timing errors are written to a PNG image, as declared (an arbitrary location identifier and variable name was assigned to each time-series in the CSV source datasets):
 
-![FAKE1_FAKE1_TIME_TO_PEAK_ERROR](https://github.com/user-attachments/assets/b08bea18-123d-441c-9b3a-955e285be764)
+![FAKE1_FAKE1_TIME_TO_PEAK_ERROR](https://github.com/user-attachments/assets/4c7a2ab4-389c-41e4-b853-0753ffdf7040)
 
 There are seven timing errors, each corresponding to one pair of events. Each timing error is recorded against the start datetime of its corresponding event ("earliest valid time").
 
 The summary statistics are shown below:
 
-![FAKE1_FAKE1_TIME_TO_PEAK_ERROR_STATISTIC](https://github.com/user-attachments/assets/1cb897ca-c9c6-4997-b672-b5a24797fb13)
+![FAKE1_FAKE1_TIME_TO_PEAK_ERROR_STATISTIC](https://github.com/user-attachments/assets/ae537bed-15d6-4d18-8543-6c8e4bce02ec)
 
 As indicated in both plots, there is a constant timing error of 192 hours, in keeping with the design of this example.
 
