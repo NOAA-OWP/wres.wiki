@@ -117,12 +117,15 @@ event_detection:
       operation: intersection
       aggregation: maximum
 metrics:
-  - time to peak error
+  - name: time to peak error
+    summary_statistics:
+      - mean
+      - standard deviation
 output_formats:
   - png
 ```
 
-In this case, the events detected across the two data sources (`observed` and `predicted`) are combined by forming their intersection and aggregated by finding the maximum period spanned by the pairs of intersecting events. Otherwise, default parameter values are used for event detection. The timing errors are then calculated for each pair of detected (intersected) events.
+In this case, the events detected across the two data sources (`observed` and `predicted`) are combined by forming their intersection and aggregated by finding the maximum period spanned by the pairs of intersecting events. Otherwise, default parameter values are used for event detection. The timing errors are then calculated for each pair of detected (intersected) events. Summary statistics are also requested, specifically the mean and standard deviation of the timing errors across all cases.
 
 This results in the following detected events (shaded):
 
@@ -134,7 +137,13 @@ The timing errors are written to a PNG image, as declared (note that an arbitrar
 
 ![FAKE1_FAKE1_TIME_TO_PEAK_ERROR](https://github.com/user-attachments/assets/b08bea18-123d-441c-9b3a-955e285be764)
 
-There are seven timing errors, each corresponding to one pair of events. Each timing error is recorded against the start datetime of its corresponding event ("earliest valid time") and there is a constant timing error of 192 hours, in keeping with the design of this example.
+There are seven timing errors, each corresponding to one pair of events. Each timing error is recorded against the start datetime of its corresponding event ("earliest valid time").
+
+The summary statistics are shown below:
+
+![FAKE1_FAKE1_TIME_TO_PEAK_ERROR_STATISTIC](https://github.com/user-attachments/assets/1cb897ca-c9c6-4997-b672-b5a24797fb13)
+
+As indicated in both plots, there is a constant timing error of 192 hours, in keeping with the design of this example.
 
 # Are there any limitations with event detection?
 
