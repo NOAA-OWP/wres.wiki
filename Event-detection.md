@@ -37,7 +37,7 @@ The range and default values of the parameters are further described in [What ar
 Yes, event detection can be applied to an arbitrary number of time-series across any number of data sources (i.e., `observed`, `predicted`, `baseline` or `covariates`). Additionally, there are strategies for:
 
 1. Combining events across different data sources, including:
-* The union of events; and 
+* The union of events, i.e., the superset that contains all of the events detected for the individual data sources; and 
 * The intersection of events, i.e., selecting only those events across the various data sources that _overlap_ on the timeline or intersect.
 2. Aggregating events that intersect, using various aggregation policies, notably:
 * The maximum duration spanned by all of the intersecting events (i.e., the outermost datetimes of all the intersecting events);
