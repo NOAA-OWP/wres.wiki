@@ -28,7 +28,7 @@ The technique affords several user-defined parameters, which are all declared in
 3. A "minimum event duration", which is the shortest event period that will be admitted for evaluation. This may be used to eliminate shorter or "noisier" events from consideration.
 4. A "start radius", which is the period relative to the event start datetime to look for a local minimum or "better" start datetime for an event, following smoothing (i.e., a datetime whose variable value is smaller than the initially selected event start datetime). A longer "start radius" provides greater scope to impart a larger phase shift on the initially selected start datetimes (i.e., to advance or delay the events).
 
-While the WRES will attempt to choose reasonable default values for each of these parameters, it is anticipated that some trial and error will be required by the user when the default events are unsatisfactory. In practice, the number and timing of the detected events can be sensitive to the choice of parameter values, which is both useful (i.e., affords flexibility) and a source of subjectivity and complexity.
+While the WRES will attempt to choose reasonable default values for each of these parameters, it is anticipated that some trial and error will be required by the user when the default events are unsatisfactory. In practice, the number and timing of the detected events can be sensitive to the choice of parameter values, which is both useful (i.e., affords flexibility) and a source of subjectivity.
 
 The range and default values of the parameters are further described in [What are the possible values of the event detection parameters?](https://github.com/NOAA-OWP/wres/wiki/Event-detection#what-are-the-possible-values-of-the-event-detection-parameters)
 
