@@ -82,7 +82,7 @@ In this example, event detection will be performed for both the `observed` and `
 
 # Can I perform event detection using a dataset that is not part of the evaluation itself?
 
-Yes, covariate datasets are supported and event detection may be performed for covariate datasets. For example:
+Yes, covariate datasets are supported and event detection may be performed with covariate datasets. For example:
 
 ```
 observed: observed.csv
