@@ -38,7 +38,7 @@ Yes, event detection can be applied to an arbitrary number of time-series across
 
 1. Combining events across different data sources, including:
 * The union of events, i.e., the superset that contains all of the events detected for the individual data sources; and 
-* The intersection of events, i.e., selecting only those events across the various data sources that _overlap_ on the timeline or intersect.
+* The intersection of events, i.e., the events that _overlap_ on the timeline or intersect across all of the various data sources, simultaneously.
 2. Aggregating events that intersect, using various aggregation policies, notably:
 * The maximum duration spanned by all of the intersecting events (i.e., the outermost datetimes of all the intersecting events);
 * The minimum duration spanned by all of the intersecting events (i.e., only those datetimes where all events have intersecting values); and
