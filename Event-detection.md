@@ -80,6 +80,31 @@ event_detection:
 
 In this example, event detection will be performed for both the `observed` and `predicted` time-series using the prescribed `window_size`, `start_radius`, `half-life` and `minimum_event_duration`. Finally, the events detected across the two data sources will be combined and aggregated by forming their temporal intersection and by considering the maximum period spanned by each pair of intersecting events (i.e., because there are two data sources).
 
+# Can I perform event detection using a dataset that is not part of the evaluation itself?
+
+Yes, covariate datasets are supported and event detection may be performed for covariate datasets. For example:
+
+```
+observed: observed.csv
+predicted: predicted.csv
+covariates: covariate_observations.csv
+event_detection: covariates
+```
+
+Here, the `observed` and `predicted` datasets will be evaluated for the event periods detected using the `covariates` dataset. If multiple covariates are declared, event detection may be constrained to a specific subset of covariates by declaring the `purpose` of each covariate as either `detect` (will be used for event detection only) or `filter` (will be used for filtering only). For example:
+
+```
+observed: observed.csv
+predicted: predicted.csv
+covariates:
+  - sources: precipitation.csv
+    purpose: detect
+  - sources: temperature.csv
+event_detection: covariates
+```
+
+In this case, only the `precipitation.csv` will be used for event detection.
+
 # What are the possible values of the event detection parameters?
 
 The event detection parameters and their possible values and defaults are tabulated below.
