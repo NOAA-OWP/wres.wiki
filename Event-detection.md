@@ -91,7 +91,7 @@ covariates: covariate_observations.csv
 event_detection: covariates
 ```
 
-Here, the `observed` and `predicted` datasets will be evaluated for the event periods detected using the `covariates` dataset. If multiple covariates are declared, event detection may be constrained to a specific subset of covariates by declaring the `purpose` of each covariate as either `detect` (will be used for event detection only) or `filter` (will be used for filtering only, which is the default). For example:
+Here, the `observed` and `predicted` datasets will be evaluated for the event periods detected using the `covariates` dataset. If multiple covariates are declared, event detection may be constrained to a specific subset of covariates by declaring the `purpose` of each covariate as either `detect` (will be used for event detection only) or `filter` (will be used for filtering only). For example:
 
 ```
 observed: observed.csv
@@ -103,7 +103,7 @@ covariates:
 event_detection: covariates
 ```
 
-In this case, only the `precipitation.csv` will be used for event detection.
+In this case, only the `precipitation.csv` will be used for event detection. When `event_detection` is declared and the `purpose` of a `covariate `is undeclared, then the context of that covariate is inspected to determine whether it should be used for event detection or filtering. Specifically, if there are no filtering parameters (i.e., no `minimum` or `maximum`), then the `purpose` is assumed to be `detect`, otherwise `filter`.
 
 # What are the possible values of the event detection parameters?
 
