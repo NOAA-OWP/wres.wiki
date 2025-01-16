@@ -172,8 +172,8 @@ As indicated in both plots, there is a constant timing error of 192 hours, in ke
 
 To reproduce this example, you may use the observations and predictions below, together with the above declaration:
 
-[observations.csv](https://github.com/user-attachments/files/18436351/observations.csv)
-[predictions.csv](https://github.com/user-attachments/files/18436353/predictions.csv)
+* Observations: [observations.csv](https://github.com/user-attachments/files/18436351/observations.csv)
+* Predictions: [predictions.csv](https://github.com/user-attachments/files/18436353/predictions.csv)
 
 # Are there any limitations with event detection?
 
