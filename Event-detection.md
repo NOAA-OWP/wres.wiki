@@ -131,8 +131,8 @@ In this case, the "observed" time-series is phase-shifted by 192 hours to genera
 Consider the following declaration, which references these two time-series datasets for event detection:
 
 ```
-observed: observed.csv
-predicted: predicted.csv
+observed: observations.csv
+predicted: predictions.csv
 event_detection:
   dataset: 
     - observed
