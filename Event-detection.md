@@ -91,7 +91,7 @@ covariates: covariate_observations.csv
 event_detection: covariates
 ```
 
-Here, the `observed` and `predicted` datasets will be evaluated for the event periods detected using the `covariates` dataset. If multiple covariates are declared, event detection may be constrained to a specific subset of covariates by declaring the `purpose` of each covariate as either `detect` (will be used for event detection only) or `filter` (will be used for filtering only). For example:
+Here, the `observed` and `predicted` datasets will be evaluated for the event periods detected using the `covariates` dataset. If multiple covariates are declared, event detection may be constrained to a specific subset of covariates by declaring the `purpose` of each covariate as either or both of `detect` (will be used for event detection) and `filter` (will be used for filtering). For example:
 
 ```
 observed: observed.csv
