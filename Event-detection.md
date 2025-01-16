@@ -170,6 +170,11 @@ The summary statistics are shown below:
 
 As indicated in both plots, there is a constant timing error of 192 hours, in keeping with the design of this example.
 
+To reproduce this example, you may use the observations and predictions below, together with the above declaration:
+
+[observations.csv](https://github.com/user-attachments/files/18436351/observations.csv)
+[predictions.csv](https://github.com/user-attachments/files/18436353/predictions.csv)
+
 # Are there any limitations with event detection?
 
 Yes, there are several, both in general and with the WRES, specifically:
