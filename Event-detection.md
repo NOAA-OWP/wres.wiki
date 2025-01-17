@@ -100,6 +100,7 @@ covariates:
   - sources: precipitation.csv
     purpose: detect
   - sources: temperature.csv
+    maximum: 0
 event_detection: covariates
 ```
 
