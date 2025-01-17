@@ -180,7 +180,7 @@ To reproduce this example, you may use the observations and predictions below, t
 
 The events are recorded in all of the output formats, including the numerical formats, where the precise event start and end datetimes are shown. 
 
-For example, the [CSV2](https://github.com/NOAA-OWP/wres/wiki/Output-Format-Description-for-CSV2) format contains a column, `EARLIEST VALID TIME EXCLUSIVE`, which records the start datetime of each event and a column, `LATEST VALID TIME INCLUSIVE`, which records the end datetime of each event. The datetimes are formatted using the [ISO 8601 standard](https://en.wikipedia.org/wiki/ISO_8601). Thus, a detected "event" is described in exactly the same way as a manually declared event period (also known as a "time window") that is spanned by two, user-defined, valid datetimes. 
+For example, the [CSV2](https://github.com/NOAA-OWP/wres/wiki/Output-Format-Description-for-CSV2) format contains a column, `EARLIEST VALID TIME EXCLUSIVE`, which records the start datetime of each event and a column, `LATEST VALID TIME INCLUSIVE`, which records the end datetime of each event. The datetimes are formatted using the [ISO 8601 standard](https://en.wikipedia.org/wiki/ISO_8601). Thus, a detected "event" is described in exactly the same way as a manually declared event period that is spanned by two, user-defined, valid datetimes (also known as a "time window"). 
 
 In addition, the time windows used in an evaluation, whether declared or detected, are recorded in the application or service log, which is primarily intended for developers, but is also available for users to examine. For example:
 
