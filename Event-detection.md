@@ -104,7 +104,7 @@ covariates:
 event_detection: covariates
 ```
 
-In this case, only the `precipitation.csv` will be used for event detection. When `event_detection` is declared and the `purpose` of a `covariate `is undeclared, then the context of that covariate is inspected to determine whether it should be used for event detection or filtering. Specifically, if there are no filtering parameters (i.e., no `minimum` or `maximum`), then the `purpose` is assumed to be `detect`, otherwise `filter`.
+In this case, only the `precipitation.csv` will be used for event detection. When `event_detection` is declared and the `purpose` of a `covariate `is undeclared, then the context of that covariate is inspected to determine whether it should be used for event detection or filtering. Specifically, if there are no filtering parameters (i.e., no `minimum` or `maximum`), then the `purpose` is assumed to be `detect`, otherwise `filter`. Thus, while the `purpose` helps to clarify the role of the `precipitation` covariate in the above example, it is not strictly needed. 
 
 # What are the possible values of the event detection parameters?
 
