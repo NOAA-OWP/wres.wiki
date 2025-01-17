@@ -113,8 +113,8 @@ The event detection parameters and their possible values and defaults are tabula
 | Parameter | Declared name | Purpose | Possible values| Default |
 |------------------------|------------------------|------------------------|------------------------|------------------------|
 | Method | `method` | The event detection method name. | `regina ogden` or, equivalently, `default` | `regina ogden` |
-| Window size | `window_size` | The size of the window used to detect and remove the trend component. | Any value greater than zero duration units. | Twenty times the `half_life` when defined, else two hundred times the average timestep, which is detected from the time-series data. |
-| Half life | `half_life` | The time lag at which the weights in the exponential smoothing decay by one half. | Any value greater than zero duration units. | One twentieth of the `window_size` when defined, else twenty times the average timestep, which is detected from the time-series data. |
+| Window size | `window_size` | The size of the window used to detect and remove the trend component. | Any value greater than zero duration units. | Ten times the `half_life` when defined, else two hundred times the average timestep, which is detected from the time-series data. |
+| Half life | `half_life` | The time lag at which the weights in the exponential smoothing decay by one half. | Any value greater than zero duration units. | One tenth of the `window_size` when defined, else twenty times the average timestep, which is detected from the time-series data. |
 | Minimum event duration | `minimum_event_duration` | The minimum duration of any event accepted for evaluation. | Any value greater than or equal to zero duration units. | Zero. |
 | Start radius | `start_radius` | The period to search for a refined start datetime and effectively advance or delay the start of the event. | Any value greater than or equal to zero duration units. | Zero. |
 | Duration unit | `duration_unit` | The units of the duration parameters (one unit for all parameters). | `seconds`, `minutes`, `hours` and `days`. | None, i.e., it is required when duration parameters are declared. |
