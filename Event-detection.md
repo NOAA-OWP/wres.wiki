@@ -127,7 +127,7 @@ Consider the following pair of synthetic time-series, one that nominally represe
 
 ![example3a](https://github.com/user-attachments/assets/bdd224c5-fbb1-43ce-bfb9-e9ea3040f538)
 
-In this case, the "observed" time-series is phase-shifted by 192 hours to generated the "predicted" time-series, so the timing of each predicted peak is 192 hours later than its corresponding observed peak.
+In this case, the "observed" time-series is phase-shifted by 192 hours to generate the "predicted" time-series, so the timing of each predicted peak is 192 hours later than its corresponding observed peak.
 
 Consider the following declaration, which references these two time-series datasets for event detection:
 
