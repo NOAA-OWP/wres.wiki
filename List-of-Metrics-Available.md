@@ -1,6 +1,6 @@
 The metrics available within WRES are listed below. They are organized by input data type and output data type. Transformations between data types are possible. For example, an ensemble forecast may be transformed into a single-valued forecast by calculating an ensemble average (e.g., mean). Similarly, a single-valued prediction may be transformed into a dichotomous prediction using an event threshold. 
 
-The metric names should be declared in lower case without any hyphens separating words, '-'.		
+When declaring use of the metric in a YAML file, use the name provided in the table below in lower case and replace any dashes, '-', with spaces, ' ', so that, for example, "Time-to-Peak Error" is declared as "time to peak error".		
 
 \* To calculate the difference between a `predicted` and `baseline` dataset for this metric, simply add the word `difference` to the metric name.
 
