@@ -46,7 +46,7 @@ Yes, event detection can be applied to an arbitrary number of time-series across
 
 For example, to conduct an evaluation for those periods where a "flood peak" was detected in both an `observed` and `predicted` time-series and to evaluate the paired values where either the `observed` or `predicted` time-series registered a "flood event", then an "intersection" operation may be appropriate, together with a "maximum" duration for the aggregation policy. Alternatively, to conduct an evaluation for those periods where a "flood peak" was detected in either the `observed` or `predicted` time-series, a "union" operation would be appropriate.
 
-Other set operations may be considered in future, such as the symmetric difference (for periods that contain an event in only one dataset) and complement (for periods that do not contain an event in either dataset).
+Other set operations may be considered in future, such as the "symmetric difference" (for periods that contain an event in only one dataset) and "complement" (for periods that do not contain an event in either dataset).
 
 # How do I declare event detection?
 
