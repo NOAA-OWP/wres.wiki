@@ -37,12 +37,12 @@ The range and default values of the parameters are further described in [What ar
 Yes, event detection can be applied to an arbitrary number of time-series across any number of data sources (i.e., `observed`, `predicted`, `baseline` or `covariates`). Additionally, there are strategies for:
 
 1. Combining events across different data sources, including:
-* The union of events, i.e., the superset that contains all of the events detected for the individual data sources; and 
-* The intersection of events, i.e., the events that _overlap_ on the timeline or intersect across all of the various data sources, simultaneously.
+    * The union of events, i.e., the superset that contains all of the events detected for the individual data sources; and 
+    * The intersection of events, i.e., the events that _overlap_ on the timeline or intersect across all of the various data sources, simultaneously.
 2. Aggregating events that intersect, using various aggregation policies, notably:
-* The maximum duration spanned by all of the intersecting events (i.e., the outermost datetimes of all the intersecting events);
-* The minimum duration spanned by all of the intersecting events (i.e., only those datetimes where all events have intersecting values); and
-* The average duration spanned by all of the intersecting events (i.e., the average of the start datetimes and, separately, the end datetimes of the intersecting events).
+    * The maximum duration spanned by all of the intersecting events (i.e., the outermost datetimes of all the intersecting events);
+    * The minimum duration spanned by all of the intersecting events (i.e., only those datetimes where all events have intersecting values); and
+    * The average duration spanned by all of the intersecting events (i.e., the average of the start datetimes and, separately, the end datetimes of the intersecting events).
 
 For example, to conduct an evaluation for those periods where a "flood peak" was detected in both an `observed` and `predicted` time-series and to evaluate the paired values where either the `observed` or `predicted` time-series registered a "flood event", then an "intersection" operation may be appropriate, together with a "maximum" duration for the aggregation policy. Alternatively, to conduct an evaluation for those periods where a "flood peak" was detected in either the `observed` or `predicted` time-series, a "union" operation would be appropriate.
 
