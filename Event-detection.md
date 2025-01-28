@@ -120,7 +120,7 @@ The event detection parameters and their possible values and defaults are tabula
 | Minimum event duration | `minimum_event_duration` | The minimum duration of any event accepted for evaluation. | Any value greater than or equal to zero duration units. | Zero. |
 | Start radius | `start_radius` | The period to search for a refined start datetime and effectively advance or delay the start of the event. | Any value greater than or equal to zero duration units. | Zero. |
 | Duration unit | `duration_unit` | The units of the duration parameters (one unit for all parameters). | `seconds`, `minutes`, `hours` and `days`. | None, i.e., it is required when duration parameters are declared. |
-| Operation | `operation`, only when `combination` is declared | The set operator to use when combining events across multiple time-series datasets. | `union` or `intersection`. | None. |
+| Operation | `operation`, only when `combination` is declared | The set operator to use when combining events across multiple time-series datasets. | `union` or `intersection`. | None when `combination` is declared, otherwise `union`. |
 | Aggregation | `aggregation`, only when `combination` is declared and the `operation` is `intersection` | The aggregation method to use when identifying the overall event period across intersecting event periods. | `minimum`, `maximum` or `average`. | None. |
 
 # Do you have a simple example of event detection, in practice?
