@@ -54,4 +54,4 @@ For example, to evaluate streamflow when the observed air temperature is at or b
 
 # How do I declare covariates?
 
-See [How do I declare covariate datasets?](#how-do-i-declare-covariate-datasets) in the [[Declaration Language]] wiki.
+See [How do I declare covariate datasets?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#32-how-do-i-declare-covariate-datasets) in the [[Declaration Language]] wiki.
