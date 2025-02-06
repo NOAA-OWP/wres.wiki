@@ -15,6 +15,7 @@
   - [4.5. How do I declare a region to evaluate without listing all of the features within it?](#45-how-do-i-declare-a-region-to-evaluate-without-listing-all-of-the-features-within-it)
   - [4.6. How do I declare a spatial mask to evaluate only a subset of features?](#46-how-do-i-declare-a-spatial-mask-to-evaluate-only-a-subset-of-features)
   - [4.7. How do I declare a datum offset for each feature?](#47-how-do-i-declare-a-datum-offset-for-each-feature)
+  - [4.8. How do I calculate statistics for a group of features?](#48-how-do-i-calculate-statistics-for-a-group-of-features)
 - [5. How do I filter the time-series data to consider only specific dates or times?](#5-how-do-i-filter-the-time-series-data-to-consider-only-specific-dates-or-times)
   - [5.1. When should I filter the time-series data?](#51-when-should-i-filter-the-time-series-data)
   - [5.2. What timelines are understood by WRES and how do I constrain them?](#52-what-timelines-are-understood-by-wres-and-how-do-i-constrain-them)
@@ -486,6 +487,11 @@ features:
     offset: -975
   predicted: BGDA2 
 ```
+
+<a name="how-do-i-calculate-statistics-for-a-group-of-features"></a>
+## 4.8. How do I calculate statistics for a group of features?
+
+Calculating statistics for a group of features is described in [Pooling geographic features](https://github.com/NOAA-OWP/wres/wiki/Pooling-geographic-features).
 
 <a name="how-do-i-filter-the-time-series-data-to-consider-only-specific-dates-or-times"></a>
 # 5. How do I filter the time-series data to consider only specific dates or times?
