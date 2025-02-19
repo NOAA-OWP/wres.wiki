@@ -123,6 +123,16 @@ The event detection parameters and their possible values and defaults are tabula
 | Operation | `operation`, only when `combination` is declared | The set operator to use when combining events across multiple time-series datasets. | `union` or `intersection`. | None when `combination` is declared, otherwise `union`. |
 | Aggregation | `aggregation`, only when `combination` is declared and the `operation` is `intersection` | The aggregation method to use when identifying the overall event period across intersecting event periods. | `minimum`, `maximum` or `average`. | None. |
 
+# What filters or transformations are applied to the time-series data before event detection?
+
+Three operations are applied to the time-series used in event detection before the events are detected, in this order:
+
+1. Any `valid_dates` are used to filter the required subset of data for event detection;
+2. Any `time_scale` for the overall evaluation is applied, rescaling the time-series to the desired time scale; and
+3. Any `values` are used to eliminate or transform (to another value) undesired values in the time-series.  
+
+No other filters or transformations are applied before event detection, such as `seasons` or `thresholds`. All other filters or transformations are applied to the pooled/paired time-series data (i.e., after event detection), as normal.
+
 # Do you have a simple example of event detection, in practice?
 
 Consider the following pair of synthetic time-series, one that nominally represents an "observed" series and one that represents a "predicted" series. These two time-series are sine-waves that span an arbitrary track length of one calendar year from 2023-01-01T00:00:00Z until 2023-12-31T23:59:59Z and have an arbitrary amplitude and frequency, leading to eight peaks and seven troughs or six complete cycles with two partially complete cycles. The sine waves are sampled every 144 minutes (1/10th of one day), leading to 3,650 sampled values.
