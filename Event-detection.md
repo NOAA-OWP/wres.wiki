@@ -125,7 +125,7 @@ The event detection parameters and their possible values and defaults are tabula
 
 # What filters or transformations are applied to the time-series data before event detection?
 
-Three operations are applied to the time-series used in event detection before the events are detected, in this order:
+Three operations are applied to the time-series data used in event detection before the events are detected, in this order:
 
 1. Any `valid_dates` are used to filter the required subset of data for event detection;
 2. Any `time_scale` for the overall evaluation is applied, rescaling the time-series to the desired time scale; and
