@@ -46,7 +46,7 @@ Yes, event detection can be applied to an arbitrary number of time-series across
 
 For example, to conduct an evaluation for those periods where a "flood peak" was detected in both an `observed` and `predicted` time-series and to evaluate the paired values where either the `observed` or `predicted` time-series registered a "flood event", then an "intersection" operation may be appropriate, together with a "maximum" duration for the aggregation policy. Alternatively, to conduct an evaluation for those periods where a "flood peak" was detected in either the `observed` or `predicted` time-series, a "union" operation would be appropriate.
 
-Other set operations may be considered in future, such as the "symmetric difference" (for periods that contain an event in only one dataset) and "complement" (for periods that do not contain an event in either dataset).
+Further set operations may be added in future, such as the "symmetric difference" (for periods that contain an event in only one dataset) and "complement" (for periods that do not contain an event in either dataset).
 
 # How do I declare event detection?
 
@@ -163,7 +163,7 @@ output_formats:
   - png
 ```
 
-In this case, the events detected across the two data sources (`observed` and `predicted`) are combined by forming their intersection and aggregated by finding the maximum period spanned by the pairs of intersecting events. Otherwise, default parameter values are used for event detection. The timing errors are then calculated for each pair of detected (intersected) events. Summary statistics are also requested, specifically the mean and standard deviation of the timing errors across all cases.
+In this case, the events detected across the two data sources (`observed` and `predicted`) are combined by forming their intersection and aggregated by finding the maximum period spanned by the pairs of intersecting events. Otherwise, default parameter values are used for event detection. The timing errors are then calculated for each pair of detected (intersected) events. In this context, the "time to peak" is the duration between the event start time and the time of the maximum value within the event period and the "time to peak error" is the `predicted` "time to peak" minus the `observed` "time to peak", i.e., a positive value imply that the `predicted` peak was too late. Summary statistics are also requested, specifically the mean and standard deviation of the timing errors across all cases. 
 
 This results in the following detected events (shaded):
 
