@@ -163,7 +163,7 @@ output_formats:
   - png
 ```
 
-In this case, the events detected across the two data sources (`observed` and `predicted`) are combined by forming their intersection and aggregated by finding the maximum period spanned by the pairs of intersecting events. Otherwise, default parameter values are used for event detection. The timing errors are then calculated for each pair of detected (intersected) events. In this context, the "time to peak" is the duration between the event start time and the time of the maximum value within the event period and the "time to peak error" is the `predicted` "time to peak" minus the `observed` "time to peak", i.e., a positive value imply that the `predicted` peak was too late. Summary statistics are also requested, specifically the mean and standard deviation of the timing errors across all cases. 
+In this case, the events detected across the two data sources (`observed` and `predicted`) are combined by forming their intersection and aggregated by finding the maximum period spanned by the pairs of intersecting events. Otherwise, default parameter values are used for event detection. The timing errors are then calculated for each pair of detected (intersected) events. In this context, the "time to peak" is the duration between the event start time and the time of the maximum value within the event period and the "time to peak error" is the `predicted` "time to peak" minus the `observed` "time to peak", i.e., a positive value implies that the `predicted` peak was too late. Summary statistics are also requested, specifically the mean and standard deviation of the timing errors across all cases. 
 
 This results in the following detected events (shaded):
 
