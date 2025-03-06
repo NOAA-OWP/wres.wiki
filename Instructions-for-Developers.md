@@ -56,6 +56,16 @@ and select the Scheme (Gear button/downarrow),
 
 `[repository clone]/devUtils/wres_idea_format_settings.xml`
 
+# About WRES version numbers
+
+Each module or component in WRES is versioned or identified, from @.jar@ files out to @.zip@ files out to enclosing images and out to configuration referencing the Docker/Podman images.
+
+The pattern used in the build script is to version a module after the latest commit of that module. The first portion of the version is the ISO 8601 commit date with no dashes. This is the date of the commit not the date of the build. The second portion of the version is the short git id of the commit. Again, the id of the commit. For example, @wres-metrics-20180618-dff0279.jar@ is the metrics module or @wres-tasker-20180628-072bfc1.zip@ is the tasker component.
+
+The intent of using both a date and a hash is for user-friendliness without compromising precision of identity. A more precise version could be had by using the full commit id, e.g. @wres-tasker-072bfc1d857bdeff344737a262bb83a852cce7de.zip@ but this does not give humans any idea of which is earlier and later. A more human-friendly version may be @wres-tasker-20180628T125113-0500.zip@ but that seems a little verbose as well. Short and precise is @wres-tasker-20180628-072bfc1.zip@.
+
+Docker/Podman identifies images by the contents, even more precisely than our git commit id versions.
+
 # Instructions for editing wikis
 
 Writing and editing wikis comes with two rules:
