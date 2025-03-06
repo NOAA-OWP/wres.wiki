@@ -4,7 +4,7 @@ Basic instructions for cloning, building, and unit testing the WRES software, as
 
 # Instructions for developing WRES in an IDE
 
-Instructions below are provided for "Eclipse":https://www.eclipse.org/downloads/ and "IntelliJ IDEA":https://www.jetbrains.com/idea/download/(community edition), which are the IDEs that have been employed by the WRES team developers. Of those two, Intellij IDEA is recommended. Note that, when setting up Eclipse, choose "Java Developer" profile to be installed.
+Instructions below are provided for [Eclipse](https://www.eclipse.org/downloads) and [IntelliJ IDEA](https://www.jetbrains.com/idea/download)(community edition), which are the IDEs that have been employed by the WRES team developers. Of those two, Intellij IDEA is recommended. Note that, when setting up Eclipse, choose "Java Developer" profile to be installed.
 
 ## What version of Java do I need? 
 
