@@ -1,5 +1,7 @@
 **This wiki is under construction; see [GitHub #57](https://github.com/NOAA-OWP/wres/issues/57)**
 
+Basic instructions for cloning, building, and unit testing the WRES software, as well as executing it with a simple example, are provided in the [landing page](https://github.com/NOAA-OWP/wres) for this WRES GitHub project. This wiki provides more detailed instructions related to specific needs of developers or links to other wiki pages to provide that information.
+
 # Instructions for developing WRES in an IDE
 
 Instructions below are provided for "Eclipse":https://www.eclipse.org/downloads/ and "IntelliJ IDEA":https://www.jetbrains.com/idea/download/(community edition), which are the IDEs that have been employed by the WRES team developers. Of those two, Intellij IDEA is recommended. Note that, when setting up Eclipse, choose "Java Developer" profile to be installed.
