@@ -1,5 +1,61 @@
 **This wiki is under construction; see [GitHub #57](https://github.com/NOAA-OWP/wres/issues/57)**
 
+# Instructions for developing WRES in an IDE
+
+Instructions below are provided for "Eclipse":https://www.eclipse.org/downloads/ and "IntelliJ IDEA":https://www.jetbrains.com/idea/download/(community edition), which are the IDEs that have been employed by the WRES team developers. Of those two, Intellij IDEA is recommended. Note that, when setting up Eclipse, choose "Java Developer" profile to be installed.
+
+## What version of Java do I need? 
+
+Use your package manager to install the latest OpenJDK >17. As described below, the WRES uses a Gradle toolchain, so builds through Gradle will automatically employ the correct version of Java. This local install is necessary in order for the IDE to employ the correct version of Java, or a compatible version, when building through the IDE during development.
+
+## How do I prepare my IDE for WRES development?
+
+The WRES uses the Gradle build tool:
+
+https://docs.gradle.org/current/userguide/userguide.html
+
+You will need to install a Gradle plugin for your IDE. It is also recommended that you install tools to help with static analysis, such as SonarLint, and a protocol buffers plugin to work with protocol buffers, which are used for messaging between various modules.
+
+## How do I setup a development project in my IDE given I already have a clone of the repository?
+
+In both Eclipse and IntelliJ IDEA, import the WRES project, using your clone, into your IDE. Be sure to import it as a Gradle project.
+
+## How should I build the code and unit test the software within the IDEA?
+
+You should delegate to Gradle when building and testing the project in order to ensure accurate/consistent builds. The project may not build accurately when delegating to your IDE. 
+
+To select the build environment in IDEA, navigate to Settings -> Build, Execution, Deployment -> Gradle and choose Gradle (default) for Build and run using and Run tests using (tested with IDEA version 2022.3.2 Community Edition). In between a full clean/build, you may elect to use the IDE build tools, in order to achieve improved performance. For example, when developing unit tests, it is quicker to build and run these tests using the IDE.
+
+As of 20230224, the WRES is built against Java 17. This is managed with a Gradle toolchain in the build.gradle of each project. The purpose of the toolchain is to acquire (if needed) and apply a compatible JDK during the build pipeline, rather than delegate to whatever JDK is being used to run the Gradle daemon.
+
+## How do I setup code formatting rules employed for WRES development?
+
+To facilitate following the established OWP/WRES guidelines on formatting, there are formatting rules in the repository for Eclipse and IntelliJ IDEA.
+
+**For Eclipse users**, there are two files to import. Navigate to,
+
+Window -> Preferences -> Java -> Code Style -> Clean Up
+
+and import,
+
+`[repository clone]/devUtils/wres_eclipse_cleanup_profile.xml`
+
+Then, navigate to,
+
+Window -> Preferences -> Java -> Code Style -> Formatter
+
+and import,
+
+`[repository clone]/devUtils/wres_eclipse_format_settings.xml`
+
+**For intellij idea users**, there is one file to import. Navigate to,
+
+File -> Settings -> Editor -> Java
+
+and select the Scheme (Gear button/downarrow),
+
+`[repository clone]/devUtils/wres_idea_format_settings.xml`
+
 # Instructions for editing wikis
 
 Writing and editing wikis comes with two rules:
