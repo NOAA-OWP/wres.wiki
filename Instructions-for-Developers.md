@@ -68,13 +68,13 @@ The system tests require large data sets currently only available from NOAA's Go
 
 The system testing data consists of multiple zip files. Once received, create a directory to hold the data; that directory will be referred to as `systests_data`, below. Do the following with each file provided by the WRES team:
 
-1. `wres_system_testing_data.nwmVector.[timestamp].tgz`: Unpackage the file into the `systests data` directory, itself, creating the subdirectory `nwmVector`.
+1. `wres_system_testing_data.nwmVector.[timestamp].tgz`: Unpackage the file into the `systests_data` directory, itself, creating the subdirectory `nwmVector`.
 
-2. `wres_system_testing_data.[timestamp].tgz`: Unpackage the file into the `systests data` directory, creating several directories.
+2. `wres_system_testing_data.[timestamp].tgz`: Unpackage the file into the `systests_data` directory, creating several directories.
 
-3. `wres_system_testing_data.baselineValidation.[timestamp].tgz`: Unpackage the file into the `systests data` directory, creating subdirectory `archive/baselineValidationExample`.
+3. `wres_system_testing_data.baselineValidation.[timestamp].tgz`: Unpackage the file into the `systests_data` directory, creating subdirectory `archive/baselineValidationExample`.
 
-4. `wres_system_testing_data.griddedExamples.masked.[timestamp].tgz`: Unpackage the file into the `systests data` directory, creating `griddedExamples`. Then do the following:
+4. `wres_system_testing_data.griddedExamples.masked.[timestamp].tgz`: Unpackage the file into the `systests_data` directory, creating `griddedExamples`. Then do the following:
 
 ```
 cd griddedExamples
@@ -94,7 +94,7 @@ For each of the standard series of tests, the data employed are as follows:
 - 800 series: The `smalldata` directory.
 - 900-912 scenarios: Package 3, above.
 
-Lastly, if provided, the file `CB_DRRC2_enspost_gefs_climatology_20170215.full.tgz` is to be placed in `systests data/archive` and is used for long-run, manual tests stored in the repository.
+Lastly, if provided, the file `CB_DRRC2_enspost_gefs_climatology_20170215.full.tgz` is to be placed in `systests_data/archive` and is used for long-run, manual tests stored in the repository.
 
 ## How do I execute the system tests?
 
@@ -123,7 +123,7 @@ cd build/install/systests
 
 On Windows, be sure to use `gradlew.bat`. 
 
-**4. Create the `data` directory within the current working directory.** In the current working directory after changing directories above, the `data` directory must be created. In Linux environments, a symbolic link named `data` should be created to the `systests data` directory that was created in the previous section. In Windows, the directory created in the previous section should be copied to the current working directory. Per these instructions, the `data` directory will be removed whenever system tests are rerun (by the `rm -rf build` command, above). Hence, be sure to keep the `systests data` in a separate directory on the side.
+**4. Create the `data` directory within the current working directory.** In the current working directory after changing directories above, the `data` directory must be created. In Linux environments, a symbolic link named `data` should be created to the `systests_data` directory that was created in the previous section. In Windows, the directory created in the previous section should be copied to the current working directory. Per these instructions, the `data` directory will be removed whenever system tests are rerun (by the `rm -rf build` command, above). Hence, be sure to keep the `systests_data` in a separate directory on the side.
 
 **5. In the current working directory, run the Gradle command, below, to execute the tests.** The current working directory should be, `[repository clone]/systests/build/install/systests`. Do the following (be sure to set the `[core version]`, `[wres-vis version]`, and `[wres-writing version]` appropriately based on Step 2, above):
 
