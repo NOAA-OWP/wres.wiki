@@ -60,7 +60,7 @@ and select the Scheme (Gear button/downarrow),
 
 # Instructions for running system tests
 
-In addition to unit tests, the WRES includes a suite of system tests declared within the repository under `[repository clone]/systests`. Those system tests should be run before pushing code that could impact the results of those test; in other words, any changes except those to the service layer, which is not tested through the system tests.
+In addition to unit tests, the WRES includes a suite of system tests declared within the repository under `[repository clone]/systests`. Those system tests should be run before pushing code that could impact the results of those tests; in other words, any changes except those to the service layer, which is not tested through the system tests.
 
 ## How do I setup the system testing data? 
 
@@ -100,15 +100,15 @@ Lastly, if provided, the file `CB_DRRC2_enspost_gefs_climatology_20170215.full.t
 
 To run the system tests, do the following:
 
-**1. Build the release `.zips` that are employed by the system tests.** Run the following command at the command line (for Windows, use `./gradlew.bat`): 
+**1. Build the release zip files that are employed by the system tests.** Run the following command at the command line (for Windows, use `./gradlew.bat`): 
 
 `./gradlew distZip`
 
-**2. Identify the versions associated with the following built `.zip` files.** The core, `wres-vis`, and `wres-writing` `.zip` files need to be identified as follows:
+**2. Identify the versions associated with the following built zip files.** The core, `wres-vis`, and `wres-writing` zip files need to be identified as follows:
 
-- Core `.zip` is `./build/distrubtions/wres-[date]-[revision].zip`. 
-- `wres-vis` `.zip` is `./wres-vis/build/distrubtions/wres-[date]-[revision].zip`
-- `wres-writing` `.zip` is `./wres-writing/build/distrubtions/wres-[date]-[revision].zip`
+- Core zip file is `./build/distrubtions/wres-[date]-[revision].zip`. 
+- `wres-vis` zip file is `./wres-vis/build/distrubtions/wres-[date]-[revision].zip`
+- `wres-writing` zip file is `./wres-writing/build/distrubtions/wres-[date]-[revision].zip`
 
 In each case, the _version_ is `[date]-[revision]`. If changes have been made locally, a `-dev` suffix might be added to the revision. If so, be sure to include that with the _version_ when noted below. 
 
