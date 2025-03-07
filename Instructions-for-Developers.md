@@ -117,7 +117,7 @@ In each case, the _version_ is `[date]-[revision]`. If changes have been made lo
 ```
 cd systests
 rm -rf build
-./gradlew installDist
+../gradlew installDist
 cd build/install/systests
 ```
 
