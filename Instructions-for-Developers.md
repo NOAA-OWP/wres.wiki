@@ -100,11 +100,11 @@ Lastly, if provided, the file `CB_DRRC2_enspost_gefs_climatology_20170215.full.t
 
 To run the system tests, do the following:
 
-**1. Build the release @.zips@ that are employed by the system tests.** Run the following command at the command line (for Windows, use `./gradlew.bat`): 
+**1. Build the release `.zips` that are employed by the system tests.** Run the following command at the command line (for Windows, use `./gradlew.bat`): 
 
 `./gradlew distZip`
 
-**2. Identify the versions associated with the following built @.zip@ files.** The core, `wres-vis`, and `wres-writing` `.zip` files need to be identified as follows:
+**2. Identify the versions associated with the following built `.zip` files.** The core, `wres-vis`, and `wres-writing` `.zip` files need to be identified as follows:
 
 - Core `.zip` is `./build/distrubtions/wres-[date]-[revision].zip`. 
 - `wres-vis` `.zip` is `./wres-vis/build/distrubtions/wres-[date]-[revision].zip`
