@@ -58,6 +58,85 @@ and select the Scheme (Gear button/downarrow),
 
 `[repository clone]/devUtils/wres_idea_format_settings.xml`
 
+# Instructions for running system tests
+
+In addition to unit tests, the WRES includes a suite of system tests declared within the repository under `[repository clone]/systests`. Those system tests should be run before pushing code that could impact the results of those test; in other words, any changes except those to the service layer, which is not tested through the system tests.
+
+## How do I setup the system testing data? 
+
+The system tests require large data sets currently only available from NOAA's Google Drive. Until such time as a publicly available location can be identified, if you don't have access to NOAA's Google Drive and would like the system test data, then post a ticket requesting the system testing data, and we will provide it to you. 
+
+The system testing data consists of multiple zip files. Once received, create a directory to hold the data; that directory will be referred to as `systests_data`, below. Do the following with each file provided by the WRES team:
+
+1. `wres_system_testing_data.nwmVector.[timestamp].tgz`: Unpackage the file into the `systests data` directory, itself, creating the subdirectory `nwmVector`.
+
+2. `wres_system_testing_data.[timestamp].tgz`: Unpackage the file into the `systests data` directory, creating several directories.
+
+3. `wres_system_testing_data.baselineValidation.[timestamp].tgz`: Unpackage the file into the `systests data` directory, creating subdirectory `archive/baselineValidationExample`.
+
+4. `wres_system_testing_data.griddedExamples.masked.[timestamp].tgz`: Unpackage the file into the `systests data` directory, creating `griddedExamples`. Then do the following:
+
+```
+cd griddedExamples
+mv land_ellicott_city_masked.snow land_snow_ellicott_city
+mv land_ellicott_city_masked.soilsat land_soilsat_ellicott_city
+mv precip_ellicott_city_masked precip_ellicott_city
+```
+
+In addition to the above data, data within the `systests/smalldata` directory, which is already in the repository, is also employed in system testing. 
+
+For each of the standard series of tests, the data employed are as follows:
+
+- 000 - 400 series: Package 2, above.
+- 500 series: The `smalldata` directory.
+- 600 - 700 series (excluding 650 series, but including 700 series in full): Package 1, above, in addition to the USGS web service for observations.
+- 650 series: Package 4, above.
+- 800 series: The `smalldata` directory.
+- 900-912 scenarios: Package 3, above.
+
+Lastly, if provided, the file `CB_DRRC2_enspost_gefs_climatology_20170215.full.tgz` is to be placed in `systests data/archive` and is used for long-run, manual tests stored in the repository.
+
+## How do I execute the system tests?
+
+To run the system tests, do the following:
+
+**1. Build the release @.zips@ that are employed by the system tests.** Run the following command at the command line (for Windows, use `./gradlew.bat`): 
+
+`./gradlew distZip`
+
+**2. Identify the versions associated with the following built @.zip@ files.** The core, `wres-vis`, and `wres-writing` `.zip` files need to be identified as follows:
+
+- Core `.zip` is `./build/distrubtions/wres-[date]-[revision].zip`. 
+- `wres-vis` `.zip` is `./wres-vis/build/distrubtions/wres-[date]-[revision].zip`
+- `wres-writing` `.zip` is `./wres-writing/build/distrubtions/wres-[date]-[revision].zip`
+
+In each case, the _version_ is `[date]-[revision]`. If changes have been made locally, a `-dev` suffix might be added to the revision. If so, be sure to include that with the _version_ when noted below. 
+
+**3. From the `./systests` directory, remove the `build` directory, setup the `build` directory, and `cd` into the created directory.** On Linux, its the following commands:
+
+```
+cd systests
+rm -rf build
+./gradlew installDist
+cd build/install/systests
+```
+
+On Windows, be sure to use `gradlew.bat`. 
+
+**4. Create the `data` directory within the current working directory.** In the current working directory after changing directories above, the `data` directory must be created. In Linux environments, a symbolic link named `data` should be created to the `systests data` directory that was created in the previous section. In Windows, the directory created in the previous section should be copied to the current working directory. Per these instructions, the `data` directory will be removed whenever system tests are rerun (by the `rm -rf build` command, above). Hence, be sure to keep the `systests data` in a separate directory on the side.
+
+**4. In the current working directory, run the Gradle command, below, to execute the tests.** The current working directory should be, `[repository clone]/systests/build/install/systests`. Do the following (be sure to set the `[core version]`, `[wres-vis version]`, and `[wres-writing version]` appropriately based on Step 2, above):
+
+```
+./gradlew cleanTest test -PversionToTest=[core version] -PgraphicsVersionToTest=[wres-vis version] -PwritingVersionToTest=[wres-writing version] -PwresZipDirectory=../../../../build/distributions/ -PwresGraphicsZipDirectory=../../../../wres-vis/build/distributions/ -PwresWritingZipDirectory=../../../../wres-writing/build/distributions/ -PtestJvmSystemProperties="-Xmx4g -Xms4g -Dwres.dataDirectory=. -Dwres.systemTestingSeed=2389187312693262 -Djava.io.tmpdir=./outputs -Dwres.eventsBrokerAddress=localhost -Dwres.eventsBrokerPort=5673 -Dwres.externalGraphics=true -Dwres.externalNumerics=true -Dwres.startBroker=false" -PtestJvmSystemPropertiesGraphics="-Djava.io.tmpdir=./outputs -Dwres.eventsBrokerAddress=localhost -Dwres.eventsBrokerPort=5673 -Dwres.startBroker=true" -PtestJvmSystemPropertiesWriting="-Djava.io.tmpdir=./outputs -Dwres.eventsBrokerAddress=localhost -Dwres.eventsBrokerPort=5673 -Dwres.startBroker=false" --tests="SystemTestSuite"
+```
+
+In Windows, be sure to use `gradlew.bat`. This `gradlew` command will take several minutes to complete. Individual test logging will be output to the screen as it progresses. 
+
+**5. View the system test results by opening the file `build/reports/tests/test/index.xml` relative to the current working directory in a browser.** 
+
+The current working directory should be, `[repository clone]/systests/build/install/systests`; the path above is relative to that directory. The file will summarize the test results overall. Individual `html` files for each test are in `build/reports/tests/test/classes`. Outputs generated by the tests are written to subdirectories of the `outputs`. Again, stdout is output to the terminal (i.e., `stdout`) in which the tests are being executed. 
+
 # Instructions for editing wikis
 
 Writing and editing wikis comes with two rules:
