@@ -4,6 +4,7 @@
 
 - [Options for Deploying and Operating the WRES](https://github.com/NOAA-OWP/wres/wiki#what-are-the-options-for-deploying-and-operating-wres)
   - [[Obtaining and using the WRES as a standalone application]]
+  - [[Instructions for using a database in a WRES standalone execution]]
   - [[WRES Local Server]]
   - [[WRES Web Service]] (under construction)
 
