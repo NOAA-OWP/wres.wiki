@@ -9,6 +9,19 @@ Discuss creating the database (e.g., wres8), the user (wres_user8), the user pas
 
 Also discuss the minimum number of connections. What does the WRES use by default? 
 
+```
+postgres=# CREATE USER wres_user8;
+CREATE ROLE
+postgres=# create database wres8 owner wres_user8 ;
+CREATE DATABASE
+postgres=# \c wres8 
+postgres=#  create schema wres authorization wres_user8;
+CREATE SCHEMA
+postgres=# ALTER USER wres_user8 WITH PASSWORD '[a suitably long password]';
+ALTER ROLE
+postgres=# ALTER ROLE wres_user8 CONNECTION LIMIT 500;
+```
+
 # How do I direct the WRES to use that database?
 
 System properties should cover it. 
