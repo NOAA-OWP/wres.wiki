@@ -9,6 +9,8 @@ Discuss creating the database (e.g., wres8), the user (wres_user8), the user pas
 
 Also discuss the minimum number of connections. What does the WRES use by default? 
 
+From VLab 111494
+
 ```
 postgres=# CREATE USER wres_user8;
 CREATE ROLE
