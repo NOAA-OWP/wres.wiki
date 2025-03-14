@@ -42,3 +42,15 @@ The WRES is provided the necessary information to connect to a database through 
 _NOTE: Alternatively to specifying the property `wres.password`, if a user is employing a Postgres database, the user's `.pgpass` file in their home directory can be used to indicate the user password. For more information, see https://www.postgresql.org/docs/current/libpq-pgpass.html for more information._
 
 The above system properties must be specified in order for the WRES standalone execution to employ the backend database. That can be done by editing the delivered `bin/wres` (or, in Windows, `bin/wres.bat`) provided in the release package directly. 
+
+# What happens when the WRES evaluation using that database for the first time?
+
+Through "Liquibase":https://www.liquibase.com/, with the first evaluation using the WRES, the database will be setup for use with all necessary tables created and other aspects initialized. That first evaluation should, therefore, be expected to be slower than later evaluations that employ the same database. 
+
+# What if I want to clean the database?
+
+The data stored in the database will not be removed when an evaluation completes. Rather, the data is kept in the database, which will build up over time. That could cause the database to become less performant or even grow larger than the diskspace allocated. Therefore, to facilitate removing all data from earlier evaluations, the WRES should be executed with the `cleandatabase` option. For example,
+
+`bin/wres cleandatabase`
+
+where the `bin/wres` script has been updated to point to the database (see above). In Windows, be sure to use `bin/wres.bat`.  
