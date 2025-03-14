@@ -41,7 +41,7 @@ The WRES is provided the necessary information to connect to a database through 
 
 _NOTE: Alternatively to specifying the property `wres.password`, if a user is employing a Postgres database, the user's `.pgpass` file in their home directory can be used to indicate the user password. For more information, see https://www.postgresql.org/docs/current/libpq-pgpass.html for more information._
 
-The above system properties must be specified in order for the WRES standalone execution to employ the backend database. That can by specifying them within `JAVA_OPTS` in the command line before executing `bin/wres`. For example,
+The above system properties must be specified in order for the WRES standalone execution to employ the backend database. That can be done by specifying them within `JAVA_OPTS` directly in the command line before executing `bin/wres`. For example,
 
 `JAVA_OPTS="-Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] wres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]" ./bin/wres [declaration .yml file]`
 
