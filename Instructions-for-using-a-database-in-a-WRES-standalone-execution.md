@@ -43,7 +43,7 @@ _NOTE: Alternatively to specifying the property `wres.password`, if a user is em
 
 The above system properties must be specified in order for the WRES standalone execution to employ the backend database. That can be done by editing the delivered `bin/wres` (or, in Windows, `bin/wres.bat`) provided in the release package directly. 
 
-# What happens when the WRES evaluation using that database for the first time?
+# What happens when the WRES uses that database for the first time?
 
 Through [Liquibase](https://www.liquibase.com/), with the first evaluation using the WRES, the database will be setup for use with all necessary tables created and other aspects initialized. That first evaluation should, therefore, be expected to be slower than later evaluations that employ the same database. 
 
