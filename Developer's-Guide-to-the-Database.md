@@ -18,7 +18,7 @@ The following query will output the this information about past evaluations:
 
 - the name of the evaluation project, if it has one;
 - the project identity, which is a hash of the declaration;
-- the evaluation id assigned by the WRES upon executing the evaluation;
+- the `evaluation_id` assigned by the WRES upon executing the evaluation (this is visible in the stdout logging of an execution);
 - a substring that shows the execution performed using the WRES (e.g., `execute`, `cleandatabase`, etc.);
 - a flag indicating if the evaluation failed ('t' indicates failure, 'f' success);
 - and timing information, start time, end time, and duration.
@@ -48,4 +48,26 @@ Note that the time period of the query is controlled by the `WHERE start_time > 
 
 ## How can I look at the declaration that was posted for a specific evaluation?
 
-The query to view the 
+Find the `evaluation_id` associated with that specific evaluation using the query mentioned above. Then execute this query:
+
+```sql
+select el.arguments
+from wres.executionlog el
+WHERE evaluation_id = '$EvaluationID';
+```
+
+The output will typically include the keyword `execute` followed by the in-band declaration YAML posted with the execution. For example:
+
+```yaml
+execute label: USGS Stages against LMRFC Forecast Stages
+observed:
+  label: USGS NWIS Stage Observations
+  sources:
+
+... SNIPPED FOR BREVITY ...
+
+output_formats:
+  - csv2
+  - pairs
+  - png
+```
