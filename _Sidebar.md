@@ -38,3 +38,4 @@
   - [[Event detection]]
 
 - [[Instructions for Developers]]
+  - [[Developer's Guide to the Database]]
