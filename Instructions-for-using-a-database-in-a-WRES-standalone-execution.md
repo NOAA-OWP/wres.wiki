@@ -30,7 +30,7 @@ postgres=# ALTER ROLE wres_user8 CONNECTION LIMIT 500;
 
 # How do I direct the WRES to use that database?
 
-The WRES is provided the necessary information to connect to a database through these system properties:
+The WRES must provided the necessary information to connect to a database through these system properties:
 
 - `-Dwres.useDatabase=true`: `true` if a database is to be used. By default, this is `false` indicating an in-memory execution.
 - `-Dwres.databaseHost=[hostname of database sever]`: Specifies the hostname of the database server including the domain.
@@ -41,11 +41,46 @@ The WRES is provided the necessary information to connect to a database through 
 
 _NOTE: Alternatively to specifying the property `wres.password`, if a user is employing a Postgres database, the user's `.pgpass` file in their home directory can be used to indicate the user password. For more information, see https://www.postgresql.org/docs/current/libpq-pgpass.html for more information._
 
-The above system properties must be specified in order for the WRES standalone execution to employ the backend database. That can be done by specifying them within `JAVA_OPTS` directly in the command line before executing `bin/wres`. For example,
+## Where do I specify those properties?
+
+The recommended approach to providing the above system properties to the WRES is by specifying `JAVA_OPTS` directly in the command line before executing `bin/wres`. For example, 
 
 `JAVA_OPTS="-Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] wres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]" ./bin/wres [declaration .yml file]`
 
-Alternatively, the delivered `bin/wres` (or, in Windows, `bin/wres.bat`) file can be edited directly to include the properties.
+However, if you are going to run evaluations repeatedly and would rather not specify the above options with each execution, then there are two alternatives, each of which involves editing a delivered file (meaning that, when a new release of the WRES is obtained, these files will need to be modified again):
+
+- Edit the delivered `bin/wres` (or, in Windows, `bin/wres.bat`) script to include the value of `JAVA_OPTS` shown above, but exported near the top of the script. For example:
+
+`export JAVA_OPTS="$JAVA_OPTS -Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] wres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]"`
+
+- Edit the file, `lib/conf/wresconfig.xml` to indicate the system properties within the `database` element. The default options are shown here:
+
+```xml
+    <database>
+        <!-- When a jdbcUrl is specified, it overrides host, type, name, port.
+             Use either jdbcUrl or host. If you're using url, change to host
+             instead. To try h2 in-memory db, uncomment the following line. -->
+        <!--  <jdbcUrl>jdbc:h2:mem:test;MODE=PostgreSQL;TRACE_LEVEL_FILE=4;DB_CLOSE_DELAY=-1;INIT=create schema if not exists wres\;</jdbcUrl> -->
+        <host>localhost</host>
+        <username>wres_user</username>
+        <name>wres</name>
+        <port>5432</port>
+        <database_type>postgresql</database_type>
+        <max_idle_time>80</max_idle_time>
+        <!-- Important: the sum of the max_pool_size settings of WRES instances
+                 that connect to a shared database instance must be equal to or
+                 less than the database instance's maximum connection settings 
+                 else the WRES instances will see gnarly-looking exceptions 
+                 such as "org.postgresql.util.PSQLException: FATAL: remaining 
+                 connection slots are reserved for non-replication superuser 
+                 connections" -->
+        <max_pool_size>13</max_pool_size>
+        <use_ssl>true</use_ssl>
+        <certificate_file_to_trust>classpath:DODSWCA_60.pem</certificate_file_to_trust>
+    </database>
+```
+
+Just modify the `host`, `username`, `name` (database name)`, or other arguments appropriately.
 
 # What happens when the WRES uses that database for the first time?
 
