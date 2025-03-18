@@ -1,6 +1,6 @@
 **This wiki is under construction; see [GitHub #57](https://github.com/NOAA-OWP/wres/issues/57)**
 
-Basic instructions for cloning, building, and unit testing the WRES software, as well as executing it with a simple example, are provided in the [landing page](https://github.com/NOAA-OWP/wres) for this WRES GitHub project. This wiki provides more detailed instructions related to specific needs of developers or links to other wiki pages to provide that information.
+Basic instructions for cloning, building, and unit testing the WRES software, as well as executing it as a standalone with a simple example, are provided in the [landing page](https://github.com/NOAA-OWP/wres) for this WRES GitHub project as well as [this subsection](https://github.com/NOAA-OWP/wres/wiki/Obtaining-and-using-the-WRES-as-a-standalone-application#what-if-i-want-to-clone-the-repository-and-build-the-wres-for-local-use) of the wiki, [[Obtaining and using the WRES as a standalone application]]. This wiki provides more detailed instructions related to specific needs of developers or links to other wiki pages to provide that information.
 
 # Instructions for developing WRES in an IDE
 
