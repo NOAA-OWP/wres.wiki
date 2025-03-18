@@ -43,7 +43,7 @@ _NOTE: Alternatively to specifying the property `wres.password`, if a user is em
 
 ## Where do I specify those properties?
 
-The recommended approach to providing the above system properties to the WRES is by specifying `JAVA_OPTS` directly in the command line before executing `bin/wres`. For example, 
+The recommended approach to providing the above system properties to the WRES is by specifying `JAVA_OPTS` directly in the command line before executing `bin/wres`, as explained in [this section](https://github.com/NOAA-OWP/wres/wiki/Obtaining-and-using-the-WRES-as-a-standalone-application#how-do-i-increase-the-memory-or-change-other-settings) of [[Obtaining and using the WRES as a standalone application]]. For example, 
 
 `JAVA_OPTS="-Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] wres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]" ./bin/wres [declaration .yml file]`
 
