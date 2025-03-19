@@ -17,7 +17,6 @@ This is a view of the explicitly related data tables from WRES Release 6.0:
 The following query will output the this information about past evaluations:
 
 - the name of the evaluation project, if it has one;
-- the project identity, which is a hash of the declaration;
 - the `evaluation_id` assigned by the WRES upon executing the evaluation (this is visible in the stdout logging of an execution);
 - a substring that shows the execution performed using the WRES (e.g., `execute`, `cleandatabase`, etc.);
 - a flag indicating if the evaluation failed ('t' indicates failure, 'f' success);
@@ -29,10 +28,6 @@ FROM wres.executionlog el
 WHERE start_time > '2025-01-30 12:00:00Z'
 ORDER BY start_time;
 ```
-
-
-where start_time > CURRENT_DATE - '7 days'
-
 
 Note that the time period of the query is controlled by the `WHERE start_time > ...` condition. Example output:
 
