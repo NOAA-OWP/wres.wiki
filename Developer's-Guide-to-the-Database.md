@@ -29,7 +29,7 @@ WHERE start_time > '2025-01-30 12:00:00Z'
 ORDER BY start_time;
 ```
 
-Note that the time period of the query is controlled by the `WHERE start_time > ...` condition. Example output:
+Note that the time period of the query is controlled by the `WHERE start_time > ...` condition; specify the date appropriately. Example output:
 
 ```
                   project_name                   |        evaluation_id        |  substring  | failed |         start_time         |          end_time          |   duration_minutes    
