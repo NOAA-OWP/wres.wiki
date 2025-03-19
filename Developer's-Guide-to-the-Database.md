@@ -24,25 +24,29 @@ The following query will output the this information about past evaluations:
 - and timing information, start time, end time, and duration.
 
 ```sql
-SELECT el.project_name, MD5(el.project) as project_identity, el.evaluation_id, substring(el.arguments,0,12) , el.failed, el.start_time, el.end_time, (extract (epoch from el.end_time) - extract (epoch from el.start_time)) / 60 as duration_minutes
+SELECT el.project_name, el.evaluation_id, substring(el.arguments,0,12) , el.failed, el.start_time, el.end_time, (extract (epoch from el.end_time) - extract (epoch from el.start_time)) / 60 as duration_minutes
 FROM wres.executionlog el
 WHERE start_time > '2025-01-30 12:00:00Z'
 ORDER BY start_time;
 ```
 
+
+where start_time > CURRENT_DATE - '7 days'
+
+
 Note that the time period of the query is controlled by the `WHERE start_time > ...` condition. Example output:
 
 ```
-      project_name       |         project_identity         |        evaluation_id        |  substring  | failed |         start_time         |          end_time          |  duration_minutes  
--------------------------+----------------------------------+-----------------------------+-------------+--------+----------------------------+----------------------------+--------------------
- RFC_AHPS_Flow_30day_CSV | 3cde543d5e0a6f3099d6b0ddcfde004f | JmH3GDkBibJqYVROi51FwmvpXrQ | execute <?x | f      | 2025-01-31 03:13:13.500023 | 2025-01-31 03:33:08.286589 |  19.91310943365097
- RFC_AHPS_Flow_90day_CSV | 7276a5f0d1373c8119e2b48083df4731 | PSZFZS3XP8m1jPtffRDcF0IghJo | execute <?x | f      | 2025-01-31 03:33:40.002301 | 2025-01-31 04:13:19.298909 |  39.65494346618652
- RFC_AHPS_Flow_30day_CSV | 2af6ce3043aa0f680fcfb4963654b1e8 | cBOiO1ROs01rzoXGoOF1WysN3jA | execute <?x | f      | 2025-02-01 04:30:25.848034 | 2025-02-01 04:50:34.11684  | 20.137813433011374
- RFC_AHPS_Flow_90day_CSV | 24aed7f319dbe1a80368c71e1e1c5f98 | rYK4C94wXUEE7dzJczSiSTev_4s | execute <?x | f      | 2025-02-01 04:50:51.867989 | 2025-02-01 05:31:20.303222 |  40.47392054796219
- RFC_AHPS_Flow_30day_CSV | f5b3804e257794295d16e1f671cdd7c6 | MCipX5zWN3yIND1bjWYpevRcGNE | execute <?x | f      | 2025-02-02 03:03:43.791524 | 2025-02-02 03:21:57.738206 | 18.232444699605306
- RFC_AHPS_Flow_90day_CSV | b8e0d573a953e2d37a6eb4bf40362a63 | 0Q55H5HD5vQwJqLil6zk3C5kWqY | execute <?x | f      | 2025-02-02 03:22:08.842404 | 2025-02-02 04:00:34.601305 |  38.42931501865387
- RFC_AHPS_Flow_30day_CSV | b01bd87efa0acbd8a244d6be6aa57b60 | WIFzXqeQhnvECpuCy0sZNh4w-Ek | execute <?x | f      | 2025-02-03 02:59:43.136389 | 2025-02-03 03:17:49.772733 | 18.110605732599893
- RFC_AHPS_Flow_90day_CSV | 86da12cb7f1edc7d3e94aaf2ce7bc8e0 | rzp4eLAB3HtAEFQ-xw1P0IrPm4c | execute <?x | f      | 2025-02-03 03:18:07.656981 | 2025-02-03 03:56:16.704632 |  38.15079418420792
+                  project_name                   |        evaluation_id        |  substring  | failed |         start_time         |          end_time          |   duration_minutes    
+-------------------------------------------------+-----------------------------+-------------+--------+----------------------------+----------------------------+-----------------------
+                                                 |                             | cleandataba | f      | 2025-01-31 00:59:01.041167 | 2025-01-31 00:59:10.546344 |    0.1584196170171102
+ RFC_AHPS_Flow_30day_CSV                         | JmH3GDkBibJqYVROi51FwmvpXrQ | execute <?x | f      | 2025-01-31 03:13:13.500023 | 2025-01-31 03:33:08.286589 |     19.91310943365097
+ RFC_AHPS_Flow_90day_CSV                         | PSZFZS3XP8m1jPtffRDcF0IghJo | execute <?x | f      | 2025-01-31 03:33:40.002301 | 2025-01-31 04:13:19.298909 |     39.65494346618652
+                                                 |                             | cleandataba | f      | 2025-02-01 00:59:01.503902 | 2025-02-01 00:59:22.801637 |   0.35496224959691364
+ NWM_MR_Flow_90day_CSV                           | CvRKdK6TyuNJTXQkHLz-UzF6KTs | execute <?x | f      | 2025-02-01 01:18:49.39509  | 2025-02-01 04:29:53.268882 |    191.06456319888431
+ RFC_AHPS_Flow_30day_CSV                         | cBOiO1ROs01rzoXGoOF1WysN3jA | execute <?x | f      | 2025-02-01 04:30:25.848034 | 2025-02-01 04:50:34.11684  |    20.137813433011374
+ RFC_AHPS_Flow_90day_CSV                         | rYK4C94wXUEE7dzJczSiSTev_4s | execute <?x | f      | 2025-02-01 04:50:51.867989 | 2025-02-01 05:31:20.303222 |     40.47392054796219
+                                                 |                             | cleandataba | f      | 2025-02-02 00:59:00.461623 | 2025-02-02 00:59:04.273611 |   0.06353313525517781
 ...
 ```
 
