@@ -728,7 +728,7 @@ probability_thresholds: [0.1,0.5,0.9]
 
 In this example, the evaluation will consider only those pairs of `observed` and `predicted` values where the `observed` value is greater than each of the 10th, 50th and 90th percentiles of the `observed` values.
 
-<a name="what-if-i-want-to-declare-different-thresholds-for-different-metrics"></a
+<a name="what-if-i-want-to-declare-different-thresholds-for-different-metrics"></a>
 ## 8.2. What if I want to declare different thresholds for different metrics?
 
 All of the declaration options for thresholds that are applied to the evaluation as a whole can be applied equally to individual metrics within the evaluation, if desired. For example, consider the following declaration:
