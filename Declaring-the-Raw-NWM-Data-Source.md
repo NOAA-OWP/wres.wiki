@@ -43,7 +43,7 @@ Any URI that starts with `cdms3://` instructs the WRES to read using the CDMS3 (
 
 The following are the `uri` values to use to obtain data from Google Cloud and Nomads, both available publicly (again, for information on WRDS-Store, only available at the NWC, see the WRES User Support VLab project wiki):
 
-- Google Cloud (S3): cdms3://storage.googleapis.com/national-water-model 
+- Google Cloud (S3): `cdms3://storage.googleapis.com/national-water-model`
 - Nomads (not available in S3, so "https://" must be used): https://nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/prod
 
 # Are there example declarations available?
