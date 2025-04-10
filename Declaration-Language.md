@@ -703,8 +703,11 @@ The acceptable values for the `operator` include:
 -   `greater`;
 -   `greater equal`;
 -   `less`;
--   `less equal`; and
+-   `less equal`;
+-   `between`; and
 -   `equal`.
+
+When declaring thresholds that are `between` two values, `x` and `y`, then these two values form the left-closed interval, `[x,y)` or `x <= value < y`. If only one threshold value is declared, then the upper bound is assumed to be positive infinity. If more than two threshold values are declared, then a new interval will be formed from each new value in the sequence (after the values have been sorted in ascending order of magnitude). For example, when declaring three values, `x`, `y` and `z` where `x` < `y` < `z`, then the following two thresholds will be formed: `[x,y)` and `[y,z)`.
 
 The acceptable values for the `apply_to` include:
 
