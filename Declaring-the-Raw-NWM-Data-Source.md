@@ -11,11 +11,13 @@
   - [Example use of nomads](#example-use-of-nomads)
 <!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
 
-Raw NWM data is provided in a netCDF format, with the files organized in a specific directory structure and file names following a specific convention. A complete archive of that data is available in Google Cloud (all versions lumped together) and the WRDS-Store hosted at the National Water Center (organized by version number). A short archive is also available on Nomads. Instructions for pointing the WRES to those data sources is provided below. 
+Raw NWM data is provided in a netCDF format, with the files organized in a specific directory structure and file names following a specific convention. A complete archive of that data is available in [Google Cloud](https://storage.googleapis.com/national-water-model/) (with all versions lumped together) and the WRDS-Store hosted at the National Water Center (NWC; organized by version number). Two days of data is also available on [NCEP's Nomads server](https://nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/prod/). Instructions for pointing the WRES to those data sources is provided below. 
+
+_NOTE: The WRDS-Store is only available at the NWC and is accessible via the Central OWP WRES hosted at the NWC, so that users at River Forecast Centers can made use of the archive in their evaluations. For mor information on the use of WRDS-Store, see the VLab WRES User Support wiki. This will will focus on the publicly available Google Cloud service for most declaration examples._ 
 
 # What are the data requirements of an NWM data source?
 
-NWM short-range, medium-range deterministic, medium-range ensemble, long-range, and analysis-and-assimilation can be read by the WRES. The analyses are less straightforward to configure. The `feature_id` variable must exist in the netCDF blobs. The variable specified by the user in the declaration `variable` tag will be requested verbatim, so this variable must exist in the netCDF. The `units` attribute must exist for the variable in the netCDF. The features WRES requests from the dataset will be found from the WRES project declaration’s `features` tag, either directly from an NWM feature id declared or indirectly from the WRES feature correlations that WRES is aware of.
+NWM short-range, medium-range deterministic, medium-range ensemble, long-range, and analysis-and-assimilation can be read by the WRES for various configurations (CONUS, Alaska, Hawaii, Puerto Rico). The analyses are less straightforward to configure. The features WRES requests from the netCDF dataset will be determined from the WRES project declaration’s `features` tag, either directly from an NWM feature id declared or indirectly from the WRES feature correlations that WRES is aware of.
 
 # What evaluation declaration is required to read raw NWM data?
 
@@ -35,11 +37,11 @@ The `variable` for the `sources` entry must be declared, as it defines verbatim 
 
 **`uri`**
 
-The `uri` for the `sources` entry specifies a path _prefix_ up until the point where the netCDF blob layout changes, which is the `nwm.yyyyMMdd` directory/folder/bucket. After that file name prefix, the date ranges from the `reference_dates` combined with the `interface` short-hand is used to fill out the remainder of the paths for all blobs. 
+The `uri` for the `sources` entry specifies a _path prefix_ up until the point where the netCDF blob layout changes, which is the `nwm.yyyyMMdd` directory/folder/bucket. After that file name prefix, the date ranges from the `reference_dates` combined with the `interface` short-hand is used to fill out the remainder of the paths for all blobs. 
 
-Any URI starting with "cdms3://" will be read using UCAR CDM S3 capabilities, whereas any URI starting with just "https://" or any other protocol will be accessed simply as files. +In all cases where S3 is available, it is highly recommended that S3 is used since it is much more performant.+ 
+Any URI starting with "cdms3://" will be read using UCAR CDM S3 capabilities, whereas any URI starting with just "https://" or any other protocol will be accessed simply as files using the UCAR CDM. +In all cases where S3 is available, it is highly recommended that S3 is used since it is much more performant.+ 
 
-The following are the `uri` values to use to obtain data from Google Cloud and Nomads, both available publicly (for information on WRDS-Store, only available at the NWC, see the WRES User Support VLab project wiki):
+The following are the `uri` values to use to obtain data from Google Cloud and Nomads, both available publicly (again, for information on WRDS-Store, only available at the NWC, see the WRES User Support VLab project wiki):
 
 - Google Cloud (S3): cdms3://storage.googleapis.com/national-water-model 
 - Nomads (not available in S3, so "https://" must be used): https://nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/prod
@@ -106,9 +108,9 @@ The NWC WRDS-Store archive includes a version number within the URLs that allows
 predicted:
   label: NWM Medium Range Ensemble
   sources:
-    - uri: https://[omitted URL]/nwm/2.2
+    - uri: https://[omitted WRDS-Store URL]/nwm/2.2
       interface: nwm medium range deterministic channel rt conus hourly
-    - uri: https://[omitted URL]/nwm/2.1
+    - uri: https://[omitted WRDS-Store URL]/nwm/2.1
       interface: nwm medium range deterministic channel rt conus hourly
   variable: streamflow
 ``` 
