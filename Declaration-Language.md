@@ -36,7 +36,8 @@
   - [9.1. How do I declare a regular sequence of temporal pools?](#91-how-do-i-declare-a-regular-sequence-of-temporal-pools)
   - [9.2. Can I declare a regular sequence of temporal pools that overlap each other?](#92-can-i-declare-a-regular-sequence-of-temporal-pools-that-overlap-each-other)
   - [9.3. Can I declare an irregular sequence of temporal pools?](#93-can-i-declare-an-irregular-sequence-of-temporal-pools)
-  - [9.4 How can I pool spatially, over the geographic features of an evaluation?](#94-how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation)
+  - [9.4. Can I declare more than one sequence of pools in an evaluation?](#94-can-i-declare-more-than-one-sequence-of-pools-in-an-evaluation)
+  - [9.5. How can I pool spatially, over the geographic features of an evaluation?](#95-how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation)
 - [10. How do I declare the desired timescale (e.g., accumulation period)?](#10-how-do-i-declare-the-desired-timescale-eg-accumulation-period)
   - [10.1. How do I declare a fixed timescale?](#101-how-do-i-declare-a-fixed-timescale)
   - [10.2. Can I declare a timescale that spans certain dates?](#102-can-i-declare-a-timescale-that-spans-certain-dates)
@@ -917,6 +918,20 @@ lead_time_pools:
   unit: hours
 ```
 
+When evaluating a recent historical period, it may be simpler to visualize a sequence that moves backwards in time from the `maximum` (e.g., "today"), rather than counting forwards in time from the `minimum`. This is achieved with the `reverse: true` flag, as follows:
+
+```
+reference_dates:
+  minimum: 2024-03-01T00:00:00Z
+  maximum: 2025-03-31T00:00:00Z
+reference_date_pools:
+  period: 60
+  unit: days
+  reverse: true
+```
+
+In this case, the first pool will end on 2025-03-31T00:00:00Z and will span a `period` of 60 days prior to this datetime, with the remaining pools counting backwards in time every 60 days.
+
 <a name="can-i-declare-a-regular-sequence-of-temporal-pools-that-overlap-each-other"></a>
 ## 9.2. Can I declare a regular sequence of temporal pools that overlap each other?
 
@@ -996,8 +1011,28 @@ time_pools:
 
 For consistency with pools that are declared in a regular sequence, the `minimum` is always _exclusive_, whereas the `maximum` is inclusive. This allows for pools to overlap on a common boundary, which is more intuitive to declare, without the same time-series events falling into two separate pools, which is generally unintended/undesirable. However, in all contexts other than `time_pools`, the `minimum` and `maximum` values are inclusive.
 
+<a name="can-i-declare-more-than-one-sequence-of-pools-in-an-evaluation"></a>
+## 9.4 Can I declare more than one sequence of pools in an evaluation?
+
+Yes, more than one sequence of pools may be declared as a list. For example, consider the following:
+
+```
+reference_dates:
+  minimum: 2024-03-01T00:00:00Z
+  maximum: 2055-03-31T00:00:00Z
+reference_date_pools:
+  - period: 30
+    unit: days
+  - period: 60
+    unit: days
+  - period: 90
+    unit: days
+``` 
+
+In this case, the evaluation will include three separate sequences of `reference_date_pools`. The first sequence will begin at a reference datetime of `2024-03-01T00:00:00Z` and will span a `period` of 30 days, repeating every 30 days. The second sequence will begin on `2024-03-01T00:00:00Z` and will span a `period` of 60 days, repeating every 60 days. Finally, the third sequence will begin on `2024-03-01T00:00:00Z` and will span a `period` of 90 days, repeating every 90 days.
+
 <a name="how-can-i-pool-spatially-over-the-geographic-features-of-an-evaluation"></a>
-## 9.4 How can I pool spatially, over the geographic features of an evaluation?
+## 9.5 How can I pool spatially, over the geographic features of an evaluation?
 
 An evaluation answers a question (e.g., about forecast quality). When that question is concerned with a geographic area or region, it may be appropriate to gather and pool together data from several geographic features. However, there will be cases where pooling over geographic features is inappropriate, such as if evaluation land surface variables where evaluation results may vary significantly between features.
 
