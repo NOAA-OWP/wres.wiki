@@ -10,6 +10,7 @@
 
 - [[Instructions for Using WRES]]
   - [[Format Requirements for CSV Files]]
+  - [[Declaring the Raw NWM Data Source]]
   - [[Format Requirements for NetCDF Files]]
   - [[Introductory Resources on Forecast Verification]]
   - [[Instructions for Human Interaction with a WRES Web-service]]
@@ -25,7 +26,6 @@
     - [[Evaluation Declaration Example 3]]
     - [[Evaluation Declaration Example 4]]
     - [[Evaluation Declaration Example 5]]
-  - [[Declaring the Raw NWM Data Source]]
 
 - [[Miscellaneous Capabilities]]
   - [[Evaluation summary statistics]]
