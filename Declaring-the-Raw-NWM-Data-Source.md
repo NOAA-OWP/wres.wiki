@@ -7,7 +7,7 @@
   - [Example declaration for NWM single-valued, medium-range forecasts](#example-declaration-for-nwm-single-valued-medium-range-forecasts)
   - [Example declaration for NWM ensemble, medium-range forecasts using the legacy NWM Medium Range Ensemble](#example-declaration-for-nwm-ensemble-medium-range-forecasts-using-the-legacy-nwm-medium-range-ensemble)
   - [Example for another variable, such as `qSfcLatRunoff`:](#example-for-another-variable-such-as-qsfclatrunoff)
-  - [Applicable to NWC WRDS-Store: Example combining the NWM medium-range ensemble forecasts for NWM v2.1 and v2.2 into a single evaluation (since the model was unchanged between those versions):](#applicable-to-nwc-wrds-store:-example-combining-the-nwm-medium-range-ensemble-forecasts-for-nwm-v21-and-v22-into-a-single-evaluation-since-the-model-was-unchanged-between-those-versions)
+  - [Applicable to NWC WRDS-Store: Example combining the NWM medium-range ensemble forecasts for NWM v2.1 and v2.2 into a single evaluation (since the model was unchanged between those versions):](#applicable-to-nwc-wrds-store-example-combining-the-nwm-medium-range-ensemble-forecasts-for-nwm-v21-and-v22-into-a-single-evaluation-since-the-model-was-unchanged-between-those-versions)
   - [Example use of nomads](#example-use-of-nomads)
 <!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
 
