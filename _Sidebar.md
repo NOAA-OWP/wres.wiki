@@ -10,7 +10,7 @@
 
 - [[Instructions for Using WRES]]
   - [[Format Requirements for CSV Files]]
-  - [[Reading from NetCDF Files including NWM data]]
+  - [[Format Requirements for NetCDF Files]]
   - [[Introductory Resources on Forecast Verification]]
   - [[Instructions for Human Interaction with a WRES Web-service]]
   - [[Instructions for Programmatic Interaction with a WRES Web-service]]
