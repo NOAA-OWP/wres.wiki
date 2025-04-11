@@ -14,7 +14,7 @@ This is a view of the explicitly related data tables from WRES Release 6.0:
 
 ## How can I view a listing of recently performed evaluations?
 
-The following query will output the this information about past evaluations:
+The following query will output information about past evaluations:
 
 - the name of the evaluation project, if it has one;
 - the `evaluation_id` assigned by the WRES upon executing the evaluation (this is visible in the stdout logging of an execution);
