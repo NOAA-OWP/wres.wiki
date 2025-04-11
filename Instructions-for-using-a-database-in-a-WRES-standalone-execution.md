@@ -2,9 +2,9 @@ To allow for evaluations larger than memory, the WRES supports the use of a rela
 
 # How do I setup the database for use?
 
-To begin, make sure that the database server can allow a sufficient number of connections to support the WRES; 30 (??? check with James!!!) should be the minimum for a single instance of the WRES running with default settings. For Postgres, its the @max_connections@, specified in the Postgres configuration file, that must be set to at least that number.
+To begin, make sure that the database server can allow a sufficient number of connections to support the WRES; 30 (**TODO: DOUBLE CHECK!!!**) should be the minimum for a single instance of the WRES running with default settings. For Postgres, it is the @max_connections@, specified in the Postgres configuration file, that must be set to at least that number.
 
-Also, it is recommended, not required, that the database server is setup for TLS/SSL. If that is done, then, the WRES must be provided the correct certificate authority `.pem` file that can be used to authenticate the server. In Postgres, there are various configuration options involved with setting up TLS/SSL. The configuration option that identifies the CA .pem is `ssl_ca_file`. However, other options determine if SSL is employed (e.g., `ssl = on`), what ciphers are supported (`ssl_ciphers`), the minimum TLS protocol version (`ssl_min_protocol_version`; WRES uses TLSv1.2), and other aspects of TLS/SSL that can impact the ability of the WRES to connect. 
+Also, it is recommended, not required, that the database server is setup for TLS/SSL. If that is done, then, the WRES must be provided the correct certificate authority `.pem` file to trust that can be used to authenticate the server. In Postgres, there are various configuration options involved with setting up TLS/SSL. The configuration option that identifies the CA .pem is `ssl_ca_file`. However, other options determine if SSL is employed (e.g., `ssl = on`), what ciphers are supported (`ssl_ciphers`), the minimum TLS protocol version (`ssl_min_protocol_version`; WRES uses TLSv1.2), and other aspects of TLS/SSL that can impact the ability of the WRES to connect. 
 
 The general steps to setup a database within an identified server are as follows:
 
@@ -30,7 +30,7 @@ postgres=# ALTER ROLE wres_user8 CONNECTION LIMIT 500;
 
 # How do I direct the WRES to use that database?
 
-The WRES must provided the necessary information to connect to a database through these system properties:
+The WRES must be provided the necessary information to connect to a database through these system properties:
 
 - `-Dwres.useDatabase=true`: `true` if a database is to be used. By default, this is `false` indicating an in-memory execution.
 - `-Dwres.databaseHost=[hostname of database sever]`: Specifies the hostname of the database server including the domain.
@@ -39,19 +39,19 @@ The WRES must provided the necessary information to connect to a database throug
 - `-Dwres.certificateFileToTrust=[CA .pem file]`: The name of the CA .pem file to employ in authenticating the database server. If not specified, no TLS/SSL is performed when communicating with the database server.
 - `-Dwres.password=[database password]`: The password to use when accessing the database.
 
-_NOTE: Alternatively to specifying the property `wres.password`, if a user is employing a Postgres database, the user's `.pgpass` file in their home directory can be used to indicate the user password. For more information, see https://www.postgresql.org/docs/current/libpq-pgpass.html for more information._
+_NOTE: Alternatively to specifying the property `wres.password`, if a user is employing a Postgres database, the user's `.pgpass` file in their home directory can be used to indicate the user password. For more information, see https://www.postgresql.org/docs/current/libpq-pgpass.html._
 
 ## Where do I specify those properties?
 
 The recommended approach to providing the above system properties to the WRES is by specifying `JAVA_OPTS` directly in the command line before executing `bin/wres`, as explained in [this section](https://github.com/NOAA-OWP/wres/wiki/Obtaining-and-using-the-WRES-as-a-standalone-application#how-do-i-increase-the-memory-or-change-other-settings) of [[Obtaining and using the WRES as a standalone application]]. For example, 
 
-`JAVA_OPTS="-Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] wres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]" ./bin/wres [declaration .yml file]`
+`JAVA_OPTS="-Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] -Dwres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]" ./bin/wres [declaration .yml file]`
 
 However, if you are going to run evaluations repeatedly and would rather not specify the above options with each execution, then there are two alternatives, each of which involves editing a delivered file (meaning that, when a new release of the WRES is obtained, these files will need to be modified again):
 
 - Edit the delivered `bin/wres` (or, in Windows, `bin/wres.bat`) script to include the value of `JAVA_OPTS` shown above, but exported near the top of the script. For example:
 
-`export JAVA_OPTS="$JAVA_OPTS -Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] wres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]"`
+`export JAVA_OPTS="$JAVA_OPTS -Dwres.useDatabase=true -Dwres.databaseHost=[hostname] -Dwres.databaseName=[db name] -Dwres.username=[user] -Dwres.certificateFileToTrust=[.pem file] -Dwres.password=[db password]"`
 
 - Edit the file, `lib/conf/wresconfig.xml` to indicate the system properties within the `database` element. The default options are shown here:
 
