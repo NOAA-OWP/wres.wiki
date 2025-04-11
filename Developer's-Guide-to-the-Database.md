@@ -14,13 +14,13 @@ This is a view of the explicitly related data tables from WRES Release 6.0:
 
 ## How can I view a listing of recently performed evaluations?
 
-The following query will output information about past evaluations:
+The query below will output this information about past evaluations:
 
-- the name of the evaluation project, if it has one;
+- the name (i.e., `label`) of the evaluation project, if it has one;
 - the `evaluation_id` assigned by the WRES upon executing the evaluation (this is visible in the stdout logging of an execution);
-- a substring that shows the execution performed using the WRES (e.g., `execute`, `cleandatabase`, etc.);
-- a flag indicating if the evaluation failed ('t' indicates failure, 'f' success);
-- and timing information, start time, end time, and duration.
+- a substring that shows the command executed using the WRES (e.g., `execute`, `cleandatabase`, etc.);
+- a flag indicating if the evaluation failed (`t` indicates failure, `f` success);
+- and timing information: start time, end time, and duration.
 
 ```sql
 SELECT el.project_name, el.evaluation_id, substring(el.arguments,0,12) , el.failed, el.start_time, el.end_time, (extract (epoch from el.end_time) - extract (epoch from el.start_time)) / 60 as duration_minutes
@@ -52,7 +52,7 @@ Find the `evaluation_id` associated with that specific evaluation using the quer
 ```sql
 select el.arguments
 from wres.executionlog el
-WHERE evaluation_id = '$EvaluationID';
+WHERE evaluation_id = '[evaluation_id]';
 ```
 
 The output will typically include the keyword `execute` followed by the in-band declaration YAML posted with the execution. For example:
