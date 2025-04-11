@@ -139,7 +139,7 @@ The current working directory should be, `[repository clone]/systests/build/inst
 
 ## Can I run the system tests using a database?
 
-Yes, you can. Instructions are provided in [Instructions for using a database in a WRES standalone execution]. The parameters that support use of the database noted in [this section](https://github.com/NOAA-OWP/wres/wiki/Instructions-for-using-a-database-in-a-WRES-standalone-execution#how-do-i-direct-the-wres-to-use-that-database) must be inserted into the command, above, immediately after `-Xmx4g -Xms4g`. 
+Yes, you can. Instructions are provided in [[Instructions for using a database in a WRES standalone execution]]. The parameters that support use of the database noted in [this section](https://github.com/NOAA-OWP/wres/wiki/Instructions-for-using-a-database-in-a-WRES-standalone-execution#how-do-i-direct-the-wres-to-use-that-database) must be inserted into the command, above, immediately after `-Xmx4g -Xms4g`. 
 
 # Instructions for editing wikis
 
