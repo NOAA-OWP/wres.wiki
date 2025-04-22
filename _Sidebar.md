@@ -36,7 +36,7 @@
   - [[Units of measurement]]
   - [[Using covariates as filters]]
   - [[Event detection]]
-  - [[How is Climatology Formed for Thresholds and Metrics]]
+  - [[How is Climatology Formed for Thresholds and Metrics?]]
 
 - [[Instructions for Developers]]
   - [[Developer's Guide to the Database]]
