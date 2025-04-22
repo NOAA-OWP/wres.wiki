@@ -78,7 +78,7 @@ To build WRES for local use, clone the repository, and run the following command
 
     ./gradlew check javadoc installDist
 
-This is similar to unzipping the production distribution zip locally. The WRES software will be installed in `build/install/wres` directory, as if unzipped; specifically the same @wres@ and @wres.bat@ files will be found in the `bin` subdirectory.
+This is similar to unzipping the production distribution zip locally. The WRES software will be installed in `build/install/wres` directory, as if unzipped; specifically the same `wres` and `wres.bat` files will be found in the `bin` subdirectory.
 
 ## Running an example evaluation using system testing data available in the cloned repository.
 
