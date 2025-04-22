@@ -70,7 +70,7 @@ The following web services may be accessible options for obtaining input data:
 Files provided to the WRES must be in one of the following formats:
    
 - **WRES-Compliant CSV Files**: The files must follow a specific format, described at [[Format Requirements for CSV Files]].
-- **CHPS/FEWS PI-timeseries XML files**: The files can be gzipped (i.e., *.xml.gz) or tarred and gzipped (see compressed archives, below). However, they may not be gzipped XML files that are then tarred (i.e., a .tar containing .xml.gz is not allowed).
+- **CHPS/FEWS PI-timeseries XML files**: The format is described in a public wiki published by Deltares [here](https://publicwiki.deltares.nl/display/FEWSDOC/Delft-Fews+Published+Interface+timeseries+Format+%28PI%29+Import). The files can be gzipped (i.e., *.xml.gz) or tarred and gzipped (see compressed archives, below). However, they may not be gzipped XML files that are then tarred (i.e., a .tar containing .xml.gz is not allowed).
 - **Fast-Infoset encoded CHPS/FEWS PI-timeseries XML files**: The files can be gzipped (i.e., *.fi.gz) or tarred and gzipped (see compressed archives, below). However, they may not be gzipped files that are then tarred (i.e., a .tar containing .fi.gz is not allowed).
 - **NWS datacard format files**: This format is allowed for observed or simulation data only. *It is highly recommended that this format be avoided if possible.* It insufficiently describes the data contained, therefore requiring specification of declaration that other formats do not.
 - **WRDS-JSON Format Files**: WRDS services will use a JSON format for data interchange. The WRES can also read data formatted following WRDS-JSON from flat files. 
