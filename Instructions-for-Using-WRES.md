@@ -113,7 +113,7 @@ The data for all sources can either be,
 1. a web service to which the WRES has access, such as USGS NWIS or WRDS (if running in the NWC network);
 1. a file local to the WRES instance and to which it has read permissions;
 1. a file placed online in a location the WRES can access;
-1. a file posted directly to the COWRES instance (if a WRES web-service instance is being used; see below; `covariates` data cannot yet be posted).
+1. a file posted directly to the COWRES instance (if a WRES web-service instance is being used; see below; thresholds and `covariates` data cannot yet be posted).
 
 ## Posting data directly to a WRES web-service
 
