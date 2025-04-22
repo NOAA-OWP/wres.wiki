@@ -5,8 +5,8 @@ There are two separate uses of _climatology_ within WRES:
 
 The latter is split into two further categories: 
 
-a. an explicit climatological baseline supplied by a user; and<br>
-b. a default climatological baseline that is integral to a particular skill score, such as the Brier skill-score, which is applied when no explicit `baseline` is supplied by the user. 
+a) an explicit climatological baseline supplied by a user; and<br>
+b) a default climatological baseline that is integral to a particular skill score, such as the Brier skill-score, which is applied when no explicit `baseline` is supplied by the user. 
 
 In all cases, the climatological data is at the same temporal scale, and in the same measurement units as the evaluation pairs.
 
