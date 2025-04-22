@@ -32,7 +32,7 @@
   - [[List of metrics available]]
   - [[Pooling geographic features]]
   - [[Sampling uncertainty assessment]]
-  - [[Time Scale and Rescaling Time Series]]
+  - [[Time scale and rescaling time series]]
   - [[Units of measurement]]
   - [[Using covariates as filters]]
   - [[Event detection]]
