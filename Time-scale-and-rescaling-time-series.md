@@ -1,6 +1,6 @@
 # Table of Contents
 
--   [Time Scale and Rescaling Time Series](#time-scale-and-rescaling-time-series)
+-   [Time scale and rescaling time series](#time-scale-and-rescaling-time-series)
     -   [What is a time scale?](#what-is-a-time-scale)
     -   [What is rescaling?](#what-is-rescaling)
     -   [How does the WRES represent a time scale?](#how-does-the-wres-represent-a-time-scale)
