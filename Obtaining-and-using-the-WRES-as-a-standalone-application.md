@@ -8,7 +8,7 @@
   - [Running an example evaluation using system testing data available in the cloned repository.](#running-an-example-evaluation-using-system-testing-data-available-in-the-cloned-repository)
 - [Can I use the WRES standalone on an AWIPS machine?](#can-i-use-the-wres-standalone-on-an-awips-machine)
 - [How do I start the WRES?](#how-do-i-start-the-wres)
-- [How do I increase the memory or change other settings?](#how-do-i-increase-the-memory-or-change-other-settings)
+- [How do I increase the memory or change other settings, such as the output directory?](#how-do-i-increase-the-memory-or-change-other-settings)
 - [Can I run large evaluations in the WRES standalone application?](#can-i-run-large-evaluations-in-the-wres-standalone-application)
 - [Can I get support for the WRES standalone application?](#can-i-get-support-for-the-wres-standalone-application)
 <!--- END OF TABLE OF CONTENTS MARKER, DO NOT DELETE -->
