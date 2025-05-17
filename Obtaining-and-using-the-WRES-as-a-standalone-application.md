@@ -106,11 +106,17 @@ For example, if you want to run an existing WRES project contained in a project 
 
     $ ./wres myproject.yml
 
-# How do I increase the memory or change other settings?
+# How do I increase the memory or change other settings, such as the output directory?
 
 You can override Java system properties by appending to the `JAVA_OPTS` environment variable. For example, to run an evaluation project, `myproject.yml`, with an increased amount of memory (e.g., 4028m), you can say this:
 
     JAVA_OPTS="-Xmx4028m" ./wres myproject.yml
+
+To override the output directory, you can say this:
+
+    JAVA_OPTS="-Djava.io.tmpdir=/path/to/desired/output" ./wres myproject.yml
+
+Where `/path/to/desired/output` is your desired path.
 
 # Can I run large evaluations in the WRES standalone application?
 
