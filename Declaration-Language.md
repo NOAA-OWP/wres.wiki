@@ -66,7 +66,8 @@ observed: observations.csv
 predicted: predictions.csv
 ```
 
-In this example, the two datasets contain time-series values in CSV format and they are located in the user’s home directory, otherwise absolute paths must be declared. The WRES will automatically detect the format of the supplied datasets.
+In this example, the two datasets contain time-series values in CSV format and they are located in the user’s home directory, otherwise absolute paths must be declared. The WRES will automatically detect the format of the supplied datasets. The format requirements for CSV files are described here: 
+[[Format Requirements for CSV Files]].
 
 In this example, the WRES will make some reasonable choices about other aspects of the evaluation, such as the metrics to compute (depending on the data it sees) and the statistics formats to write.
 
