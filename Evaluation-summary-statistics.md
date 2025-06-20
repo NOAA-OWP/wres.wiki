@@ -4,10 +4,11 @@ Summary statistics describe or summarize a collection of evaluation statistics, 
 
 # What dimensions can be summarized?
 
-As of WRES v6.19, summary statistics can be produced for each of two dimensions within an evaluation:
+As of WRES v6.32, summary statistics can be produced for each of three dimensions within an evaluation:
 
-1.  All geographic features (e.g., declared as `features`); and
-1.  For each geographic feature group (e.g., declared as `feature_groups`).
+1. All geographic features (e.g., declared as `features`); and
+1. For each geographic feature group (e.g., declared as `feature_groups`); and
+1. Across all `valid_date_pools` (e.g., declared as `valid_Date_pools`). 
 
 # What summary statistics are supported?
 
