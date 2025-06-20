@@ -8,7 +8,7 @@ As of WRES v6.32, summary statistics can be produced for each of three dimension
 
 1. All geographic features (e.g., declared as `features`); and
 1. For each geographic feature group (e.g., declared as `feature_groups`); and
-1. Across all `valid_date_pools` (e.g., declared as `valid_Date_pools`). 
+1. Across all `valid_date_pools` (e.g., declared as `valid_date_pools`). 
 
 # What summary statistics are supported?
 
