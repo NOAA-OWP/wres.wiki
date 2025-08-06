@@ -4,6 +4,8 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
 
 \* To calculate the difference between a `predicted` and `baseline` dataset for this metric, simply add the word `difference` to the metric name.
 
+\+ When the Mean Square Error Skill Score is declared without an explicit `baseline`, a default baseline of climatology is used (i.e., the variance of the observations). In this case, the score is equivalent to the Nash-Sutcliffe Efficiency.
+
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
 <div class="ritz grid-container" dir="ltr">
@@ -115,7 +117,7 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
             <th id="2047196827R12" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">16</div>
             </th>
-            <td class="s2" dir="ltr">Mean Square Error Skill Score</td>
+            <td class="s2" dir="ltr">Mean Square Error Skill Score+</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R13" style="height: 19px;" class="row-headers-background">
