@@ -6,6 +6,8 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
 
 \+ When the Mean Square Error Skill Score is declared without an explicit `baseline`, a default baseline of climatology is used (i.e., the variance of the observations). In this case, the score is equivalent to the Nash-Sutcliffe Efficiency.
 
+ǂ These metrics reveal the paired values directly, rather than summarizing the paired values with statistics. As such, these metrics generate voluminous outputs and should be used with caution, particularly when the evaluation contains a large number of paired values. In such cases, it is not recommended to generate `svg` graphics as these graphics are encoded as uncompressed text, which will be extremely large. The `spaghetti plot` contains the paired values from all ensemble forecast traces, so the outputs associated with this metric are particularly large.
+
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
 <div class="ritz grid-container" dir="ltr">
@@ -31,7 +33,7 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
             <th id="2047196827R1" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">2</div>
             </th>
-            <td class="s1" dir="ltr" rowspan="18">SINGLE VALUED</td>
+            <td class="s1" dir="ltr" rowspan="19">SINGLE VALUED</td>
             <td class="s2" dir="ltr">Bias Fraction*</td>
             <td class="s3" dir="ltr" rowspan="15">SCORE</td>
          </tr>
@@ -124,7 +126,7 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
                <div class="row-header-wrapper" style="line-height: 19px">17</div>
             </th>
             <td class="s4" dir="ltr">Quantile-Quantile Diagram</td>
-            <td class="s5" dir="ltr" rowspan="3">DIAGRAM</td>
+            <td class="s5" dir="ltr" rowspan="4">DIAGRAM</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R14" style="height: 19px;" class="row-headers-background">
@@ -139,16 +141,22 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
             <td class="s4" dir="ltr">Box Plot of Percentage Errors</td>
          </tr>
          <tr style="height: 19px">
-            <th id="2047196827R16" style="height: 19px;" class="row-headers-background">
+            <th id="2047196827R15" style="height: 19px;" class="row-headers-background">
                <div class="row-header-wrapper" style="line-height: 19px">20</div>
             </th>
-            <td class="s1" dir="ltr" rowspan="4">SINGLE VALUED TIME-SERIES</td>
+            <td class="s4" dir="ltr">Scatter plotǂ</td>
+         </tr>
+         <tr style="height: 19px">
+            <th id="2047196827R16" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">21</div>
+            </th>
+            <td class="s1" dir="ltr" rowspan="5">SINGLE VALUED TIME-SERIES</td>
             <td class="s2" dir="ltr">Time-To-Peak Error Summary Statistics</td>
             <td class="s3" dir="ltr" rowspan="2">SCORE</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R17" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">21</div>
+               <div class="row-header-wrapper" style="line-height: 19px">22</div>
             </th>
             <td class="s2 softmerge" dir="ltr">
                <div class="softmerge-inner" style="width:292px;left:-1px">Time-To-Peak Relative Error Summary Statistics</div>
@@ -156,20 +164,26 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R18" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">22</div>
+               <div class="row-header-wrapper" style="line-height: 19px">23</div>
             </th>
             <td class="s2" dir="ltr">Time-To-Peak Error</td>
-            <td class="s6" dir="ltr" rowspan="2">PAIRED VALUES</td>
+            <td class="s6" dir="ltr" rowspan="3">PAIRED VALUES</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R19" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">23</div>
+               <div class="row-header-wrapper" style="line-height: 19px">24</div>
             </th>
             <td class="s4" dir="ltr">Time-To-Peak Relative Error</td>
          </tr>
          <tr style="height: 19px">
+            <th id="2047196827R19" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">25</div>
+            </th>
+            <td class="s4" dir="ltr">Time Series Plotǂ </td>
+         </tr>
+         <tr style="height: 19px">
             <th id="2047196827R20" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">24</div>
+               <div class="row-header-wrapper" style="line-height: 19px">26</div>
             </th>
             <td class="s1" dir="ltr" rowspan="5">DISCRETE PROBABILITY</td>
             <td class="s2" dir="ltr">Brier Score*</td>
@@ -177,32 +191,32 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R21" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">25</div>
+               <div class="row-header-wrapper" style="line-height: 19px">27</div>
             </th>
             <td class="s2" dir="ltr">Brier Skill Score</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R22" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">26</div>
+               <div class="row-header-wrapper" style="line-height: 19px">28</div>
             </th>
             <td class="s2" dir="ltr">Relative Operating Characteristic Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R23" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">27</div>
+               <div class="row-header-wrapper" style="line-height: 19px">29</div>
             </th>
             <td class="s2" dir="ltr">Reliability Diagram</td>
             <td class="s7" dir="ltr" rowspan="2">DIAGRAM</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R24" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">28</div>
+               <div class="row-header-wrapper" style="line-height: 19px">30</div>
             </th>
             <td class="s4" dir="ltr">Relative Operating Characteristic Diagram</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R25" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">29</div>
+               <div class="row-header-wrapper" style="line-height: 19px">31</div>
             </th>
             <td class="s1" dir="ltr" rowspan="7">DICHOTOMOUS</td>
             <td class="s2" dir="ltr">Critical Success Index*</td>
@@ -210,43 +224,43 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R26" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">30</div>
+               <div class="row-header-wrapper" style="line-height: 19px">32</div>
             </th>
             <td class="s2" dir="ltr">Threat Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R27" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">31</div>
+               <div class="row-header-wrapper" style="line-height: 19px">33</div>
             </th>
             <td class="s2" dir="ltr">Equitable Threat Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R28" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">32</div>
+               <div class="row-header-wrapper" style="line-height: 19px">34</div>
             </th>
             <td class="s2" dir="ltr">Frequency Bias*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R29" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">33</div>
+               <div class="row-header-wrapper" style="line-height: 19px">35</div>
             </th>
             <td class="s2" dir="ltr">Peirce Skill Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R30" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">34</div>
+               <div class="row-header-wrapper" style="line-height: 19px">36</div>
             </th>
             <td class="s2" dir="ltr">Probability of Detection*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R31" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">35</div>
+               <div class="row-header-wrapper" style="line-height: 19px">37</div>
             </th>
             <td class="s4" dir="ltr">Probability of False Detection*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R32" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">36</div>
+               <div class="row-header-wrapper" style="line-height: 19px">38</div>
             </th>
             <td class="s1" dir="ltr" rowspan="2">MULTICATEGORY</td>
             <td class="s2" dir="ltr">Contingency Table (2x2)</td>
@@ -254,14 +268,14 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R34" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">38</div>
+               <div class="row-header-wrapper" style="line-height: 19px">39</div>
             </th>
             <td class="s4" dir="ltr">Peirce Skill Score</td>
             <td class="s10" dir="ltr">SCORE</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R35" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">39</div>
+               <div class="row-header-wrapper" style="line-height: 19px">40</div>
             </th>
             <td class="s1" dir="ltr" rowspan="6">ENSEMBLE FORECAST</td>
             <td class="s2" dir="ltr">Sample Size</td>
@@ -269,35 +283,43 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R36" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">40</div>
+               <div class="row-header-wrapper" style="line-height: 19px">41</div>
             </th>
             <td class="s2" dir="ltr">Continuous Ranked Probability Score*</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R37" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">41</div>
+               <div class="row-header-wrapper" style="line-height: 19px">42</div>
             </th>
             <td class="s2" dir="ltr">Continuous Ranked Probability Skill Score</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R38" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">42</div>
+               <div class="row-header-wrapper" style="line-height: 19px">43</div>
             </th>
             <td class="s2" dir="ltr">Rank Histogram</td>
             <td class="s11" dir="ltr">DIAGRAM</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R39" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">43</div>
+               <div class="row-header-wrapper" style="line-height: 19px">44</div>
             </th>
             <td class="s2" dir="ltr">Box Plot of Errors by Observed Value</td>
             <td class="s12" dir="ltr" rowspan="2">BOXPLOT</td>
          </tr>
          <tr style="height: 19px">
             <th id="2047196827R40" style="height: 19px;" class="row-headers-background">
-               <div class="row-header-wrapper" style="line-height: 19px">44</div>
+               <div class="row-header-wrapper" style="line-height: 19px">45</div>
             </th>
             <td class="s4" dir="ltr">Box Plot of Errors by Forecast Value</td>
+         </tr>
+         <tr style="height: 19px">
+            <th id="2047196827R35" style="height: 19px;" class="row-headers-background">
+               <div class="row-header-wrapper" style="line-height: 19px">46</div>
+            </th>
+            <td class="s1" dir="ltr" rowspan="1">ENSEMBLE FORECAST TIME SERIES</td>
+            <td class="s2" dir="ltr">Spaghetti Plotǂ</td>
+            <td class="s3" dir="ltr" rowspan="1">PAIRED VALUES</td>
          </tr>
       </tbody>
    </table>
