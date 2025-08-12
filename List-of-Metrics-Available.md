@@ -6,7 +6,7 @@ When declaring use of the metric in a YAML file, use the name provided in the ta
 
 \+ When the Mean Square Error Skill Score is declared without an explicit `baseline`, a default baseline of climatology is used (i.e., the variance of the observations). In this case, the score is equivalent to the Nash-Sutcliffe Efficiency.
 
-ǂ These metrics reveal the paired values directly, rather than summarizing the paired values with statistics. As such, these metrics generate voluminous outputs and should be used with caution, particularly when the evaluation contains a large number of paired values. In such cases, it is not recommended to generate `svg` graphics as these graphics are encoded as uncompressed text, which will be extremely large. The `spaghetti plot` contains the paired values from all ensemble forecast traces, so the outputs associated with this metric are particularly large.
+ǂ These metrics reveal the paired values directly, rather than summarizing the paired values with statistics. As such, these metrics generate voluminous outputs and should be used with caution, particularly when the evaluation contains a large number of paired values. In such cases, it is not recommended to generate `svg` graphics, as these graphics are encoded with uncompressed text, which will be extremely large. The `spaghetti plot` contains the paired values from all ensemble forecast traces, so the outputs associated with this metric are particularly large.
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link type="text/css" rel="stylesheet" href="resources/sheet.css" >
