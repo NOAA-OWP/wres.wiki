@@ -22,6 +22,7 @@
   - [5.3. How do I constrain analysis times?](#53-how-do-i-constrain-analysis-times)
   - [5.4. How do I declare a seasonal evaluation?](#54-how-do-i-declare-a-seasonal-evaluation)
   - [5.5. How do I perform event detection?](#55-how-do-i-perform-event-detection)
+  - [5.6. How do I ignore values within particular time intervals?](#56-how-do-i-ignore-values-within-particular-time-intervals)
 - [6. How do I declare the measurement units for the evaluation?](#6-how-do-i-declare-the-measurement-units-for-the-evaluation)
   - [6.1. What units does WRES accept and how do I declare them?](#61-what-units-does-wres-accept-and-how-do-i-declare-them)
   - [6.2. What happens if WRES does not understand a unit supplied in a data source?](#62-what-happens-if-wres-does-not-understand-a-unit-supplied-in-a-data-source)
@@ -596,6 +597,29 @@ In this example, the evaluation will consider only those pairs whose valid times
 ## 5.5. How do I perform event detection?
 
 Event detection allows for the automated detection of periods of interest or "events" within time-series datasets for subsequent evaluation. The concept and declaration of event detection is described here: [[Event detection]].
+
+<a name="how-do-i-ignore-values-within-particular-time-intervals"></a>
+## 5.6. How do I ignore values within particular time intervals?
+
+It is sometimes desirable to ignore the time-series values between one or more datetime intervals. For example, some intervals may contain poor quality data that is not omitted from a source format or encoded with a missing value sentinel. Unless these values are explicitly ignored, they will contribute to the evaluation statistics. The `ignore_valid_dates` can be used to declare one or more intervals whose time-series values will be ignored, i.e. no pairs will be produced for these time intervals and the statistics will not reflect the values from these time intervals. For example, to ignore the time-series values between `2023-03-17T00:00:00Z` and `2023-03-19T19:00:00Z`, inclusive, you may declare this:
+
+```
+ignore_valid_dates:
+  minimum: 2023-03-17T00:00:00Z
+  maximum: 2023-03-19T19:00:00Z
+```
+
+Similarly, to ignore the time-series values between two or more separate datetime intervals, you may list them separately:
+
+```
+ignore_valid_dates:
+  - minimum: 2023-03-17T00:00:00Z
+    maximum: 2023-03-19T19:00:00Z
+  - minimum: 2023-05-16T00:00:00Z
+    maximum: 2023-05-23T00:00:00Z
+```
+
+When the objective is to ignore values based on their size, rather than their timing, you should use the `values` filter, which is described in [7. How do I filter the time-series data to consider only values within a range?](#7-how-do-i-filter-the-time-series-data-to-consider-only-values-within-a-range)
 
 <a name="how-do-i-declare-the-measurement-units-for-the-evaluation"></a>
 # 6. How do I declare the measurement units for the evaluation?
