@@ -601,10 +601,10 @@ Event detection allows for the automated detection of periods of interest or "ev
 <a name="how-do-i-ignore-values-within-particular-time-intervals"></a>
 ## 5.6. How do I ignore values within particular time intervals?
 
-It is sometimes desirable to ignore the time-series values between one or more datetime intervals. For example, some intervals may contain poor quality data that is not omitted from a source format or encoded with a missing value sentinel. Unless these values are explicitly ignored, they will contribute to the evaluation statistics. The `ignore_valid_dates` can be used to declare one or more intervals whose time-series values will be ignored, i.e. no pairs will be produced for these time intervals and the statistics will not reflect the values from these time intervals. For example, to ignore the time-series values between `2023-03-17T00:00:00Z` and `2023-03-19T19:00:00Z`, inclusive, you may declare this:
+It is sometimes desirable to ignore the time-series values between one or more datetime intervals. For example, some intervals may contain poor quality data that is not omitted from a source format or encoded with a missing value sentinel. Unless these values are explicitly ignored, they will contribute to the evaluation statistics. The `ignored_valid_dates` can be used to declare one or more intervals whose time-series values will be ignored, i.e. no pairs will be produced for these time intervals and the statistics will not reflect the values from these time intervals. For example, to ignore the time-series values between `2023-03-17T00:00:00Z` and `2023-03-19T19:00:00Z`, inclusive, you may declare this:
 
 ```
-ignore_valid_dates:
+ignored_valid_dates:
   minimum: 2023-03-17T00:00:00Z
   maximum: 2023-03-19T19:00:00Z
 ```
@@ -612,7 +612,7 @@ ignore_valid_dates:
 Similarly, to ignore the time-series values between two or more separate datetime intervals, you may list them separately:
 
 ```
-ignore_valid_dates:
+ignored_valid_dates:
   - minimum: 2023-03-17T00:00:00Z
     maximum: 2023-03-19T19:00:00Z
   - minimum: 2023-05-16T00:00:00Z
