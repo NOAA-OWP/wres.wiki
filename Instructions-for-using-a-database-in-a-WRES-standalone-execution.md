@@ -2,7 +2,7 @@ To allow for evaluations larger than memory, the WRES supports the use of a rela
 
 # How do I setup the database for use?
 
-To begin, make sure that the database server can allow a sufficient number of connections to support the WRES; 30 (**TODO: DOUBLE CHECK!!!**) should be the minimum for a single instance of the WRES running with default settings. For Postgres, it is the @max_connections@, specified in the Postgres configuration file, that must be set to at least that number.
+To begin, make sure that the database server can allow a sufficient number of connections to support the WRES; 100 is the minimum for a single instance of the WRES running with default settings. For Postgres, it is the @max_connections@, specified in the Postgres configuration file, that must be set to at least that number.
 
 Also, it is recommended, not required, that the database server is setup for TLS/SSL. If that is done, then, the WRES must be provided the correct certificate authority `.pem` file to trust that can be used to authenticate the server. In Postgres, there are various configuration options involved with setting up TLS/SSL. The configuration option that identifies the CA .pem is `ssl_ca_file`. However, other options determine if SSL is employed (e.g., `ssl = on`), what ciphers are supported (`ssl_ciphers`), the minimum TLS protocol version (`ssl_min_protocol_version`; WRES uses TLSv1.2), and other aspects of TLS/SSL that can impact the ability of the WRES to connect. 
 
