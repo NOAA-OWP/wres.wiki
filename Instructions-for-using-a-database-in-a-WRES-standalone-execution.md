@@ -36,7 +36,7 @@ The WRES must be provided the necessary information to connect to a database thr
 - `-Dwres.databaseHost=[hostname of database sever]`: Specifies the hostname of the database server including the domain.
 - `-Dwres.databaseName=[database name]`: The name of the database within the database server.
 - `-Dwres.username=[database user name]`: The name of the user that "owns" the database (see instructions, above).
-- `-Dwres.certificateFileToTrust=[CA .pem file]`: The name of the CA .pem file to employ in authenticating the database server. If not specified, no TLS/SSL is performed when communicating with the database server.
+- `-Dwres.certificateFileToTrust=[CA .pem file]`: The name of the CA .pem file to employ in authenticating the database server, where applicable. To disable secure communication with TLS use `-Dwres.useSSL=false`
 - `-Dwres.password=[database password]`: The password to use when accessing the database.
 
 _NOTE: Alternatively to specifying the property `wres.password`, if a user is employing a Postgres database, the user's `.pgpass` file in their home directory can be used to indicate the user password. For more information, see https://www.postgresql.org/docs/current/libpq-pgpass.html._
