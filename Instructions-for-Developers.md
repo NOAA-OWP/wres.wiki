@@ -142,6 +142,8 @@ On Windows, be sure to use `gradlew.bat`.
 ./gradlew cleanTest test -PversionToTest=[core version] -PgraphicsVersionToTest=[wres-vis version] -PwritingVersionToTest=[wres-writing version] -PwresZipDirectory=../../../../build/distributions/ -PwresGraphicsZipDirectory=../../../../wres-vis/build/distributions/ -PwresWritingZipDirectory=../../../../wres-writing/build/distributions/ -PtestJvmSystemProperties="-Xmx4g -Xms4g -Dwres.dataDirectory=. -Dwres.systemTestingSeed=2389187312693262 -Djava.io.tmpdir=./outputs -Dwres.eventsBrokerAddress=localhost -Dwres.eventsBrokerPort=5673 -Dwres.externalGraphics=true -Dwres.externalNumerics=true -Dwres.startBroker=false" -PtestJvmSystemPropertiesGraphics="-Djava.io.tmpdir=./outputs -Dwres.eventsBrokerAddress=localhost -Dwres.eventsBrokerPort=5673 -Dwres.startBroker=true" -PtestJvmSystemPropertiesWriting="-Djava.io.tmpdir=./outputs -Dwres.eventsBrokerAddress=localhost -Dwres.eventsBrokerPort=5673 -Dwres.startBroker=false" --tests="SystemTestSuite"
 ```
 
+The above command assumes that you have a postgres database installed locally and secured by TLS/SSL, as described in the `wresconfig.xml`. Otherwise, you should insert `-Dwres.useDatabase=false` and/or `-Dwres.useSSL=false` within the `-PtestJvmSystemProperties`. The former will ensure that the tests are executed in main memory and the latter will create an insecure connection with the database host.
+
 In Windows, be sure to use `gradlew.bat`. This `gradlew` command will take several minutes to complete. Individual test logging will be output to the screen as it progresses. 
 
 **5. View the system test results by opening the file `build/reports/tests/test/index.html` relative to the current working directory in a browser.** 
