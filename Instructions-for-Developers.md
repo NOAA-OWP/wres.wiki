@@ -58,6 +58,17 @@ and select the Scheme (Gear button/downarrow),
 
 `[repository clone]/devUtils/wres_idea_format_settings.xml`
 
+## What are our development best practices?
+
+* Use the code formatting template provided in the code repository. There is a template for Eclipse and IDEA. If you want to use a different IDE, please contribute a template for that IDE.
+* If you break the build in a branch, please fix it as soon as possible, especially if others are working in the same branch.
+* Use Git best practices (small, incremental, and atomic commits that reference a single issue, tag the GitHub issue, use descriptive commit messages that are phrased as instructions to Git etc.)
+* Ensure the project builds and the system tests pass before committing (which will minimize the risk of a broken build).
+* We encourage Test Driven Development (i.e., develop tests before the tested code) but, in any case, please develop automated (JUnit) unit and integration tests wherever possible.
+* Document your code using Javadoc.
+* Report your progress to GitHub tickets as regularly as possible.
+* Consider providing a time estimate for a ticket, generally as a power-of-2 in hours (2, 4, 8, 16, 32 hours, etc.). This goes in the Estimated field of the Schedule. This is not necessary for external developers.
+
 # Instructions for running system tests
 
 In addition to unit tests, the WRES includes a suite of system tests declared within the repository under `[repository clone]/systests`. Those system tests should be run before pushing code that could impact the results of those tests; in other words, any changes except those to the service layer, which is not tested through the system tests.
