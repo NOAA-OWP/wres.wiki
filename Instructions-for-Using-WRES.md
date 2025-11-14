@@ -65,7 +65,7 @@ One important aspect of that evaluation plan is identifying the sources of data 
 The following web services may be accessible options for obtaining input data:
 
 - **USGS Observations**:  The WRES can pull observations directly from the USGS National Water Information System (NWIS) where such observations are available.  Instructions for configuration are provided via Example 5 within [[Complete Examples of Evaluation Declarations]]. Not only is WRES not responsible for the accuracy of data, but also not responsible for availability of data services nor data availability within those services. One may subscribe to NWIS service announcements at https://listserv.usgs.gov/mailman/listinfo/nwisweb-notification
-- **Water Resources Data Services (WRDS)**: WRDS web services, which can be used as a source observations, River Forecast Center (RFC) AHPS forecasts, and National Water Model (NWM) forecasts and simulations, are only accessible from within the National Water Center (NWC) network. See the user support wiki for the COWRES, which is only available to NWS users, for more information.
+- **Water Resources Data Services (WRDS)**: WRDS web services, which can be used as a source observations, River Forecast Center (RFC) AHPS forecasts (including the official single-valued forecasts, as well as ensemble forecasts from the Hydrologic Ensemble Forecast Service, HEFS), and National Water Model (NWM) forecasts and simulations, are only accessible from within the National Water Center (NWC) network. See the user support wiki for the COWRES, which is only available to NWS users, for more information.
 
 Files provided to the WRES must be in one of the following formats:
    
