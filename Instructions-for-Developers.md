@@ -65,6 +65,7 @@ and select the Scheme (Gear button/downarrow),
 * Use Git best practices (small, incremental, and atomic commits that reference a single issue, tag the GitHub issue, use descriptive commit messages that are phrased as instructions to Git etc.)
 * Ensure the project builds and the system tests pass before committing (which will minimize the risk of a broken build).
 * We encourage Test Driven Development (i.e., develop tests before the tested code) but, in any case, please develop automated (JUnit) unit and integration tests wherever possible.
+* Please create immutable objects whenever possible, including immutable collections, as immutable objects are side-effect free and inherently thread-safe.
 * Document your code using Javadoc.
 * Report your progress to GitHub tickets as regularly as possible.
 * Consider providing a time estimate for a ticket, generally as a power-of-2 in hours (2, 4, 8, 16, 32 hours, etc.). This goes in the Estimated field of the Schedule. This is not necessary for external developers.
