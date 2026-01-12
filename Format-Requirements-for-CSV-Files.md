@@ -99,7 +99,7 @@ The order of the value_date rows within a given location/measurement_unit/start_
 
 ## Geometry metadata
 
-The following <u>optional<\u> columns are available:
+The following <u>optional</u> columns are available:
 
 -   `location_description` The long name of the location.
 -   `location_srid` The EPSG SRID (an integer) of the coordinate
