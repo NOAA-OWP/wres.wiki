@@ -23,6 +23,7 @@
   - [5.4. How do I declare a seasonal evaluation?](#54-how-do-i-declare-a-seasonal-evaluation)
   - [5.5. How do I perform event detection?](#55-how-do-i-perform-event-detection)
   - [5.6. How do I ignore values within particular time intervals?](#56-how-do-i-ignore-values-within-particular-time-intervals)
+  - [5.7. How do the time filters apply when rescaling values?](#57-how-do-the-time-filters-apply-when-rescaling-values)
 - [6. How do I declare the measurement units for the evaluation?](#6-how-do-i-declare-the-measurement-units-for-the-evaluation)
   - [6.1. What units does WRES accept and how do I declare them?](#61-what-units-does-wres-accept-and-how-do-i-declare-them)
   - [6.2. What happens if WRES does not understand a unit supplied in a data source?](#62-what-happens-if-wres-does-not-understand-a-unit-supplied-in-a-data-source)
@@ -634,6 +635,13 @@ ignored_valid_dates:
 ```
 
 When the objective is to ignore values based on their size, rather than their timing, you should use the `values` filter, which is described in [7. How do I filter the time-series data to consider only values within a range?](#7-how-do-i-filter-the-time-series-data-to-consider-only-values-within-a-range)
+
+<a name="how-do-the-time-filters-apply-when-rescaling-values"></a>
+## 5.7. How do the time filters apply when rescaling values?
+
+The evaluation language is declarative, which means that the user declares an intended result, rather than the process to achieve it. Since the time filters are intended to produce a set of statistics that are consistent with the filters, they apply to the paired values that produce the statistics, rather than the "raw" (untransformed, unpaired) values. For example, when rescaling (upscaling) values, the `lead_time` and `valid_times` filters will admit time-series values whose lead times or valid times, respectively, are _outside_ of the filtered intervals, providing they contribute to paired values that _end_ within the interval.
+
+The only exception to this rule is `ignored_valid_dates`. In this case, the user is declaring an intention to omit data, typically because it is considered invalid and should not, therefore, contribute to any (e.g., upscaled) value that is part of the evaluation.
 
 <a name="how-do-i-declare-the-measurement-units-for-the-evaluation"></a>
 # 6. How do I declare the measurement units for the evaluation?
