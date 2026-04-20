@@ -804,8 +804,8 @@ In this example, the `mean square error skill score` will be computed for those 
 
 Yes. An evaluation may declare thresholds from one or both of these external sources:
 
-1.  The Water Resources Data Service (WRDS) threshold service; and
-2.  Comma separate values from a file on the default filesystem.
+1.  The Water Resources Data Service (WRDS) threshold service. See [How do I declare thresholds from the Water Resources Data Service (WRDS)?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#how-do-i-declare-thresholds-from-the-water-resources-data-service-wrds); and
+2.  Comma separate values from a file on the default filesystem. See [How do I declare thresholds to read from CSV files?](https://github.com/NOAA-OWP/wres/wiki/Declaration-Language#how-do-i-declare-thresholds-to-read-from-csv-files).
 
 <a name="how-do-i-declare-thresholds-from-the-water-resources-data-service-wrds"></a>
 ## 8.4. How do I declare thresholds from the Water Resources Data Service (WRDS)?
