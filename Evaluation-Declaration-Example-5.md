@@ -4,7 +4,7 @@
 # can access those services. To execute, be sure to replace "[WRDS]" with the correct
 # WRDS services URL. If you are not sure of that URL, contact the WRES team.
 
-# This example illustrates how to incorporate data from the sources USGS NWIS, and NWM
+# This example illustrates how to incorporate data from the sources USGS, and NWM
 # and AHPS forecasts served through WRDS services hosted at the NWC. Each source has 
 # its own unique requirements for use, as described below. In this case, the NWM 
 # medium-range channel routing forecasts are being evaluated against USGS observations
@@ -13,16 +13,16 @@
 # identify other features.
 label: Example 5
 
-# The WRES knows how to connect to the USGS NWIS IV service, allowing for the 
+# The WRES knows how to connect to the USGS Water Data API, allowing for the 
 # acquisition of instantaneous values; at present, that is the only USGS service
 # to which it can connect. In this case, instantaneous streamflow values are obtained 
 # by specifying the USGS variable code 00060. The features for which data is acquired
 # is specified by the "features" tag below.  The dates for which data is acquired 
 # are specified by the "valid_dates".
 observed:
-  label: USGS NWIS Observed Flows
+  label: USGS Observed Flows
   sources:
-    uri: https://nwis.waterservices.usgs.gov/nwis/iv
+    uri: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous
     interface: usgs nwis
   variable: "00060" 
   feature_authority: usgs site code
@@ -101,7 +101,7 @@ reference_dates:
 
 # The dates restricts the data evaluated (i.e., the pairs constructed) to that 
 # with valid times within the specified range. This is required for ingesting data
-# from USGS NWIS and dictates the range of that data acquired. See NOTE, above.
+# from USGS and dictates the range of that data acquired. See NOTE, above.
 valid_dates:
   minimum: 2020-03-19T00:00:00Z
   maximum: 2020-03-29T00:00:00Z

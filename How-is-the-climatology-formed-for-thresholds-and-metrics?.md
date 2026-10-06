@@ -9,14 +9,14 @@ In both cases, the climatology is formed at the same temporal scale, and in the 
 
 The climatological dataset employed to compute quantile-based thresholds (i.e., the real values associated with `probability_thresholds`), is, by default, the full `observed` dataset at the evaluation `time_scale` and in the evaluation measurement `units`. No other filters are applied. For example, when an evaluation is conducted for daily accumulations, the climatological data will be formed with daily accumulations (and will be upscaled to that time-scale, as needed).
 
-If a dataset other than the `observed` is desired, then the user can declare a `covariates` entry with a `purpose` of `climatology`. For example, to employ USGS NWIS instantaneous streamflow values as the climatology data set, declare the following:
+If a dataset other than the `observed` is desired, then the user can declare a `covariates` entry with a `purpose` of `climatology`. For example, to employ USGS instantaneous streamflow values as the climatology data set, declare the following:
 
 ```yaml
 covariates:
-- label: USGS NWIS Instantaneous Streamflow Observations
+- label: USGS Instantaneous Streamflow Observations
   sources:
   - interface: usgs nwis
-    uri: https://nwis.waterservices.usgs.gov/nwis/iv
+    uri: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous
   variable:
     name: '00060'
   purpose: climatology

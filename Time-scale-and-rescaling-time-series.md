@@ -241,7 +241,7 @@ Among the time-series data formats and data services that are supported by the W
 
 -   The WRES CSV format (supports all information, optionally, i.e., both a `time_scale_period` and a `time_scale_function`. For further details, see: [Format Requirements for Comma Separated Values (CSV) Files](https://github.com/NOAA-OWP/wres/wiki/Format-Requirements-for-CSV-Files) );
 -   The PI-XML format (in principle, supports all information, but typically only distinguishes between “instantaneous” and “accumulated” measurements. The `function` is obtained from the `type` field in the format `header` and the `period` is obtained from the `timeStep`);
--   The USGS National Water Information System (NWIS) Instantaneous Values (IV) service (this will only supply time-series measurements that have an instantaneous time scale); and
+-   The USGS Water Data for the Nation (WDFN) Water Data API Continous Values (CV) service (this will only supply time-series measurements that have an instantaneous time scale); and
 -   The Water Resources Data Service (WRDS), which includes services for a variety of NWS time-series data sources, such as the National Water Model and the Advanced Hydrologic Prediction System (in principle, supports all information via SHEF-encoded measurements, as described in the [SHEF manual](https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf). The `period` is obtained from the `duration` and the `function` is obtained from the `physicalElement` code. However, the WRES currently only supports a `physicalElement` code of “QR”, which is interpreted as a mean average).
 
 No other data services or formats currently provide any time scale information and some formats (e.g., the WRES CSV format) only support it optionally.

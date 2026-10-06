@@ -60,7 +60,7 @@ The output will typically include the keyword `execute` followed by the in-band 
 ```yaml
 execute label: USGS Stages against LMRFC Forecast Stages
 observed:
-  label: USGS NWIS Stage Observations
+  label: USGS Stage Observations
   sources:
 
 ... SNIPPED FOR BREVITY ...

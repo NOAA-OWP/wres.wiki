@@ -317,7 +317,7 @@ Conversely, it is unnecessary to declare the geographic features to evaluate whe
 <a name="how-do-i-declare-a-list-of-geographic-features-to-evaluate"></a>
 ## 4.2. How do I declare a list of geographic features to evaluate?
 
-Different datasets may name geographic features differently. Formally speaking, they may use different “feature authorities”. For example, time-series data from the USGS National Water Information System (NWIS) uses a USGS Site Code, whereas time-series data from the National Water Model uses a National Water Model feature ID.
+Different datasets may name geographic features differently. Formally speaking, they may use different “feature authorities”. For example, time-series data from the USGS Water Data for the Nation (WDFN) uses a USGS Site Code, whereas time-series data from the National Water Model uses a National Water Model feature ID.
 
 As such, the software allows for as many feature names as sides of data, i.e., three (`observed`, `predicted` and `baseline`). This is referred to as a “feature tuple”.
 
@@ -351,7 +351,7 @@ Yes. Often, this is unnecessary because the software can determine the feature a
 ``` yaml
 observed:
   sources:
-    - uri: https://nwis.waterservices.usgs.gov/nwis/iv
+    - uri: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous 
       interface: usgs nwis
   variable:
     name: '00060'
@@ -419,7 +419,7 @@ For example, consider the following declaration:
 ``` yaml
 observed:
   sources:
-    - uri: https://nwis.waterservices.usgs.gov/nwis/iv
+    - uri: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous
       interface: usgs nwis
   variable:
     name: '00060'
@@ -830,7 +830,7 @@ Consider a more complicated declaration:
 ``` yaml
 observed:
   sources:
-    - uri: https://nwis.waterservices.usgs.gov/nwis/iv
+    - uri: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous
       interface: usgs nwis
   variable:
     name: '00060'

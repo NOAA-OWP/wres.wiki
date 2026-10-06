@@ -193,10 +193,10 @@ To obtain the evaluation logs file, run the following command:
     ---
     label: Example Meal for 6-hour AHPS vs USGS
     observed:
-      label: USGS NWIS Instantaneous Streamflow Observations
+      label: USGS Instantaneous Streamflow Observations
       sources:
       - interface: usgs nwis
-        uri: https://nwis.waterservices.usgs.gov/nwis/iv
+        uri: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous
       variable:
         name: '00060'
 

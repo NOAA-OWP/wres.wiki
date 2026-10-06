@@ -33,7 +33,7 @@ features:
 
 This declaration asserts that “the feature whose name in the `observed` data sources is `09165000` should be paired together with the feature whose name in the `predicted` data sources is `DRRC2`”. This is also known as a feature correlation. Each name has a unique meaning in its context. Here, the context is the side of data being evaluated, which in turn corresponds to a data source. The two feature names within this feature correlation represent a single geographic entity in the real world, namely the location of a USGS streamflow gage on the Dolores River, near Rico, Colorado. Note that, for a name that corresponds to a number, the name should be single- or double-quoted to distinguish the data type as a string, rather than a number.
 
-In this hypothetical evaluation, the `observed` data originates from the USGS National Water Information System (NWIS, not shown) and the `observed` name of `09165000` was assigned by the USGS feature naming authority. The `predicted` data originates from the NWS Advanced Hydrologic Prediction Service (AHPS, not shown) and the `predicted` name of `DRRC2` was assigned by the National Weather Service feature naming authority.
+In this hypothetical evaluation, the `observed` data originates from the USGS Water Data for the Nation (WDFN, not shown) and the `observed` name of `09165000` was assigned by the USGS feature naming authority. The `predicted` data originates from the NWS Advanced Hydrologic Prediction Service (AHPS, not shown) and the `predicted` name of `DRRC2` was assigned by the National Weather Service feature naming authority.
 
 Next, consider the following declaration:
 
@@ -126,7 +126,7 @@ When pooling pairs from several features, an attempt is made to correlate thresh
 
 ## What does a complete declaration that contains a feature group look like?
 
-The declaration below is valid in WRES 6.14 and later. This declaration evaluates single-valued streamflow forecasts from the National Water Model (NWM) against streamflow observations from the USGS NWIS for a feature group of 11 features from the U.S. state of New Mexico (labelled, `NM`). The `observed` feature names are USGS gage identifiers and the `predicted` feature names are NWM feature identifiers.
+The declaration below is valid in WRES 6.14 and later. This declaration evaluates single-valued streamflow forecasts from the National Water Model (NWM) against streamflow observations from the USGS WDFN for a feature group of 11 features from the U.S. state of New Mexico (labelled, `NM`). The `observed` feature names are USGS gage identifiers and the `predicted` feature names are NWM feature identifiers.
 
 ```yml
 observed:
